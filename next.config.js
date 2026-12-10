@@ -2,7 +2,7 @@
 
 // Enforced security headers applied to every response (SSR pages + route
 // handlers included). CSP origins: same-origin app + API routes, the intuitv.app
-// / mediastreamai service subdomains, Supabase, Google Fonts, Stripe, and
+// / mediastreamai service subdomains, Google Fonts, Stripe, and
 // Cloudflare Web Analytics (beacon script injected at the Cloudflare edge,
 // reporting to cloudflareinsights.com).
 const securityHeaders = [
@@ -27,7 +27,7 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
       "media-src 'self' blob: https://streams.intuitv.app https://stream.intuitv.app https://cdn.intuitv.app https://*.intuitv.app https://*.mediastreamai.com",
-      "connect-src 'self' https://*.intuitv.app https://api.intuitv.app https://*.mediastreamai.com https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://cloudflareinsights.com https://sentinel.motherai.uk",
+      "connect-src 'self' https://*.intuitv.app https://api.intuitv.app https://*.mediastreamai.com https://api.stripe.com https://cloudflareinsights.com https://sentinel.motherai.uk",
       "frame-src 'self' https://js.stripe.com https://hooks.stripe.com",
       "worker-src 'self' blob:",
       "manifest-src 'self'",
