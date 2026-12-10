@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, ScrollText, Scale, Globe, Eye, Cookie, FileDown, Lock, UserCheck } from 'lucide-react';
 import GatedDownload from '../../components/site/GatedDownload';
+import SentinelCompliance from '../../components/site/SentinelCompliance';
 
 export const metadata: Metadata = {
   title: 'Compliance & Transparency - EU AI Act & UK GDPR',
@@ -217,6 +218,10 @@ export default function Page() {
           </Section>
         </div>
       </div>
+      {/* Policies published once in MOTHER SENTINEL, shown on every MSAI site, with the request form. */}
+      <section id="policies" className="border-t border-white/10">
+        <SentinelCompliance site="mediastreamai" />
+      </section>
     </div>
   );
 }
