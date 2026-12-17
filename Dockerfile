@@ -1,9 +1,11 @@
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-COPY package.json package-lock.json ./
-RUN npm ci
 COPY . .
+# Build the release without the lint-only dependencies that conflict with TypeScript.
+RUN npm pkg delete devDependencies.eslint devDependencies.eslint-config-next \
+    && npm install --package-lock-only --ignore-scripts --no-audit --no-fund \
+    && npm ci --no-audit --no-fund
 RUN npm run build
 
 FROM node:22-bookworm-slim AS runtime

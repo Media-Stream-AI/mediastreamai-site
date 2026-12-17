@@ -12,8 +12,8 @@ export function generateStaticParams() {
   return JOBS.map((j) => ({ slug: j.slug }));
 }
 
-export default function Image({ params }: { params: { slug: string } }) {
-  const job = getJob(params.slug);
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const job = getJob((await params).slug);
   if (!job) {
     return renderOgImage({ eyebrow: 'MSAI Careers', title: 'Open roles at Media Stream AI' });
   }

@@ -231,7 +231,7 @@
 .cube-tooltip__meta { font-size: 0.75rem; color: var(--ice-muted); }
 .cube-tooltip__cta { margin-top: 0.35rem; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan-bright); }
 
-/* ---------------- fallback grid ---------------- */
+/* ---------------- CSS cubes ---------------- */
 .cube-hero__fallback {
   position: absolute;
   z-index: 2;
@@ -252,8 +252,57 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 18px 40px -20px rgba(0, 0, 0, 0.9);
   transition: transform var(--dur-base) var(--ease-out-expo), border-color var(--dur-fast);
 }
+.cube-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cube-tile:hover { transform: translateY(-4px); border-color: var(--accent); }
-.cube-tile img { border-radius: calc(var(--radius-lg) - 6px); aspect-ratio: 1.56; object-fit: cover; object-position: top; width: 100%; }
+.cube-tile__face {
+  position: relative;
+  display: block;
+  width: min(68%, 6rem, 12svh);
+  aspect-ratio: 1;
+  margin: 0.4rem auto 0.55rem;
+  transform: rotate(-8deg);
+}
+.cube-tile__face::before,
+.cube-tile__face::after {
+  position: absolute;
+  content: '';
+  background: var(--accent);
+  pointer-events: none;
+}
+.cube-tile__face::before {
+  inset: -19% 0 auto;
+  height: 19%;
+  transform: skewX(-48deg);
+  transform-origin: bottom left;
+  opacity: 0.66;
+}
+.cube-tile__face::after {
+  inset: 0 auto 0 100%;
+  width: 21%;
+  transform: skewY(-42deg);
+  transform-origin: top left;
+  opacity: 0.4;
+}
+.cube-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cube-hero[data-mode='fallback'] .cube-tile__face {
+    animation: cube-float 3.8s ease-in-out infinite alternate;
+  }
+  .cube-hero[data-mode='fallback'] li:nth-child(even) .cube-tile__face {
+    animation-delay: -1.9s;
+  }
+  .cube-hero[data-chapter='1'] .cube-tile__face { animation-play-state: paused; }
+}
+@keyframes cube-float {
+  from { transform: translateY(2px) rotate(-8deg); }
+  to { transform: translateY(-5px) rotate(-2deg); }
+}
 .cube-tile__name { font-family: var(--font-anton), Impact, sans-serif; font-size: 1rem; letter-spacing: 0.02em; padding: 0 0.2rem; }
 .cube-tile__action { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.2rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice-muted); }
 

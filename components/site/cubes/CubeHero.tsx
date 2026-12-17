@@ -11,7 +11,7 @@
 //    browser is idle, and the scene pauses whenever the hero is off-screen.
 //  - prefers-reduced-motion: no scroll choreography; a static, still
 //    clickable composition in a single viewport.
-//  - No WebGL (or a lost context): a CSS fallback grid with the same links.
+//  - No WebGL (or a lost context): CSS cubes with the same links.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
@@ -255,7 +255,7 @@ export default function CubeHero() {
         <div ref={stageRef} className="cube-hero__stage" aria-hidden />
 
         {/* Fallback composition when WebGL is unavailable */}
-        {mode === 'fallback' && (
+        {mode !== 'webgl' && (
           <div className="cube-hero__fallback">
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {PLATFORMS.map((p) => (
@@ -266,9 +266,9 @@ export default function CubeHero() {
                     className="cube-tile group"
                     style={{ '--accent': p.accent } as React.CSSProperties}
                   >
-                    <picture>
+                    <picture className="cube-tile__face">
                       <source srcSet={`${p.image}-1024.avif`} type="image/avif" />
-                      <img src={`${p.image}-1024.webp`} alt={p.alt} width={1024} height={656} loading="lazy" decoding="async" />
+                      <img src={`${p.image}-1024.webp`} alt={p.alt} width={1024} height={656} decoding="async" />
                     </picture>
                     <span className="cube-tile__name">{p.name}</span>
                     <span className="cube-tile__action">{p.action} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden /></span>
