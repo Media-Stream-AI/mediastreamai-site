@@ -133,6 +133,7 @@ export default function Footer() {
               ↓ MOTHER EXO &amp; Graphene in Robotics (register)
             </Link>
             <Link href="/compliance" className="hover:text-cyan transition-colors">→ Full compliance &amp; transparency</Link>
+            <Link href="/compliance#policies" className="hover:text-cyan transition-colors">→ Policies and your rights requests</Link>
           </div>
         </section>
 
