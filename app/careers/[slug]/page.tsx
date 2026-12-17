@@ -12,8 +12,8 @@ export function generateStaticParams() {
   return JOBS.map((j) => ({ slug: j.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const job = getJob(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const job = getJob((await params).slug);
   if (!job) return { title: 'Role not found' };
 
   const site = SITES[job.site];
@@ -41,8 +41,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const job = getJob(params.slug);
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const job = getJob((await params).slug);
   if (!job) notFound();
 
   const base = 'https://www.mediastreamai.com';
