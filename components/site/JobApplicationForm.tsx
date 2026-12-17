@@ -9,7 +9,6 @@
 // fails), never the control: the route re-checks size and type on arrival.
 
 import { useRef, useState } from 'react';
-import { CheckCircle2, FileText, Loader2, Paperclip, Send, X } from 'lucide-react';
 import { CAREERS_EMAIL, JOBS, SITES, fullTitle, type SiteId } from '../../lib/jobs';
 
 const MAX_CV_BYTES = 5 * 1024 * 1024;
@@ -105,7 +104,7 @@ export default function JobApplicationForm({
   if (status === 'done') {
     return (
       <div className={`card-night p-8 text-center ${className}`}>
-        <CheckCircle2 className="mx-auto h-10 w-10 text-cyan" />
+        
         <h3 className="mt-4 font-display text-2xl text-mist">Application received</h3>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
           Thank you - your application for <span className="text-mist">{appliedFor}</span> and your CV are with
@@ -189,7 +188,7 @@ export default function JobApplicationForm({
           />
           {cvName ? (
             <div className="flex items-center gap-3 rounded-xl border border-cyan/30 bg-cyan/[0.06] px-4 py-3">
-              <FileText className="h-4 w-4 shrink-0 text-cyan" />
+              
               <span className="min-w-0 flex-1 truncate text-sm text-mist">{cvName}</span>
               <button
                 type="button"
@@ -197,7 +196,7 @@ export default function JobApplicationForm({
                 aria-label="Remove CV"
                 className="text-muted transition-colors hover:text-mist"
               >
-                <X className="h-4 w-4" />
+                <span aria-hidden>×</span>
               </button>
             </div>
           ) : (
@@ -205,7 +204,7 @@ export default function JobApplicationForm({
               htmlFor="cv"
               className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-hair bg-white/[0.03] px-4 py-4 text-sm text-muted transition-colors hover:border-cyan/40 hover:text-mist"
             >
-              <Paperclip className="h-4 w-4 shrink-0 text-cyan" />
+              
               <span>Attach your CV — PDF, Word, ODT, RTF or text, up to 5 MB</span>
             </label>
           )}
@@ -230,9 +229,9 @@ export default function JobApplicationForm({
 
       <button type="submit" disabled={status === 'sending'} className="btn-glow mt-6 w-full justify-center py-3.5 text-base">
         {status === 'sending' ? (
-          <><Loader2 className="h-5 w-5 animate-spin" /> Sending your application…</>
+          <>Sending your application…</>
         ) : (
-          <><Send className="h-5 w-5" /> Submit application</>
+          <>Submit application</>
         )}
       </button>
 
