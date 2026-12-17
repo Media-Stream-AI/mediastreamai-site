@@ -37,6 +37,31 @@ const securityHeaders = [
 ]
 
 const nextConfig = {
+  output: 'standalone',
+
+  // Next.js serves these paths on both Netlify and MSAI Host.
+  async redirects() {
+    return [
+      { source: '/mother', destination: 'https://mother.mediastreamai.com', permanent: true },
+      { source: '/gpu', destination: 'https://gpu.mediastreamai.com', permanent: true },
+      { source: '/studio', destination: 'https://studio.intuitv.app', permanent: true },
+      { source: '/models', destination: '/model-family', permanent: true },
+      { source: '/robotics', destination: '/exo', permanent: true },
+      { source: '/government-defence', destination: '/defence', permanent: true },
+      { source: '/data-centre', destination: '/colocation', permanent: true },
+      { source: '/water-cooling', destination: '/colocation', permanent: true },
+      { source: '/sovereign-infrastructure', destination: '/colocation', permanent: true },
+      { source: '/vp-studio', destination: '/intuitv', permanent: true },
+      { source: '/open-api', destination: '/technology', permanent: true },
+      { source: '/news', destination: '/blog', permanent: true },
+      { source: '/partnerships', destination: '/contact', permanent: true },
+      { source: '/thanks', destination: '/success', permanent: true },
+      { source: '/about', destination: '/', permanent: true },
+      { source: '/solutions', destination: '/', permanent: true },
+      { source: '/sectors', destination: '/', permanent: true },
+    ];
+  },
+
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
 
