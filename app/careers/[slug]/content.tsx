@@ -16,6 +16,7 @@ export default function RoleContent({ slug }: { slug: string }) {
   const job = getJob(slug)!;
   const site = SITES[job.site];
   const title = fullTitle(job);
+  const accent = site.accent === 'ember' ? 'text-ember' : 'text-magenta';
   const process = processForSite(job.site);
 
   const facts = [
