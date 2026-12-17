@@ -25,7 +25,7 @@ because they affect live systems and shared history.
 
 Treat every value in the affected file(s) as compromised. For each one:
 
-- Generate a new secret in the owning system (database, Supabase, SendGrid,
+- Generate a new secret in the owning system (database, SendGrid,
   Anthropic, GitHub token, LinkedIn app, JWT signing key, etc.).
 - Update the value in the secrets store used by deployment (Netlify/Vercel
   environment variables, GB10 node secret store, GitHub Actions secrets) —
