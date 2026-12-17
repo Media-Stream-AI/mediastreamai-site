@@ -5,9 +5,6 @@
 // forty-three.
 
 import Link from 'next/link';
-import {
-  ArrowLeft, ArrowUpRight, Banknote, Building2, Clock3, MapPin, ShieldCheck, Users,
-} from 'lucide-react';
 import Reveal from '../../../components/Reveal';
 import ShareBar from '../../../components/site/ShareBar';
 import JobApplicationForm from '../../../components/site/JobApplicationForm';
@@ -19,19 +16,17 @@ export default function RoleContent({ slug }: { slug: string }) {
   const job = getJob(slug)!;
   const site = SITES[job.site];
   const title = fullTitle(job);
-  const accent = site.accent === 'ember' ? 'text-ember' : 'text-magenta';
   const process = processForSite(job.site);
 
   const facts = [
-    { icon: Banknote, k: 'Salary', v: salaryBand(job) },
+    { k: 'Salary', v: salaryBand(job) },
     {
-      icon: Clock3,
       k: 'Contract',
       v: job.employment === 'contract' ? `Fixed term · ${job.term}` : 'Permanent',
     },
-    { icon: MapPin, k: 'Location', v: `${site.locality}, ${site.region}` },
+    { k: 'Location', v: `${site.locality}, ${site.region}` },
     ...(job.positions
-      ? [{ icon: Users, k: 'Positions', v: positionsLabel(job) }]
+      ? [{ k: 'Positions', v: positionsLabel(job) }]
       : []),
   ];
 
@@ -49,13 +44,13 @@ export default function RoleContent({ slug }: { slug: string }) {
         </div>
         <div className="container-custom relative">
           <Link href="/careers" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-mist">
-            <ArrowLeft className="h-4 w-4" /> All roles
+            All roles
           </Link>
 
           <div className="mt-6 max-w-3xl">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className={`chip ${site.accent === 'ember' ? '!border-ember/30 !text-ember' : '!border-magenta/30 !text-magenta'}`}>
-                <Building2 className="h-3.5 w-3.5" /> {site.label}
+                {site.label}
               </span>
               <span className="chip">{job.family}</span>
               {job.employment === 'contract' && <span className="chip">Contract · {job.term}</span>}
@@ -67,7 +62,7 @@ export default function RoleContent({ slug }: { slug: string }) {
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <Link href="#apply" className="btn-glow px-7 py-3.5 text-base">
-                Apply for this role <ArrowUpRight className="h-5 w-5" />
+                Apply for this role 
               </Link>
               <a href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(title)}`} className="btn-ghost px-7 py-3.5 text-base">
                 Email us instead
@@ -85,7 +80,7 @@ export default function RoleContent({ slug }: { slug: string }) {
           {facts.map((f) => (
             <div key={f.k} className="px-4 py-7">
               <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-muted">
-                <f.icon className={`h-3.5 w-3.5 ${accent}`} /> {f.k}
+                {f.k}
               </div>
               <div className="mt-2 text-sm font-medium text-mist md:text-base">{f.v}</div>
             </div>
@@ -121,7 +116,7 @@ export default function RoleContent({ slug }: { slug: string }) {
                     <div className="mt-2 flex flex-wrap gap-2">
                       {job.certifications.map((c) => (
                         <span key={c} className="chip !py-1 !text-[11px]">
-                          <ShieldCheck className={`h-3 w-3 ${accent}`} /> {c}
+                          {c}
                         </span>
                       ))}
                     </div>
@@ -216,7 +211,7 @@ export default function RoleContent({ slug }: { slug: string }) {
           </Reveal>
           <div className="mt-10 text-center">
             <Link href="/careers" className="inline-flex items-center gap-2 text-sm text-cyan link-grow">
-              <ArrowLeft className="h-4 w-4" /> Back to all roles
+              Back to all roles
             </Link>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 // Enforced security headers applied to every response (SSR pages + route
 // handlers included). CSP origins: same-origin app + API routes, the intuitv.app
-// / mediastreamai service subdomains, Supabase, Google Fonts, Stripe, and
+// / mediastreamai service subdomains, Google Fonts, Stripe, and
 // Cloudflare Web Analytics (beacon script injected at the Cloudflare edge,
 // reporting to cloudflareinsights.com).
 const securityHeaders = [
@@ -22,12 +22,12 @@ const securityHeaders = [
       "object-src 'none'",
       "frame-ancestors 'none'",
       "form-action 'self' https://hooks.stripe.com",
-      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://js.stripe.com https://static.cloudflareinsights.com",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://js.stripe.com https://static.cloudflareinsights.com https://sentinel.motherai.uk",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
       "media-src 'self' blob: https://streams.intuitv.app https://stream.intuitv.app https://cdn.intuitv.app https://*.intuitv.app https://*.mediastreamai.com",
-      "connect-src 'self' https://*.intuitv.app https://api.intuitv.app https://*.mediastreamai.com https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://cloudflareinsights.com",
+      "connect-src 'self' https://*.intuitv.app https://api.intuitv.app https://*.mediastreamai.com https://api.stripe.com https://cloudflareinsights.com https://sentinel.motherai.uk",
       "frame-src 'self' https://js.stripe.com https://hooks.stripe.com",
       "worker-src 'self' blob:",
       "manifest-src 'self'",
@@ -37,6 +37,31 @@ const securityHeaders = [
 ]
 
 const nextConfig = {
+  output: 'standalone',
+
+  // Next.js serves these paths on both Netlify and MSAI Host.
+  async redirects() {
+    return [
+      { source: '/mother', destination: 'https://mother.mediastreamai.com', permanent: true },
+      { source: '/gpu', destination: 'https://gpu.mediastreamai.com', permanent: true },
+      { source: '/studio', destination: 'https://studio.intuitv.app', permanent: true },
+      { source: '/models', destination: '/model-family', permanent: true },
+      { source: '/robotics', destination: '/exo', permanent: true },
+      { source: '/government-defence', destination: '/defence', permanent: true },
+      { source: '/data-centre', destination: '/colocation', permanent: true },
+      { source: '/water-cooling', destination: '/colocation', permanent: true },
+      { source: '/sovereign-infrastructure', destination: '/colocation', permanent: true },
+      { source: '/vp-studio', destination: '/intuitv', permanent: true },
+      { source: '/open-api', destination: '/technology', permanent: true },
+      { source: '/news', destination: '/blog', permanent: true },
+      { source: '/partnerships', destination: '/contact', permanent: true },
+      { source: '/thanks', destination: '/success', permanent: true },
+      { source: '/about', destination: '/', permanent: true },
+      { source: '/solutions', destination: '/', permanent: true },
+      { source: '/sectors', destination: '/', permanent: true },
+    ];
+  },
+
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
 
