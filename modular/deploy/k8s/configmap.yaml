@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: msai-modular-config
+data:
+  NEXT_PUBLIC_SITE_URL: https://modular.mediastreamai.com
+  DATA_DIR: /data
+  SALES_API_TIMEOUT_MS: "8000"
+  ENQUIRY_RATE_LIMIT: "5"
+  # Loopback origin port behind the Cloudflare Tunnel. Set by deploy.sh from the
+  # value find-tunnel-port.sh reports on the GB10 node — never assumed.
+  PORT: "REPLACED_BY_DEPLOY"
+  HOSTNAME: 127.0.0.1

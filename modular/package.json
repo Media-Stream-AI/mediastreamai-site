@@ -1,0 +1,42 @@
+{
+  "name": "msai-modular",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MSAI Modular — modular AI data centre infrastructure website (modular.mediastreamai.com)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs",
+    "verify:assets": "node scripts/verify-assets.mjs",
+    "sbom": "npx --yes @cyclonedx/cyclonedx-npm@4 --omit dev --output-file sbom.cdx.json"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "pdf-lib": "1.17.1",
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "playwright": "^1.63.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
