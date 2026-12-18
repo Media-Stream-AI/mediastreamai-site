@@ -16,9 +16,10 @@ interface Props {
 
 /** Product-page 3D viewer with cut-away interior toggle. */
 export default function ProductViewer({ model, variants, poster, posterAlt, height = 520 }: Props) {
-  const { ref, stage, error } = useStage({ lazy: true, grid: true, enablePan: false });
+  const { ref, stage, error, manual, activate } = useStage({ lazy: true, grid: true, enablePan: false });
   const [variant, setVariant] = useState(variants[0]!.id);
   const [mode, setMode] = useState<InteriorMode>('closed');
+  const [failed, setFailed] = useState(false);
   const [p, setP] = useState<ProductInstance | null>(null);
 
   useEffect(() => {
@@ -26,13 +27,14 @@ export default function ProductViewer({ model, variants, poster, posterAlt, heig
     let cancelled = false;
     let inst: ProductInstance | null = null;
     (async () => {
+      setFailed(false);
       const { ProductInstance } = await import('@/lib/three/product');
       inst = await ProductInstance.create(model, variant);
       if (cancelled) return inst.dispose();
       stage.content.add(inst.object);
       stage.frame(inst.object, 'iso', false);
       setP(inst);
-    })().catch((e) => console.error('[viewer]', e));
+    })().catch(() => { if (!cancelled) setFailed(true); });
     return () => {
       cancelled = true;
       if (inst) {
@@ -51,11 +53,12 @@ export default function ProductViewer({ model, variants, poster, posterAlt, heig
 
   const current = variants.find((v) => v.id === variant)!;
   return (
-    <div className="viewer" ref={ref} style={{ height }}>
-      {(!p || error) && (
-        <img src={poster} alt={posterAlt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: error ? 1 : 0.5 }} />
+    <div className="viewer responsive-viewer" ref={ref} style={{ height }}>
+      {(!p || error || failed) && (
+        <img src={poster} alt={posterAlt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 1, zIndex: 1 }} />
       )}
-      {!error && (
+      {(manual || error || failed) && <div className="viewer-message"><p>{manual ? "Interactive 3D preview — load when ready." : "3D unavailable. Product specifications remain available."}</p>{(manual || error) && <button className="btn" onClick={activate}>{manual ? "Load 3D model" : "Retry 3D"}</button>}<Link className="btn ghost" href={current.explorer}>Open Explorer</Link></div>}
+      {stage && !error && !failed && (
         <div className="viewer-bar">
           {variants.length > 1 && (
             <div className="seg" role="group" aria-label="Variant" style={{ background: 'rgba(8,12,18,.85)' }}>

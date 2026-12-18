@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
+// Render HTML on request so Next never gives it a one-year static cache lifetime.
+export const dynamic = 'force-dynamic';
+
 export const viewport: Viewport = { themeColor: '#071426', width: 'device-width', initialScale: 1 };
 
 const orgJsonLd = {

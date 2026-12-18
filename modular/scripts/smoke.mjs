@@ -52,7 +52,7 @@ async function api() {
 }
 
 async function pages() {
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: process.env.SMOKE_MOTION === '1' ? 'no-preference' : 'reduce' });
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
   for (const route of ROUTES) {
@@ -62,7 +62,7 @@ async function pages() {
     page.on('pageerror', (e) => errors.push(e.message));
     const res = await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle', timeout: 60_000 });
     if (!res || res.status() !== 200) fail(`${route} status ${res?.status()}`);
-    if (['/', '/explorer', '/products/gpu-pod'].includes(route)) {
+    if (['/explorer', '/products/gpu-pod'].includes(route) || (route === '/' && process.env.SMOKE_MOTION === '1')) {
       await page.waitForFunction(() => !!document.querySelector('canvas'), null, { timeout: 30_000 }).catch(() => fail(`${route} no canvas`));
       await page.waitForTimeout(route === '/' ? 3500 : 2500);
     }
@@ -90,6 +90,37 @@ async function pages() {
     const ref = await page.locator('text=/MSM-\\d{8}-[0-9A-Z]{6}/').first().textContent({ timeout: 15_000 }).catch(() => null);
     ref ? ok(`enquiry submitted ${ref}`) : fail('enquiry submission did not return a reference');
     await page.close();
+  }
+  // Each route must fit narrow touch screens without page-level horizontal scrolling.
+  for (const width of [320, 390, 768]) {
+    const mobile = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    const page = await mobile.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('crash', () => errors.push('page crashed'));
+    for (const route of ROUTES) {
+      const res = await page.goto(BASE + route, { waitUntil: 'networkidle', timeout: 60000 });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+      if (res?.status() !== 200 || overflow) fail(`mobile ${width} ${route}: status ${res?.status()}, overflow ${overflow}`);
+      else ok(`mobile ${width} ${route}`);
+      if (route === '/') {
+        if (await page.locator('canvas').count()) fail('mobile hero automatically created a canvas');
+        await page.getByRole('button', { name: 'MENU', exact: true }).click();
+        if (!(await page.getByRole('navigation', { name: 'Primary' }).isVisible())) fail('mobile menu did not open');
+        await page.getByRole('button', { name: 'CLOSE', exact: true }).click();
+      }
+      if (route === '/explorer') {
+        const load = page.getByRole('button', { name: 'Load 3D explorer' });
+        await load.waitFor({ timeout: 15000 });
+        if (await page.locator('canvas').count()) fail('mobile explorer created canvas without consent');
+        if (width === 390) {
+          await load.click();
+          await page.waitForFunction(() => !!document.querySelector('canvas'), null, { timeout: 30000 }).catch(() => fail('mobile explorer could not activate'));
+        }
+      }
+    }
+    if (errors.length) fail(`mobile ${width}: ${errors.join(' | ')}`);
+    await mobile.close();
   }
   await browser.close();
 }

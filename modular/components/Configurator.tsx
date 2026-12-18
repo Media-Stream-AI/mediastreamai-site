@@ -87,13 +87,13 @@ export default function Configurator() {
       supplementaryMw: r.supplementaryMw,
       programmeDays: r.programmeDays,
     };
-    sessionStorage.setItem('msai-modular-config', JSON.stringify(summary));
+    try { sessionStorage.setItem('msai-modular-config', JSON.stringify(summary)); } catch { /* Storage may be disabled. */ }
     router.push('/contact?from=configurator');
   }
 
   return (
-    <div className="grid" style={{ gridTemplateColumns: 'minmax(280px, 360px) 1fr', alignItems: 'start' }} data-configurator>
-      <form className="card form" onSubmit={(e) => e.preventDefault()} aria-label="Configuration inputs" style={{ position: 'sticky', top: 'calc(var(--header-h) + 16px)' }}>
+    <div className="grid configurator-layout" data-configurator>
+      <form className="card form configurator-inputs" onSubmit={(e) => e.preventDefault()} aria-label="Configuration inputs" >
         <div className="field">
           <label htmlFor="cf-mw">Target capacity (MW)</label>
           <div className="range-row">

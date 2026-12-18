@@ -54,8 +54,9 @@ function isSystem(t: ExplorerTarget): t is 'system-4mw' | 'system-2mw' {
 export default function Explorer({ initial = 'system-4mw' }: { initial?: ExplorerTarget }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const { ref, stage, error } = useStage({ grid: true, enablePan: true, clampPolar: true });
+  const { ref, stage, error, manual, activate } = useStage({ grid: true, enablePan: true, clampPolar: true });
   const [target, setTarget] = useState<ExplorerTarget>(initial);
+  const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [product, setProduct] = useState<ProductInstance | null>(null);
   const [system, setSystem] = useState<SystemBuild | null>(null);
@@ -77,6 +78,9 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
 
   // Read ?model= on first mount.
   const selectTarget = useCallback((t: ExplorerTarget) => {
+    setFailed(false);
+    setProduct(null);
+    setSystem(null);
     setTarget(t);
     setLoading(true);
     setPicked(null);
@@ -132,8 +136,9 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
       }
       setLoading(false);
       setStatus(`${TARGETS.find((t) => t.id === target)?.label} loaded`);
-    })().catch((e) => {
-      console.error('[explorer] load failed', e);
+    })().catch(() => {
+      if (cancelled) return;
+      setFailed(true);
       setStatus('The 3D model could not be loaded.');
       setLoading(false);
     });
@@ -295,6 +300,7 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
   }, [view]);
   const screenshot = useCallback(async () => {
     if (!stage) return;
+    try {
     const blob = await stage.screenshot(2);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -302,12 +308,14 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     setStatus('Screenshot saved');
+    } catch { setStatus('Screenshot unavailable on this device.'); }
   }, [stage, target]);
   const fullscreen = useCallback(() => {
     const el = wrapRef.current;
     if (!el) return;
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void el.requestFullscreen?.();
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => setStatus('Fullscreen unavailable.'));
+    else if (el.requestFullscreen) void el.requestFullscreen().catch(() => setStatus('Fullscreen unavailable.'));
+    else setStatus('Fullscreen unavailable.');
   }, []);
 
   useEffect(() => {
@@ -444,7 +452,7 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           <button className="tool" onClick={reset} title="R">Reset</button>
-          <button className="tool" onClick={screenshot}>Screenshot</button>
+          <button className="tool" disabled={!stage || loading || failed} onClick={screenshot}>Screenshot</button>
           <button className="tool" onClick={fullscreen} title="F">Full screen</button>
           {productSpec && <Link className="tool" href={productSpec.route}>Product page</Link>}
         </div>
@@ -461,16 +469,10 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
       </aside>
 
       <div className="viewer" ref={ref}>
-        {(loading || error) && (
+        {(manual || error || failed) && <div className="viewer-message"><img src="/images/msai-modular-4mw-system-960.webp" alt="MSAI Modular reference system" /><p>{manual ? "Load the interactive model when ready." : "The 3D model is unavailable. Select another model or use the product pages."}</p>{(manual || error) && <button className="btn" onClick={activate}>{manual ? "Load 3D explorer" : "Retry 3D"}</button>}</div>}
+        {loading && !manual && !error && !failed && (
           <div className="loading">
-            {error ? (
-              <div style={{ textAlign: 'center', maxWidth: 420, padding: 20, textTransform: 'none', letterSpacing: 0 }}>
-                <img src="/images/msai-modular-4mw-system-960.webp" alt="MSAI Modular 4 MW system" style={{ marginBottom: 14 }} />
-                3D view needs WebGL, which is unavailable in this browser. Technical details remain available on each product page.
-              </div>
-            ) : (
-              'Loading model…'
-            )}
+            Loading model…
           </div>
         )}
         <div ref={overlayRef} aria-hidden={!showHotspots}>

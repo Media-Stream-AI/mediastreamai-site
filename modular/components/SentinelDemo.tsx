@@ -95,7 +95,7 @@ export default function SentinelDemo() {
         </div>
         <div className="card">
           <span className="kicker">SOFC units (8 × 500 kW)</span>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+          <div className="sentinel-status-grid">
             {f.sofcKw.map((k, i) => (
               <div key={i} className="small mono" style={{ border: '1px solid var(--line)', padding: '8px 10px' }}>
                 U{i + 1}<br /><b style={{ color: k < 450 ? 'var(--amber)' : 'var(--white)' }}>{k.toFixed(0)} kW</b>
