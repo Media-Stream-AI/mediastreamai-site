@@ -9,6 +9,11 @@
 #   NAMESPACE      default msai-modular
 #   KUBECTL        default "kubectl" (k3s: "k3s kubectl")
 #   SMOKE=1        run scripts/smoke.mjs against the loopback origin after rollout (needs node + playwright)
+#   HOST_PULL_SECRET  imagePullSecret for the MSAI HOST registry (e.g. msai-registry-pull), so MSAI HOST
+#                  can later redeploy this Deployment by image swap. Use with NAMESPACE=tenant-<id>.
+#
+# If NAMESPACE already exists (e.g. an MSAI HOST tenant namespace) it is used as-is: the Namespace
+# object is not applied, so its labels and quotas are never changed.
 #
 # On any failure after apply, the previous ReplicaSet is restored with `rollout undo`.
 set -euo pipefail
@@ -23,6 +28,7 @@ BASE="$HERE/../k8s"
 [[ "$ORIGIN_PORT" =~ ^[0-9]+$ ]] && (( ORIGIN_PORT >= 1024 && ORIGIN_PORT <= 65535 )) || { echo "invalid ORIGIN_PORT" >&2; exit 2; }
 
 # Refuse to take a port another process already listens on (unless it is our own pod).
+command -v ss >/dev/null || { echo "ss (iproute2) is required for the port check" >&2; exit 2; }
 if ss -Htln "sport = :$ORIGIN_PORT" | grep -q . ; then
   OWNER=$($K -n "$NS" get pods -l app.kubernetes.io/name=msai-modular -o name 2>/dev/null | head -1 || true)
   if [[ -z "$OWNER" ]]; then echo "port $ORIGIN_PORT is in use by another process — aborting" >&2; exit 3; fi
@@ -50,7 +56,22 @@ patches:
         path: /spec/template/spec/containers/0/ports/0/containerPort
         value: $ORIGIN_PORT
 YAML
-[[ "$NS" != "msai-modular" ]] && sed -i "s/^  name: msai-modular$/  name: $NS/" "$WORK/base/namespace.yaml"
+if [[ -n "${HOST_PULL_SECRET:-}" ]]; then
+  [[ "$HOST_PULL_SECRET" =~ ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$ ]] || { echo "invalid HOST_PULL_SECRET" >&2; exit 2; }
+  cat >> "$WORK/kustomization.yaml" <<YAML
+  - target: { kind: Deployment, name: msai-modular }
+    patch: |-
+      - op: add
+        path: /spec/template/spec/imagePullSecrets
+        value: [{ name: "$HOST_PULL_SECRET" }]
+YAML
+fi
+if $K get namespace "$NS" >/dev/null 2>&1; then
+  echo "namespace $NS exists — using it as-is (Namespace object not applied)"
+  sed -i '/^  - namespace.yaml$/d' "$WORK/base/kustomization.yaml"
+elif [[ "$NS" != "msai-modular" ]]; then
+  sed -i "s/^  name: msai-modular$/  name: $NS/" "$WORK/base/namespace.yaml"
+fi
 
 echo "== render"; $K kustomize "$WORK" > "$WORK/rendered.yaml"
 grep -q REPLACED_BY_DEPLOY "$WORK/rendered.yaml" && { echo "unrendered placeholder remains" >&2; exit 4; }

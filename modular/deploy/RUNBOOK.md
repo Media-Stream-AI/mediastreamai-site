@@ -131,3 +131,55 @@ kubectl -n msai-modular rollout restart deploy/msai-modular
 
 3. Enquiries already stored as `not-configured` are not picked up by the outbox (it only drains `pending`). They
    need a reviewed, manual re-queue to `pending`; no tool for that exists yet. Until then, export them to Sales by hand.
+
+## 8. MSAI HOST admin (cloud.mediastreamai.com/host/admin)
+
+Both sites are managed by MSAI HOST as applications in the MSAI tenant. `/host/admin` then lists them with
+**Redeploy** (build latest `main` through the isolated HOST worker) and **Rollback** (to any healthy release). Every
+action is audited.
+
+| HOST app | Repository | Build | Port | Domains |
+|---|---|---|---|---|
+| `msai-corporate` | `Media-Stream-AI/mediastreamai-site` | `Dockerfile`, context `.` | 3000 | `mediastreamai.com`, `www.mediastreamai.com` |
+| `msai-modular` | `Media-Stream-AI/mediastreamai-site` | `modular/Dockerfile`, context `modular` | 3100 | `modular.mediastreamai.com` |
+
+Both serve `GET /health`, which the HOST worker uses for its readiness and liveness probes.
+
+1. **Commission Modular once in the tenant namespace.** HOST then adopts the Deployment and only swaps its image,
+   keeping the `/data` volume, the secret and the loopback tunnel origin. The existing namespace is used as-is.
+
+```bash
+NAMESPACE=tenant-<MSAI tenant id> HOST_PULL_SECRET=msai-registry-pull \
+IMAGE=ghcr.io/media-stream-ai/msai-modular@sha256:<digest> ORIGIN_PORT=<port> \
+  bash modular/deploy/scripts/deploy.sh
+```
+
+   Create `msai-modular-secrets` in that namespace first (§2). If the tenant namespace's Pod Security level rejects
+   `hostNetwork`, the apply fails and nothing changes. In that case route through the HOST ingress instead.
+
+2. **Register both apps and their domains.** Run this on the GB10 node from a `msai-cloud-portal-new` checkout. It
+   needs a token with `workload:read` and `workload:write`; keep the token out of shell history.
+
+```bash
+python3 deploy/migration/register-msai-estate-via-host.py
+```
+
+```bash
+read -rs MSAI_HOST_TOKEN && export MSAI_HOST_TOKEN
+python3 deploy/migration/register-msai-estate-via-host.py --register
+```
+
+   The first run is a read-only plan. `--register` creates any missing apps, then prints a
+   `_msai-host.<hostname>` TXT record for each domain. Publish those records in Cloudflare, then select
+   **Verify domain** in HOST. Verifying a domain changes no routing: public traffic stays on the Cloudflare Tunnel.
+
+3. **Redeploy.** Use `/host/admin` → **Redeploy**, or the command below. The HOST worker must report ready
+   (BuildKit, registry, kubectl).
+
+```bash
+python3 deploy/migration/register-msai-estate-via-host.py --deploy msai-modular
+```
+
+4. **Automatic redeploy on push** (optional): enable the HOST GitHub webhook for each app (HOST → Apps →
+   GitHub). A push to `main` then queues a build of the pushed commit. The two apps share one repository, so a push
+   rebuilds both.
