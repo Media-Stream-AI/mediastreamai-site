@@ -30,7 +30,10 @@ ENV NODE_ENV=production \
     DATA_DIR=/data \
     GIT_SHA=${GIT_SHA} \
     APP_VERSION=${APP_VERSION}
-RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app && mkdir -p /data && chown app:app /data
+# The runtime only runs `node server.js`: drop package managers (smaller surface, no npm CVEs).
+RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+      /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-* \
+ && addgroup -S -g 10001 app && adduser -S -u 10001 -G app app && mkdir -p /data && chown app:app /data
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/public ./public

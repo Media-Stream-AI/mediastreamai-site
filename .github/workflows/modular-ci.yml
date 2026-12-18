@@ -140,8 +140,13 @@ jobs:
           cache-to: type=gha,scope=modular,mode=max
       - name: Image vulnerability scan (fail on critical)
         working-directory: .
+        env:
+          # The GHCR package is private: Trivy pulls the pushed digest with the job token.
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          docker run --rm aquasec/trivy:0.58.1 image --exit-code 1 --severity CRITICAL --ignore-unfixed \
+          docker run --rm -e TRIVY_USERNAME -e TRIVY_PASSWORD ghcr.io/aquasecurity/trivy:0.58.1 image \
+            --exit-code 1 --severity CRITICAL --ignore-unfixed \
             "${IMAGE_NAME}@${{ steps.push.outputs.digest }}"
       - uses: actions/attest-build-provenance@v2
         with:
