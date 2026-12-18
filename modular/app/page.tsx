@@ -3,6 +3,7 @@ import { HERO_METRICS } from '@/lib/site/config';
 import { calculate, facilityDemandMw, round } from '@/lib/calc/engineering';
 import { PRODUCTS } from '@/lib/spec/registry';
 import { CtaBand, Figure } from '@/components/site/blocks';
+import { imageBackdrop, imageTone } from '@/lib/images';
 import HeroLoader from '@/components/three/HeroLoader';
 
 const base = { basis: 'generation', architecture: 'hybrid', pue: 1.2, loadFactor: 0.85, sofcEfficiency: 0.58, generationRedundancy: 'N', deliveryDays: 0 } as const;
@@ -67,8 +68,10 @@ export default function Home() {
               { p: PRODUCTS['power-pod-48'], img: '/images/msai-modular-4-8mw-it-power-pod', k: 'Power', href: '/products/power-pod' },
               { p: PRODUCTS['gpu-pod'], img: '/images/msai-modular-gpu-compute-pod', k: 'Compute' },
             ].map(({ p, img, k, href }) => (
-              <Link className="card link" href={href ?? p.route} key={p.id} style={{ padding: 0 }}>
-                <img src={`${img}-960.webp`} alt="" loading="lazy" width={960} height={640} style={{ aspectRatio: '3 / 2', objectFit: 'cover', borderBottom: '1px solid var(--line)' }} />
+              <Link className="card link studio" href={href ?? p.route} key={p.id} style={{ padding: 0, ['--studio-bg' as string]: imageTone(img) }}>
+                <div className="media" style={{ background: imageBackdrop(img) }}>
+                  <img src={`${img}-960.webp`} alt="" loading="lazy" decoding="async" width={960} height={640} style={{ aspectRatio: '3 / 2', objectFit: 'cover' }} />
+                </div>
                 <div style={{ padding: 24 }}>
                   <span className="kicker">{k}</span>
                   <h3>{p.name.replace('MSAI Modular ', '')}</h3>

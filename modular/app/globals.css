@@ -131,6 +131,23 @@ p { margin: 0 0 1em; color: #d4dbe5; }
 .card::before { content: ''; position: absolute; top: -1px; left: -1px; width: 18px; height: 18px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
 .figure { border: 1px solid var(--line); background: var(--navy); position: relative; overflow: hidden; }
 .figure img { width: 100%; height: 100%; object-fit: cover; }
+/* Studio renders sit in a panel painted with their own edge colours (lib/images.ts); the image
+   edges are feathered into it so no hard rectangle shows against the dark page. */
+.media { display: block; line-height: 0; }
+.media img { display: block; width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(180deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(180deg, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect; }
+/* Panels holding a studio render take the render's own colour (see lib/images.ts), so the image and
+   its card read as one surface instead of a light square on the dark page. Dark text keeps AA contrast. */
+.studio { background: var(--studio-bg); border-color: rgba(7, 20, 38, 0.22); }
+.studio h3 { color: var(--navy); }
+.studio p { color: #0b1626; }
+.studio .kicker { color: var(--navy); font-weight: 600; }
+.card.studio::before { border-color: var(--navy); }
+.card.link.studio:hover { border-color: var(--cyan); }
+.figure.studio figcaption { background: var(--studio-bg); color: #0b1626; border-top-color: rgba(7, 20, 38, 0.14); }
 .figure figcaption { font-size: 0.75rem; color: var(--steel-2); padding: 10px 14px; border-top: 1px solid var(--line); background: rgba(7, 20, 38, 0.9); }
 .stat-row { display: flex; flex-wrap: wrap; gap: 28px; margin: 22px 0; }
 .stat b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; display: block; line-height: 1; }
