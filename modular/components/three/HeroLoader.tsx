@@ -14,7 +14,8 @@ const HeroSystem = dynamic(() => import('./HeroSystem'), { ssr: false, loading: 
 
 /**
  * The hero scene is decorative (non-interactive), so constrained devices get the static
- * visualisation instead of a continuously animating WebGL scene. The 3D explorer,
+ * visualisation instead of a continuously animating WebGL scene. Reduced-motion users keep the
+ * 3D hero: HeroSystem renders it once without animation, so it idles at zero GPU cost. The 3D explorer,
  * configurator and product viewers remain available on every device.
  */
 function wantsLiveHero(): boolean {
@@ -23,7 +24,6 @@ function wantsLiveHero(): boolean {
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) return false;
   if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency < 4) return false;
   if (window.matchMedia('(max-width: 900px), (pointer: coarse)').matches) return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   return true;
 }
 
