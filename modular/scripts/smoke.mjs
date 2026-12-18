@@ -26,6 +26,8 @@ async function api() {
   const h = await fetch(`${BASE}/api/health`);
   const hj = await h.json();
   h.status === 200 && hj.status === 'ok' ? ok(`/api/health ${hj.version} ${hj.registry}`) : fail(`/api/health ${h.status}`);
+  const hh = await fetch(`${BASE}/health`);
+  hh.status === 200 && (await hh.json()).status === 'ok' ? ok('/health (MSAI HOST probe)') : fail(`/health ${hh.status}`);
   const r = await fetch(`${BASE}/api/ready`);
   r.status === 200 ? ok('/api/ready') : fail(`/api/ready ${r.status}`);
   const home = await fetch(`${BASE}/`);
