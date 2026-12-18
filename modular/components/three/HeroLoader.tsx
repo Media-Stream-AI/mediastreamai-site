@@ -14,12 +14,12 @@ const HeroSystem = dynamic(() => import('./HeroSystem'), { ssr: false, loading: 
 
 /**
  * The hero scene is decorative (non-interactive), so constrained devices get the static
- * visualisation instead of a continuously animating WebGL scene. Reduced-motion users keep the
- * 3D hero: HeroSystem renders it once without animation, so it idles at zero GPU cost. The 3D explorer,
+ * visualisation instead of a continuously animating WebGL scene. Reduced-motion users also keep the poster. The 3D explorer,
  * configurator and product viewers remain available on every device.
  */
 function wantsLiveHero(): boolean {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (nav.connection?.saveData) return false;
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) return false;
   if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency < 4) return false;
@@ -31,8 +31,9 @@ export default function HeroLoader() {
   const [live, setLive] = useState(false);
   useEffect(() => {
     // Client-only capability check; the server always renders the poster.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLive(wantsLiveHero());
+    if (!wantsLiveHero()) return;
+    const timer = window.setTimeout(() => setLive(true), 1200);
+    return () => window.clearTimeout(timer);
   }, []);
   return live ? <HeroSystem /> : <Poster />;
 }

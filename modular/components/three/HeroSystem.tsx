@@ -38,7 +38,7 @@ export default function HeroSystem() {
       }
       stage.invalidate();
       setBuild(b);
-    })().catch((e) => console.error('[hero] load failed', e));
+    })().catch(() => { /* Keep the poster if the model cannot be loaded. */ });
     return () => {
       cancelled = true;
       stopAnim?.();
