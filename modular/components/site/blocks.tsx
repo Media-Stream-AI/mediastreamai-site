@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BASIS_LABEL, STATUS_LABEL, SOURCES, type SpecValue, type Component } from '@/lib/spec/registry';
+import { imageBackdrop, imageTone } from '@/lib/images';
 
 export function PageHead({ eyebrow, title, lede, crumbs, children }: { eyebrow: string; title: React.ReactNode; lede?: React.ReactNode; crumbs?: { href: string; label: string }[]; children?: React.ReactNode }) {
   return (
@@ -113,8 +114,10 @@ export function Figure({ src, alt, caption, sizes = '(max-width: 900px) 100vw, 5
   // src is the base path without width suffix; derivatives exist at -960 and full width.
   const full = FULL[src] ?? 1536;
   return (
-    <figure className="figure" style={{ margin: 0 }}>
-      <img src={`${src}-${full}.webp`} srcSet={`${src}-960.webp 960w, ${src}-${full}.webp ${full}w`} sizes={sizes} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" width={full} height={Math.round(full * (RATIO[src] ?? 2 / 3))} />
+    <figure className={imageTone(src) ? 'figure studio' : 'figure'} style={{ margin: 0, ['--studio-bg' as string]: imageTone(src) }}>
+      <div className="media" style={{ background: imageBackdrop(src) }}>
+        <img src={`${src}-${full}.webp`} srcSet={`${src}-960.webp 960w, ${src}-${full}.webp ${full}w`} sizes={sizes} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" width={full} height={Math.round(full * (RATIO[src] ?? 2 / 3))} />
+      </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

@@ -183,3 +183,34 @@ python3 deploy/migration/register-msai-estate-via-host.py --deploy msai-modular
 4. **Automatic redeploy on push** (optional): enable the HOST GitHub webhook for each app (HOST → Apps →
    GitHub). A push to `main` then queues a build of the pushed commit. The two apps share one repository, so a push
    rebuilds both.
+
+## 9. Live deployment: Docker on the GB10 node (current production)
+
+The GB10 node (`zgx-4a5b`, aarch64) has Docker but no Kubernetes, so production runs as a single
+hardened container rather than the k8s manifests above:
+
+| Item | Value |
+|---|---|
+| Container | `msai-modular` (read-only rootfs, `--cap-drop ALL`, `no-new-privileges`, uid 10001) |
+| Origin | `127.0.0.1:18181` → container port 3100 (loopback only) |
+| Data | Docker volume `msai-modular-data` mounted at `/data` (enquiry store + outbox) |
+| Secrets | `/etc/msai-modular/env` (root, mode 600): `OUTBOX_TOKEN`, `IP_HASH_SALT` |
+| Tunnel | `msai-gb10-pilot` ingress `modular.mediastreamai.com` → `http://127.0.0.1:18181` |
+| Cloudflare | Configuration rule `disable_rum` for `modular.mediastreamai.com` only (no analytics beacon) |
+| State | `/var/lib/msai-modular/{current,previous}-image` |
+
+The CI image is amd64-only, so the image is built on the node.
+
+**Redeploy** (fetches `main`, builds, starts a candidate on `127.0.0.1:18199`, checks health,
+commit, readiness, key routes, HTML revalidation and gzip, then swaps; it restores the previous
+container automatically if the live checks fail):
+
+```bash
+sudo bash ~/mediastreamai-site/modular/deploy/scripts/docker-redeploy.sh
+```
+
+**Rollback**: `sudo bash ~/mediastreamai-site/modular/deploy/scripts/docker-redeploy.sh --rollback`
+
+**Caching**: HTML is `max-age=0, must-revalidate` (always fresh after a redeploy). `/_next/static` is
+content-hashed and immutable. Models and images are cached for 7 days and served gzip-compressed.
+No Cloudflare purge is needed for a normal redeploy.

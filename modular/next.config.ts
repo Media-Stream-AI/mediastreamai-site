@@ -44,6 +44,15 @@ const config: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // HTML routes revalidate on every visit, replacing Next's default `s-maxage=31536000` so a redeploy
+      // is never masked by a stale cached page pointing at chunks that no longer exist. Hashed
+      // /_next/static assets keep Next's immutable caching. (Cloudflare Web Analytics injection is off for
+      // this host via a zone configuration rule, disable_rum; `no-transform` is deliberately not used
+      // because it also disables gzip/brotli.)
+      {
+        source: '/((?!_next/|api/|models/|images/|brand/|favicon|icon|apple-icon|og\\.png).*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      },
       { source: '/models/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
       { source: '/images/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
     ];

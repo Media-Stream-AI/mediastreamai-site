@@ -8,7 +8,7 @@ import type { SystemBuild } from '@/lib/three/system';
 export default function HeroSystem() {
   const [build, setBuild] = useState<SystemBuild | null>(null);
   const [t0] = useState(() => (typeof performance !== 'undefined' ? performance.now() : 0));
-  const { ref, stage, error } = useStage({ background: null, grid: true, autoRotate: false, enablePan: false, clampPolar: true, maxPixelRatio: 1.75, interactive: false });
+  const { ref, stage, error } = useStage({ background: null, grid: true, autoRotate: false, enablePan: false, clampPolar: true, interactive: false });
 
   useEffect(() => {
     if (!stage) return;

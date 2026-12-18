@@ -25,6 +25,8 @@ export interface StageOptions {
   /** Disable user camera input (decorative scenes that must not capture scroll/touch). */
   interactive?: boolean;
   onFrame?: (dt: number, t: number) => void;
+  /** Frame-rate cap for ambient animation (auto-rotate, flow paths) when the user is not interacting. */
+  ambientFps?: number;
 }
 
 export class Stage {
@@ -50,6 +52,8 @@ export class Stage {
   private resizeObs: ResizeObserver;
   private interObs: IntersectionObserver;
   private onFrame?: (dt: number, t: number) => void;
+  private readonly ambientFrameMs: number;
+  private lastRender = 0;
   private readonly frameListeners = new Set<() => void>();
   private envRT: THREE.WebGLRenderTarget;
   private boundsRadius = 10;
@@ -57,9 +61,12 @@ export class Stage {
 
   constructor(container: HTMLElement, opts: StageOptions = {}) {
     this.container = container;
-    this.maxPixelRatio = opts.maxPixelRatio ?? 1.75;
+    this.maxPixelRatio = opts.maxPixelRatio ?? 1.5;
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, this.maxPixelRatio);
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: opts.background === null, powerPreference: 'high-performance' });
+    this.ambientFrameMs = 1000 / (opts.ambientFps ?? 30);
+    // MSAA quadruples framebuffer memory; at ≥1.5× pixel ratio it adds little, so drop it there.
+    // 'default' power preference avoids forcing a discrete-GPU switch (a known crash/flicker source on dual-GPU laptops).
+    this.renderer = new THREE.WebGLRenderer({ antialias: this.pixelRatio < 1.5, alpha: opts.background === null, powerPreference: 'default' });
     this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -194,9 +201,12 @@ export class Stage {
       const dt = Math.min(0.1, (now - this.last) / 1000);
       this.last = now;
       const changed = this.controls.update(dt);
-      if (this.animating > 0 || this.controls.autoRotate) this.needsRender = true;
+      // Ambient-only frames (no user input, no explicit invalidate) are throttled to ambientFps.
+      const ambient = !this.needsRender && !changed && (this.animating > 0 || this.controls.autoRotate);
+      if (ambient && now - this.lastRender >= this.ambientFrameMs) this.needsRender = true;
       if (changed) this.needsRender = true;
       if (this.needsRender) {
+        this.lastRender = now;
         this.onFrame?.(dt, (now - this.start) / 1000);
         this.needsRender = false;
         const t0 = performance.now();
@@ -205,7 +215,7 @@ export class Stage {
         this.adapt(performance.now() - t0, dt);
       }
       // Keep ticking while damping/animation may still produce frames.
-      if (changed || this.animating > 0 || this.controls.autoRotate || this.needsRender) {
+      if (changed || ambient || this.animating > 0 || this.controls.autoRotate || this.needsRender) {
         this.raf = requestAnimationFrame(tick);
       } else {
         // One more frame to let damping settle, then idle.
@@ -421,6 +431,9 @@ export class Stage {
       }
     });
     this.renderer.dispose();
+    // Release the GL context now rather than waiting for GC: browsers cap live contexts (~16) and
+    // client-side navigation between 3D pages otherwise accumulates them until the tab is killed.
+    this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
 }
@@ -445,7 +458,10 @@ export function viewDirection(view: ViewName): THREE.Vector3 {
 export function hasWebGL(): boolean {
   try {
     const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
+    // Free the probe context immediately so it does not count against the browser's context limit.
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !!gl;
   } catch {
     return false;
   }
