@@ -1,0 +1,147 @@
+{
+  "generated": "2026-12-18",
+  "count": 26,
+  "files": [
+    {
+      "path": "assets/source-images/msai-4-8mw-modular-power-pod.original.webp",
+      "bytes": 219354,
+      "sha256": "4c3eb26ecf2d35e3176b700e6930cf584261b2dfed1a8c553d40340d48947e16",
+      "note": "Original supplied image (source of record)."
+    },
+    {
+      "path": "assets/source-images/msai-modular-2mw-sofc-array.original.webp",
+      "bytes": 247824,
+      "sha256": "896de6429532053f85594dbf0ff5e17e8fde13456f45897b99cc197c7669a9f5",
+      "note": "Original supplied image (source of record)."
+    },
+    {
+      "path": "assets/source-images/msai-modular-4mw-ai-data-centre.original.webp",
+      "bytes": 271272,
+      "sha256": "36e895fe535ad37470a9dc8d2f853cee9bea142b8f9746196f0588410b5d0440",
+      "note": "Original supplied image (source of record)."
+    },
+    {
+      "path": "assets/source-images/msai-modular-logo.original.webp",
+      "bytes": 122802,
+      "sha256": "372f5e5d18fa2ccafa2ad7356dbe0dce882c66acbccfd9e00154edecfecfa125",
+      "note": "Original supplied image (source of record)."
+    },
+    {
+      "path": "assets/source-images/msai-modular-two-tier-gpu-pod.original.webp",
+      "bytes": 311118,
+      "sha256": "b5b10c8e4d2df4722e8589489fe10a5c5f04f0a4488c2660a7108a1aa0bcf52c",
+      "note": "Original supplied image (source of record)."
+    },
+    {
+      "path": "assets/source-images/twin-tier-gpu-pods-warehouse.original.webp",
+      "bytes": 339668,
+      "sha256": "8d6eae2d30afad478c714a6850ca5520b400d5aa716df80aecad3fc2e956002c",
+      "note": "Original supplied image (source of record)."
+    },
+    {
+      "path": "public/apple-icon.png",
+      "bytes": 733,
+      "sha256": "e530349564e9c1cdedcf309eb021c0a60271bc2a1d73424545a588eea4ea1377"
+    },
+    {
+      "path": "public/brand/msai-modular-logo-light.webp",
+      "bytes": 57462,
+      "sha256": "bbe69529afcf660e8bf73008bb35ef041ecb0a0374edb5661afd616deac38900"
+    },
+    {
+      "path": "public/brand/msai-modular-logo.webp",
+      "bytes": 61056,
+      "sha256": "df666ca18bc01d7cdbc9688027a0ddfbc89d71d4adc52a2434c3588a89f528d2"
+    },
+    {
+      "path": "public/icon.svg",
+      "bytes": 242,
+      "sha256": "14b333aabe0639f58a2b7147f201bfd08d587eb40ce53b740cc19a62263e89be"
+    },
+    {
+      "path": "public/images/msai-modular-2mw-sofc-array-1536.webp",
+      "bytes": 163246,
+      "sha256": "60ee2899c291ab03b0352858f179475142e4f144dbb0f17580cf64cd6be49b26"
+    },
+    {
+      "path": "public/images/msai-modular-2mw-sofc-array-960.webp",
+      "bytes": 78744,
+      "sha256": "93f64eb51383baee4f7424590e915b505b980dd5bb1bb0c510f25d27e5a50a55"
+    },
+    {
+      "path": "public/images/msai-modular-2mw-system-1536.webp",
+      "bytes": 182336,
+      "sha256": "150093682e019e701c33ed097d80f571e0a24e9c55fafa79f9503ad3d29a2067",
+      "note": "Derived from supplied 2 MW system image; third-party label removed."
+    },
+    {
+      "path": "public/images/msai-modular-2mw-system-960.webp",
+      "bytes": 94348,
+      "sha256": "3471da82737f2470417ab4271e1aeb5468ea0afa96a05f31269a4464a7f1634f",
+      "note": "Derived from supplied 2 MW system image; third-party label removed."
+    },
+    {
+      "path": "public/images/msai-modular-4-8mw-it-power-pod-1536.webp",
+      "bytes": 133302,
+      "sha256": "fde878a301cd7e1e21b09b1addd44085645630dcec3427f1cf373629f2942e14"
+    },
+    {
+      "path": "public/images/msai-modular-4-8mw-it-power-pod-960.webp",
+      "bytes": 65332,
+      "sha256": "113e8ab51b319e06518d970225fe935a0ec9dca55827ac918ff86f8afa651459"
+    },
+    {
+      "path": "public/images/msai-modular-4mw-system-1600.webp",
+      "bytes": 161998,
+      "sha256": "c44b95bedda4cea4585b22c9fc72b51e1f00b11526c9df4567df5f9a2e9ba2b1"
+    },
+    {
+      "path": "public/images/msai-modular-4mw-system-960.webp",
+      "bytes": 79482,
+      "sha256": "116b15bd263fe32efd4324782f04ee30a45e74503aa2012d667d1068f62e4eb4"
+    },
+    {
+      "path": "public/images/msai-modular-gpu-compute-pod-1536.webp",
+      "bytes": 175838,
+      "sha256": "dc0f76f0d7c3fc39b22ea8931b1a3e33df1763a8760cde817f1645d1d684a79f"
+    },
+    {
+      "path": "public/images/msai-modular-gpu-compute-pod-960.webp",
+      "bytes": 82272,
+      "sha256": "8f202696fc701c7d27ffc8a08386b6f578dda0266ab6a1acde567adeb2be575a"
+    },
+    {
+      "path": "public/images/msai-modular-gpu-pods-warehouse-1570.webp",
+      "bytes": 219374,
+      "sha256": "db248c444b6413615cbce6beaa855687766b25b8229d99297373487af1fccc07"
+    },
+    {
+      "path": "public/images/msai-modular-gpu-pods-warehouse-960.webp",
+      "bytes": 103148,
+      "sha256": "8329333c72446952f76bec897f1fd91f67ebe2931f15cbab552fb4ed18cd4c71"
+    },
+    {
+      "path": "public/models/gpu.glb",
+      "bytes": 377352,
+      "sha256": "510ca7437e6132d036ea9f7ca9cd4f0cf33faf7c42eff9d9edb575f1a453462b",
+      "note": "Supplied GLB, unmodified. Two-tier GPU Compute POD exterior."
+    },
+    {
+      "path": "public/models/pod.glb",
+      "bytes": 279472,
+      "sha256": "5b54947f149db1cd5729e826c3645c5e70cf1bf447506a6358b1f2417d68458c",
+      "note": "Supplied GLB, unmodified. IT Power POD exterior (40 ft shell)."
+    },
+    {
+      "path": "public/models/sofc.glb",
+      "bytes": 266212,
+      "sha256": "c6208f88ec8ffbe44200495f370578c75bb5108c165399fe97543de204a9e2f4",
+      "note": "Supplied GLB, unmodified. 2 MW SOFC Array (4 × 500 kW)."
+    },
+    {
+      "path": "public/og.png",
+      "bytes": 423716,
+      "sha256": "03faf3894153a8600c61e8dc4addb1db06be609dd84fa46d44275e00c349365d"
+    }
+  ]
+}

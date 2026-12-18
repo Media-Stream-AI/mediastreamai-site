@@ -1,0 +1,42 @@
+# Retries forwarding of stored enquiries to the Sales Platform every 5 minutes.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: msai-modular-outbox
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 120
+      template:
+        spec:
+          hostNetwork: true # reach the loopback-bound origin
+          dnsPolicy: ClusterFirstWithHostNet
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: drain
+              image: curlimages/curl:8.11.1
+              env:
+                - name: PORT
+                  valueFrom: { configMapKeyRef: { name: msai-modular-config, key: PORT } }
+                - name: OUTBOX_TOKEN
+                  valueFrom: { secretKeyRef: { name: msai-modular-secrets, key: OUTBOX_TOKEN } }
+              command: ["/bin/sh", "-c"]
+              args:
+                - 'curl -fsS -m 100 -X POST -H "Authorization: Bearer ${OUTBOX_TOKEN}" "http://127.0.0.1:${PORT}/api/internal/outbox"'
+              resources:
+                requests: { cpu: 10m, memory: 16Mi }
+                limits: { cpu: 100m, memory: 32Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: [ALL] }

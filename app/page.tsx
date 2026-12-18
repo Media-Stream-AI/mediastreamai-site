@@ -12,7 +12,7 @@
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, Boxes, Shield, Sparkles, Factory,
-  Server, Lock, Globe, Brain, Radio, Snowflake, Zap, Bot, AppWindow, Eye,
+  Lock, Globe, Brain, Radio, Bot, AppWindow, Eye,
 } from "lucide-react";
 import Reveal from "../components/Reveal";
 import StackDiagram from "../components/site/StackDiagram";
@@ -20,9 +20,10 @@ import StackFit from "../components/site/StackFit";
 import PlatformGrid from "../components/site/PlatformGrid";
 import CloudSection from "../components/site/CloudSection";
 import CubeHero from "../components/site/cubes/CubeHero";
+import ModularShowcase from "../components/site/ModularShowcase";
 import { VideoFrame } from "../components/site/VideoFX";
 import { MOTHER_MODELS, FAMILY_PARAMETERS, FAMILY_COUNT, MOTHER_AI_SITE } from "../lib/mother-models";
-import { CAPACITY_PHASES, PHASE_ONE, PHASE_TWO, PHASE_THREE } from "../lib/capacity";
+import { CAPACITY_PHASES } from "../lib/capacity";
 
 /* ------------------------------------------------------------------ */
 /* Headline figures                                                    */
@@ -37,26 +38,6 @@ const MARQUEE = [
   "Sovereign compute", "MOTHER CORE", "MOTHER LLM", "MOTHER T2V", "MOTHER DeepVision",
   "MOTHER EXO", "IntuiTV Studio", "AUTM.ai", "IntuiStudio", "IntuiTV", "Playout",
   "MOTHER Defence", "Horizon free cooling", "Manchester humanoid factory",
-];
-
-/* ------------------------------------------------------------------ */
-/* Layer 03 / 02 / 01 - the compute we own                             */
-/* ------------------------------------------------------------------ */
-
-const COMPUTE_TILES = [
-  { k: PHASE_ONE.capacity, v: "Phase One · live" },
-  { k: PHASE_TWO.capacity, v: "Phase Two · Dec 2026" },
-  { k: "2,048", v: "× NVIDIA H200" },
-  { k: "1,600", v: "× NVIDIA B300" },
-  { k: "2,000", v: "× AMD MI355X" },
-  { k: "PUE 1.10", v: "Free-cooled" },
-];
-
-const COMPUTE_POINTS = [
-  { icon: Zap, label: "Island-mode gas-CHP power, N+1, on UK freehold" },
-  { icon: Snowflake, label: "Horizon free cooling and CHP heat reuse - chillers as trim only" },
-  { icon: Server, label: "Direct liquid cooling, up to 58 kW per rack" },
-  { icon: Lock, label: "Air-gapped secure enclave for defence workloads" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -204,68 +185,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= COMPUTE ================= */}
-      <section className="relative py-10 md:py-16">
-        <div className="container-custom">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-ember/20 bg-gradient-to-br from-ember/[0.08] via-night-800/60 to-night-800/60 p-8 md:p-14">
-              <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-ember/10 blur-3xl" />
-              <div className="relative grid items-center gap-10 lg:grid-cols-2">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="chip !border-ember/30 !text-ember" style={{ background: "rgba(245,158,11,0.08)" }}>
-                      Layers 01–03 · we own the compute
-                    </span>
-                    <span className="chip !border-emerald-400/30 !text-emerald-300" style={{ background: "rgba(52,211,153,0.08)" }}>
-                      ● Phase One · {PHASE_ONE.capacity} live
-                    </span>
-                  </div>
-                  <h2 className="mt-5 font-display text-4xl leading-[0.95] md:text-5xl">
-                    Sovereign data centre,<br />
-                    <span className="text-gradient-ember">built in three phases.</span>
-                  </h2>
-                  <p className="mt-5 max-w-xl text-lg text-muted">
-                    A UK freehold site with <span className="text-mist">Phase One at {PHASE_ONE.capacity}, live now</span>,
-                    <span className="text-mist"> Phase Two at {PHASE_TWO.capacity} from December 2026</span> and Phase Three
-                    at {PHASE_THREE.capacity} from Q1 2028.
-                    Island-mode gas-CHP power, direct liquid cooling and the Horizon free-cooling and heat-reuse
-                    cascade - and MOTHER AI running the facility itself.
-                  </p>
-                  <ul className="mt-7 space-y-3">
-                    {COMPUTE_POINTS.map((p) => (
-                      <li key={p.label} className="flex items-center gap-3 text-mist">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-hair bg-white/5 text-ember">
-                          <p.icon className="h-4 w-4" />
-                        </span>
-                        <span className="text-[15px]">{p.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                    <Link href="/colocation" className="btn-ember inline-flex text-base">
-                      Colocation &amp; GPU capacity <ArrowRight className="h-5 w-5" />
-                    </Link>
-                    <Link href="/technology" className="btn-ghost inline-flex px-6 py-3 text-base">
-                      Cooling, power &amp; heat reuse
-                    </Link>
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  <VideoFrame src="/video/dc3-twin.mp4" label="Horizon digital twin · DC1-B" />
-                  <div className="grid grid-cols-3 gap-3">
-                    {COMPUTE_TILES.map((s) => (
-                      <div key={s.v} className="card-night p-3 text-center">
-                        <div className="font-display text-base text-ember">{s.k}</div>
-                        <div className="mt-1 text-[9px] uppercase tracking-widest text-muted">{s.v}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* ================= MSAI MODULAR · layers 01–03 ================= */}
+      <ModularShowcase />
 
       {/* ================= MODELS ================= */}
       <section className="section-padding">

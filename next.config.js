@@ -27,7 +27,7 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
       "media-src 'self' blob: https://streams.intuitv.app https://stream.intuitv.app https://cdn.intuitv.app https://*.intuitv.app https://*.mediastreamai.com",
-      "connect-src 'self' https://*.intuitv.app https://api.intuitv.app https://*.mediastreamai.com https://api.stripe.com https://cloudflareinsights.com https://sentinel.motherai.uk",
+      "connect-src 'self' blob: data: https://*.intuitv.app https://api.intuitv.app https://*.mediastreamai.com https://api.stripe.com https://cloudflareinsights.com https://sentinel.motherai.uk",
       "frame-src 'self' https://js.stripe.com https://hooks.stripe.com",
       "worker-src 'self' blob:",
       "manifest-src 'self'",

@@ -1,0 +1,77 @@
+'use client';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useStage } from './useStage';
+import type { ProductInstance, InteriorMode } from '@/lib/three/product';
+import type { InteriorVariant } from '@/lib/three/interiors';
+import type { ModelId } from '@/lib/three/models';
+
+interface Props {
+  model: ModelId;
+  variants: { id: InteriorVariant; label: string; explorer: string }[];
+  poster: string;
+  posterAlt: string;
+  height?: number;
+}
+
+/** Product-page 3D viewer with cut-away interior toggle. */
+export default function ProductViewer({ model, variants, poster, posterAlt, height = 520 }: Props) {
+  const { ref, stage, error } = useStage({ lazy: true, grid: true, enablePan: false });
+  const [variant, setVariant] = useState(variants[0]!.id);
+  const [mode, setMode] = useState<InteriorMode>('closed');
+  const [p, setP] = useState<ProductInstance | null>(null);
+
+  useEffect(() => {
+    if (!stage) return;
+    let cancelled = false;
+    let inst: ProductInstance | null = null;
+    (async () => {
+      const { ProductInstance } = await import('@/lib/three/product');
+      inst = await ProductInstance.create(model, variant);
+      if (cancelled) return inst.dispose();
+      stage.content.add(inst.object);
+      stage.frame(inst.object, 'iso', false);
+      setP(inst);
+    })().catch((e) => console.error('[viewer]', e));
+    return () => {
+      cancelled = true;
+      if (inst) {
+        stage.content.remove(inst.object);
+        inst.dispose();
+      }
+      setP(null);
+    };
+  }, [stage, model, variant]);
+
+  useEffect(() => {
+    if (!p || !stage) return;
+    p.setInterior(mode);
+    stage.invalidate();
+  }, [p, stage, mode]);
+
+  const current = variants.find((v) => v.id === variant)!;
+  return (
+    <div className="viewer" ref={ref} style={{ height }}>
+      {(!p || error) && (
+        <img src={poster} alt={posterAlt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: error ? 1 : 0.5 }} />
+      )}
+      {!error && (
+        <div className="viewer-bar">
+          {variants.length > 1 && (
+            <div className="seg" role="group" aria-label="Variant" style={{ background: 'rgba(8,12,18,.85)' }}>
+              {variants.map((v) => (
+                <button key={v.id} aria-pressed={variant === v.id} onClick={() => setVariant(v.id)}>{v.label}</button>
+              ))}
+            </div>
+          )}
+          <div className="seg" role="group" aria-label="Interior view" style={{ background: 'rgba(8,12,18,.85)' }}>
+            {(['closed', 'cutaway', 'xray'] as InteriorMode[]).map((m) => (
+              <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>{m === 'closed' ? 'Exterior' : m === 'cutaway' ? 'Cut-away' : 'X-ray'}</button>
+            ))}
+          </div>
+          <Link className="tool" href={current.explorer} style={{ marginLeft: 'auto' }}>Open in 3D Explorer →</Link>
+        </div>
+      )}
+    </div>
+  );
+}

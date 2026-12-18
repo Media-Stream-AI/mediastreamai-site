@@ -6,3 +6,6 @@ coverage
 .env
 .env.*
 *.log
+
+# MSAI Modular is a separate app with its own image
+modular
