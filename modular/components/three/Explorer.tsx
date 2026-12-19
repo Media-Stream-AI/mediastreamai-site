@@ -195,17 +195,26 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
 
   useEffect(() => {
     if (!stage) return;
+    // Runs after every rendered frame: update the product's matrices once (not per marker),
+    // and write only changed values so idle frames cause no style recalculation or layout.
+    const last = new Map<string, string>();
     const update = () => {
+      if (product && markers.length) product.object.updateMatrixWorld(true);
       for (const m of markers) {
         const el = markerEls.current.get(m.id);
         if (!el) continue;
-        const world = m.world ?? (m.hotspot && product ? product.worldPoint(m.hotspot.position) : null);
+        const world = m.world ?? (m.hotspot && product ? product.worldPoint(m.hotspot.position, false) : null);
         if (!world) continue;
         const p = stage.project(world);
         const visible = showHotspots && !p.behind;
+        const key = visible ? `${p.x.toFixed(1)},${p.y.toFixed(1)}` : 'hidden';
+        if (last.get(m.id) === key) continue;
+        last.set(m.id, key);
         el.style.display = visible ? '' : 'none';
-        el.style.left = `${p.x}px`;
-        el.style.top = `${p.y}px`;
+        if (visible) {
+          el.style.left = `${p.x.toFixed(1)}px`;
+          el.style.top = `${p.y.toFixed(1)}px`;
+        }
       }
     };
     update();

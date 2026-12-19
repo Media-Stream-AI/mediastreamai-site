@@ -216,8 +216,8 @@ export class ProductInstance {
   }
 
   /** Native (Z-up) model point → world. */
-  worldPoint(p: readonly [number, number, number]): THREE.Vector3 {
-    this.object.updateMatrixWorld(true);
+  worldPoint(p: readonly [number, number, number], updateMatrices = true): THREE.Vector3 {
+    if (updateMatrices) this.object.updateMatrixWorld(true);
     const v = new THREE.Vector3(p[0], p[1], p[2]);
     // Points on the upper tier move with separation.
     if (this.supportsTierSeparation && p[2] > (this.id === 'gpu' ? 2.95 : 3.6)) v.z += this.separation * 4;
