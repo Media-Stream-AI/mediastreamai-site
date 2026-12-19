@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHead, CtaBand, Figure } from '@/components/site/blocks';
+import { toneStyle } from '@/lib/images';
 import { calculate, facilityDemandMw, round } from '@/lib/calc/engineering';
 import { SYSTEMS } from '@/lib/spec/registry';
 
@@ -18,7 +19,7 @@ export default function Page() {
   return (
     <>
       <PageHead eyebrow="Modular systems" title="Repeatable blocks, from 2 MW to campus scale." lede="Every MSAI Modular system combines generation, protected power distribution and liquid-cooled compute in a fixed, engineered ratio — so capacity scales by adding systems, not by redesigning sites." />
-      <section className="section">
+      <section className="section tone" style={toneStyle('/images/msai-modular-4mw-system')}>
         <div className="wrap split">
           <Figure src="/images/msai-modular-4mw-system" alt="MSAI Modular 4 MW system layout" caption="4 MW reference system (visualisation)" />
           <div>
@@ -63,7 +64,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section tone" style={toneStyle('/images/msai-modular-2mw-system')}>
         <div className="wrap split">
           <div>
             <div className="eyebrow">Scaling</div>

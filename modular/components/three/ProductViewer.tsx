@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { imageBackdrop } from '@/lib/images';
 import { useStage } from './useStage';
 import type { ProductInstance, InteriorMode } from '@/lib/three/product';
 import type { InteriorVariant } from '@/lib/three/interiors';
@@ -55,7 +56,7 @@ export default function ProductViewer({ model, variants, poster, posterAlt, heig
   return (
     <div className="viewer responsive-viewer" ref={ref} style={{ height }}>
       {(!p || error || failed) && (
-        <img src={poster} alt={posterAlt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 1, zIndex: 1 }} />
+        <img className="viewer-poster" src={poster} alt={posterAlt} style={{ background: imageBackdrop(poster) }} />
       )}
       {(manual || error || failed) && <div className="viewer-message"><p>{manual ? "Interactive 3D preview — load when ready." : "3D unavailable. Product specifications remain available."}</p>{(manual || error) && <button className="btn" onClick={activate}>{manual ? "Load 3D model" : "Retry 3D"}</button>}<Link className="btn ghost" href={current.explorer}>Open Explorer</Link></div>}
       {stage && !error && !failed && (

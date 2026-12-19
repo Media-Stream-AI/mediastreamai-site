@@ -139,7 +139,6 @@
     border: 1px solid var(--hair);
     border-radius: 1rem;
     color: var(--mist);
-    backdrop-filter: blur(12px);
   }
   .card-night {
     background: #0B0E16;

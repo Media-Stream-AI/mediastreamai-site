@@ -34,7 +34,7 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-colors duration-300 border-b ${
-        scrolled ? 'bg-night/80 backdrop-blur-xl border-hair' : 'bg-transparent border-transparent'
+        scrolled ? 'bg-night/95 border-hair' : 'bg-transparent border-transparent'
       }`}
     >
       <div className="container-custom">

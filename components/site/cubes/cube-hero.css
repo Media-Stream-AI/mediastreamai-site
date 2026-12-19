@@ -150,9 +150,7 @@
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hair-strong);
-  background: rgba(5, 8, 22, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(5, 8, 22, 0.9);
   color: var(--ice);
   font: 600 0.68rem/1.2 var(--font-inter), system-ui, sans-serif;
   letter-spacing: 0.08em;
@@ -216,9 +214,7 @@
   padding: 0.7rem 0.9rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--hair-strong);
-  background: rgba(6, 9, 24, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(6, 9, 24, 0.97);
   box-shadow: var(--shadow-panel);
   opacity: 0;
   pointer-events: none;

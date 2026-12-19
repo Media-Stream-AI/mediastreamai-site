@@ -1,4 +1,5 @@
 'use client';
+import { imageBackdrop } from '@/lib/images';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import Link from 'next/link';
@@ -478,7 +479,7 @@ export default function Explorer({ initial = 'system-4mw' }: { initial?: Explore
       </aside>
 
       <div className="viewer" ref={ref}>
-        {(manual || error || failed) && <div className="viewer-message"><img src="/images/msai-modular-4mw-system-960.webp" alt="MSAI Modular reference system" /><p>{manual ? "Load the interactive model when ready." : "The 3D model is unavailable. Select another model or use the product pages."}</p>{(manual || error) && <button className="btn" onClick={activate}>{manual ? "Load 3D explorer" : "Retry 3D"}</button>}</div>}
+        {(manual || error || failed) && <div className="viewer-message"><img src="/images/msai-modular-4mw-system-960.webp" alt="MSAI Modular reference system" style={{ background: imageBackdrop('/images/msai-modular-4mw-system') }} /><p>{manual ? "Load the interactive model when ready." : "The 3D model is unavailable. Select another model or use the product pages."}</p>{(manual || error) && <button className="btn" onClick={activate}>{manual ? "Load 3D explorer" : "Retry 3D"}</button>}</div>}
         {loading && !manual && !error && !failed && (
           <div className="loading">
             Loading model…

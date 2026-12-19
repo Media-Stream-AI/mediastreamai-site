@@ -307,9 +307,12 @@ const RIM_CHUNK = `
 export function createCubeScene(opts: CubeSceneOptions): CubeSceneHandle {
   const { container, platforms, getProgress, reducedMotion, tooltip, onHover, onActivate, onContextLost, getSafeArea } = opts;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  const maxDpr = window.matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75;
+  // Performance and stability: cap DPR at 1.5, skip MSAA when DPR already smooths edges, and do not
+  // request the discrete GPU ('high-performance' forces a GPU switch on dual-GPU laptops, a known
+  // source of jank and context loss).
+  const maxDpr = 1.5;
   let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+  const renderer = new THREE.WebGLRenderer({ antialias: dpr < 1.5, alpha: true, powerPreference: 'default' });
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -618,10 +621,25 @@ export function createCubeScene(opts: CubeSceneOptions): CubeSceneHandle {
   let raf = 0;
   let running = false;
   let disposed = false;
+  // Full frame rate only while something is moving because of the user (scroll, pointer, hover
+  // easing); otherwise the idle float is drawn at ~24 fps. Cuts GPU/CPU load by more than half on
+  // an idle homepage without changing the choreography.
+  let lastRender = 0;
+  let lastTarget = -1;
+  let lastPointer = '';
+  let busyUntil = 0;
   const frame = (now: number) => {
     if (!running) return;
-    update(now);
-    renderer.render(scene, camera);
+    const target = reducedMotion ? STATIC_PROGRESS : getProgress();
+    const p = `${pointer.x.toFixed(3)},${pointer.y.toFixed(3)},${hovered}`;
+    if (target !== lastTarget || p !== lastPointer) busyUntil = now + 1200;
+    lastTarget = target;
+    lastPointer = p;
+    if (now < busyUntil || now - lastRender >= 41) {
+      lastRender = now;
+      update(now);
+      renderer.render(scene, camera);
+    }
     raf = requestAnimationFrame(frame);
   };
   const renderOnce = () => {
@@ -676,6 +694,8 @@ export function createCubeScene(opts: CubeSceneOptions): CubeSceneHandle {
       envRT.dispose();
       pmrem.dispose();
       renderer.dispose();
+      // Release the GL context now; browsers cap live contexts and reclaim them only on GC.
+      renderer.forceContextLoss();
       canvas.remove();
     },
   };
