@@ -30,13 +30,12 @@ deployment. Older branches are not maintained.
 
 ## Our controls
 
-This repository ships an automated security baseline:
+GitHub Actions workflows (CodeQL, Semgrep, gitleaks, dependency audit) were
+removed from this repository in December 2026. Current controls:
 
-- **CodeQL** static analysis (`.github/workflows/codeql.yml`).
-- **Semgrep + gitleaks** portable security gate on every push and pull
-  request (`.github/workflows/security-scan.yml`).
-- **Dependabot** automated dependency and GitHub Actions updates
-  (`.github/dependabot.yml`).
+- **Local pre-merge gate**: `bash scripts/check-local.sh` runs the type-check,
+  lint, tests, build and drift check, plus gitleaks and Semgrep when installed.
+- **Dependabot** automated npm security updates (`.github/dependabot.yml`).
 - Secret files are excluded from version control; see
   `docs/security/cyber-essentials.md` for the full control mapping and
   `docs/security/secret-remediation-runbook.md` for incident handling.

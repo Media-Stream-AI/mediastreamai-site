@@ -16,9 +16,11 @@ Repository-side contribution: no secrets in source (below) so a boundary
 breach does not hand over live credentials.
 
 ### 2. Secure configuration
-- **Static analysis**: CodeQL (`.github/workflows/codeql.yml`) and Semgrep
-  OSS (`.github/workflows/security-scan.yml`) run `security-audit`,
-  `secrets` and `owasp-top-ten` rulesets. Detected languages: js.
+- **Static analysis**: the GitHub Actions CodeQL and Semgrep workflows were
+  removed in December 2026. Semgrep OSS (`security-audit`, `secrets`,
+  `owasp-top-ten`) now runs locally via `scripts/check-local.sh` when
+  installed. **Gap**: no automated server-side static analysis until a
+  replacement is chosen.
 - **HTTP security headers**: a non-breaking baseline (HSTS,
   `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
   `Referrer-Policy`, `Cross-Origin-Opener-Policy`, a conservative
@@ -27,14 +29,13 @@ breach does not hand over live credentials.
   A tuned `Content-Security-Policy` is the per-application follow-up: enable
   it in `Report-Only` first, review reports, then promote to enforcing.
 - **No committed secrets**: `.env*` secret files are git-ignored;
-  `.gitleaks.toml` + the gitleaks job block re-introduction.
+  `.gitleaks.toml` is applied by `scripts/check-local.sh` when gitleaks is installed.
 
 ### 3. Security update management
-- **Dependabot** (`.github/dependabot.yml`) opens weekly grouped security
-  updates for every package ecosystem in this repo plus GitHub Actions.
-- **Dependency audit** job (`security-scan.yml`) surfaces known-vulnerable
-  dependencies on every push (advisory during rollout, to be promoted to
-  blocking once the backlog is cleared).
+- **Dependabot** (`.github/dependabot.yml`) opens weekly grouped npm
+  security updates.
+- **Dependency audit**: `npm audit` runs in `scripts/check-local.sh`
+  (advisory). The per-push CI audit was removed with the workflows.
 
 ### 4. User access control
 - Enforced through GitHub organisation membership, branch protection and

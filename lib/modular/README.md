@@ -8,4 +8,4 @@ Edit the originals under `modular/`, then run:
 
     node scripts/sync-modular-lib.mjs
 
-CI (`modular-ci.yml`) runs `--check` and fails on drift.
+`scripts/check-local.sh` runs `--check` and fails on drift.

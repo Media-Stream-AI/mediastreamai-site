@@ -29,8 +29,8 @@ one you expect.
 
 ## 3. Redeploy a known-good image
 
-Images are immutable and deployed by digest. Find the digest of the last good build in the GitHub Actions run
-summary or on GHCR, then:
+Images are immutable and deployed by digest. On the GB10 Docker deployment (RUNBOOK section 9) use
+`docker-redeploy.sh --rollback`. For the k8s path, find the digest of the last good image on GHCR, then:
 
 ```bash
 IMAGE=ghcr.io/media-stream-ai/msai-modular@sha256:<good-digest> ORIGIN_PORT=<port> \
