@@ -5,7 +5,6 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import NeuralField from "../components/NeuralField";
 import TrialSignupModal from "../components/TrialSignupModal";
-import ExoVideoPopup from "../components/ExoVideoPopup";
 
 // Display face: Anton - single heavy condensed weight for the chunky billboard look.
 // Exposed on both --font-anton and --font-orbitron so existing `font-orbitron`
@@ -319,12 +318,6 @@ export default function RootLayout({
         <TrialSignupModal
           source="mediastreamai-site"
           paths={['/intuitv', '/creators', '/studios', '/pricing', '/success']}
-        />
-        {/* MOTHER EXO video popup — autoplays the EXO voice-over film (sound on,
-            muted fallback + tap-for-sound). Kept off the IntuiTV consumer pages so
-            it never collides with the IntuiTV trial popup above. */}
-        <ExoVideoPopup
-          excludePaths={['/intuitv', '/creators', '/studios', '/pricing', '/success']}
         />
       </body>
     </html>
