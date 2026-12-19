@@ -41,7 +41,7 @@ const C = {
 export default function ExoVideoPopup({
   src = "/mother-exo-vo.mp4",
   excludePaths = [],
-  delayMs = 1200,
+  delayMs = 6000,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
@@ -59,9 +59,15 @@ export default function ExoVideoPopup({
     if (excludePaths.some((p) => path === p || path.startsWith(p + "/") || path.startsWith(p))) {
       return;
     }
+    // Open only after the page has settled: the film is several MB and decoding it alongside the
+    // hero's first render made the homepage feel slow. Wait for the delay, then for an idle slot.
     timer.current = setTimeout(() => {
-      setOpen(true);
-      requestAnimationFrame(() => setShown(true));
+      const openNow = () => {
+        setOpen(true);
+        requestAnimationFrame(() => setShown(true));
+      };
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(openNow, { timeout: 3000 });
+      else openNow();
     }, delayMs);
     return () => {
       if (timer.current) clearTimeout(timer.current);

@@ -55,7 +55,7 @@ export function VideoFrame({ src, label, className = '' }: { src: string; label?
              muted loop playsInline preload="metadata" />
       <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5 rounded-2xl" />
       {label && (
-        <span className="absolute left-3 top-3 chip !text-[9px] !py-0.5 bg-night/70 backdrop-blur">{label}</span>
+        <span className="absolute left-3 top-3 chip !text-[9px] !py-0.5 bg-night/90">{label}</span>
       )}
     </div>
   );

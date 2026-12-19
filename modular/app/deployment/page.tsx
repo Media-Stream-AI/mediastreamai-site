@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHead, CtaBand, Figure } from '@/components/site/blocks';
+import { toneStyle } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Deployment',
@@ -23,7 +24,7 @@ export default function Page() {
   return (
     <>
       <PageHead eyebrow="Deployment" title="Initial delivery 120 days from order date." lede="Additional 8 MW every 30 days + delivery. Factory-built systems arrive pre-integrated, so site work focuses on foundations, connections and commissioning." />
-      <section className="section">
+      <section className="section tone" style={toneStyle('/images/msai-modular-gpu-pods-warehouse')}>
         <div className="wrap split" style={{ alignItems: 'start' }}>
           <div>
             <div className="eyebrow">Process</div>

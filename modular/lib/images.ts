@@ -27,3 +27,14 @@ export function imageTone(src: string): string | undefined {
   const base = src.replace(/-\d+\.(webp|avif|png|jpe?g)$/, '');
   return BACKDROPS[base]?.[2];
 }
+
+/**
+ * Inline style for a full-width band that carries a studio render: the band is painted with the
+ * render's own backdrop so the image reads as part of the page, not a light rectangle on a dark one.
+ * Use with className "section tone".
+ */
+export function toneStyle(src: string): Record<string, string> | undefined {
+  const bg = imageBackdrop(src);
+  const tone = imageTone(src);
+  return bg && tone ? { ['--tone-bg']: bg, ['--tone']: tone } : undefined;
+}

@@ -63,9 +63,7 @@ function ModularCanvas() {
     let disposed = false;
     let stage: Stage | null = null;
     let build: SystemBuild | null = null;
-    let stopAnim: (() => void) | null = null;
     let removeFrame: (() => void) | null = null;
-    const t0 = performance.now();
 
     const start = async () => {
       try {
@@ -88,13 +86,35 @@ function ModularCanvas() {
         stage.frame(build.group, "iso", false);
         const c = build.bounds.getCenter(new THREE.Vector3());
         const span = build.bounds.getSize(new THREE.Vector3()).x;
-        stage.flyTo(new THREE.Vector3(c.x + span * 0.18, span * 0.34, c.z + span * 0.92), new THREE.Vector3(c.x + span * 0.02, 1.5, c.z), false);
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          stage.setAutoRotate(true, 0.25);
-          stopAnim = stage.beginAnimation();
-          const b = build;
-          removeFrame = stage.addFrameListener(() => b.update((performance.now() - t0) / 1000));
-        }
+        // Scroll-driven camera: as the section crosses the viewport the camera sweeps around the
+        // system and dollies in. No autorotate or flow animation, so a frame is drawn only when
+        // the page scrolls and an idle page costs nothing.
+        const s = stage;
+        const pos = new THREE.Vector3();
+        const tgt = new THREE.Vector3(c.x + span * 0.02, 1.5, c.z);
+        let lastP = -1;
+        const apply = () => {
+          const r = el.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+          const q = Math.round(p * 1000) / 1000;
+          if (q === lastP) return;
+          lastP = q;
+          const a = -0.55 + q * 1.1; // radians around the vertical axis
+          const d = span * (1.0 - q * 0.28);
+          pos.set(c.x + Math.sin(a) * d, span * (0.38 - q * 0.14), c.z + Math.cos(a) * d);
+          s.flyTo(pos, tgt, false);
+        };
+        let raf = 0;
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; apply(); }); };
+        apply();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        removeFrame = () => {
+          cancelAnimationFrame(raf);
+          window.removeEventListener("scroll", onScroll);
+          window.removeEventListener("resize", onScroll);
+        };
         stage.addContextLostListener(() => setReady(false));
         stage.invalidate();
         setReady(true);
@@ -117,7 +137,6 @@ function ModularCanvas() {
     return () => {
       disposed = true;
       io?.disconnect();
-      stopAnim?.();
       removeFrame?.();
       if (build && stage) stage.content.remove(build.group);
       build?.dispose();
@@ -126,7 +145,13 @@ function ModularCanvas() {
   }, []);
 
   return (
-    <div data-modular-canvas className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#071426] sm:aspect-[16/10]">
+    <div
+      data-modular-canvas
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 sm:aspect-[16/10]"
+      // Until the 3D is live the panel takes the render's own studio colours, so the light
+      // image never sits as a bright rectangle on the dark page.
+      style={{ background: ready ? "#071426" : "linear-gradient(180deg, #dadfe8 0%, #b8bbc2 50%, #d1d3dc 100%)" }}
+    >
       <div ref={ref} className="absolute inset-0" aria-hidden="true" />
       {!ready && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -135,7 +160,7 @@ function ModularCanvas() {
           srcSet="/modular/msai-modular-4mw-system-960.webp 960w, /modular/msai-modular-4mw-system-1600.webp 1600w"
           sizes="(min-width: 1024px) 50vw, 100vw"
           alt="MSAI Modular 4 MW system: two SOFC arrays, a 4.8 MW IT Power POD and two GPU PODs."
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-contain"
           loading="lazy"
           decoding="async"
         />

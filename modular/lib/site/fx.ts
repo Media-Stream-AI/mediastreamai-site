@@ -1,0 +1,2 @@
+/** Inline boot script for the motion layer (components/site/MotionFx.tsx). Kept out of the client module so the server layout receives a plain string. */
+export const FX_BOOT = `(function(d){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=d.documentElement;h.classList.add('fx');setTimeout(function(){if(!h.classList.contains('fx-ready'))h.classList.remove('fx')},4000)}catch(e){}})(document)`;

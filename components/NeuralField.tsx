@@ -27,7 +27,7 @@ export default function NeuralField() {
 
     const seed = () => {
       const area = w * h;
-      const count = Math.max(28, Math.min(90, Math.round(area / 26000)));
+      const count = Math.max(20, Math.min(56, Math.round(area / 36000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -39,7 +39,8 @@ export default function NeuralField() {
     };
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // A soft decorative backdrop does not need retina resolution: 1x quarters the fill cost on 2x screens.
+      dpr = 1;
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
@@ -83,25 +84,35 @@ export default function NeuralField() {
       ctx.globalAlpha = 1;
     };
 
-    const tick = () => {
+    // Drawn at ~24 fps (the drift is slow, so this is visually identical), paused while the tab is
+    // hidden, and skipped while the page is scrolling so scroll stays smooth on weaker machines.
+    let last = 0;
+    let scrollingUntil = 0;
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (document.hidden || now < scrollingUntil || now - last < 41) return;
+      const steps = Math.min(4, (now - last) / 16.7);
+      last = now;
       for (const n of nodes) {
-        n.x += n.vx;
-        n.y += n.vy;
+        n.x += n.vx * steps;
+        n.y += n.vy * steps;
         if (n.x < 0 || n.x > w) n.vx *= -1;
         if (n.y < 0 || n.y > h) n.vy *= -1;
       }
       draw();
-      raf = requestAnimationFrame(tick);
     };
+    const onScroll = () => { scrollingUntil = performance.now() + 150; };
 
     resize();
     window.addEventListener('resize', resize);
+    window.addEventListener('scroll', onScroll, { passive: true });
     if (reduce) draw();
     else raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
