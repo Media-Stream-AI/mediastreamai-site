@@ -74,10 +74,11 @@ what result.
 
 ### Auto-deploy
 
-`.github/workflows/redeploy-via-msai.yml` POSTs to
-`/admin/deployments/mediastreamai-site/redeploy` on every push to `main`
-and `claude/**`. The portal records the event and forwards to the Netlify
-build hook configured on that deployment row.
+GitHub Actions workflows were removed from this repository (December 2026),
+so pushes no longer trigger a redeploy. Production www runs on MSAI Host
+(k3s deployment `tenant-2/mediastreamai-site`); deploy `main` from the GB10
+node with `bash scripts/host-redeploy-www.sh` (`--rollback` to revert).
+Run `bash scripts/check-local.sh` before merging (see below).
 
 ### Where each piece runs
 

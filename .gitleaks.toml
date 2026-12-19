@@ -1,7 +1,6 @@
 # gitleaks configuration - Cyber Essentials secret hygiene.
-# Extends the upstream default ruleset. The BLOCKING CI gate scans only the
-# commits a push / pull request introduces (see security-scan.yml); a separate
-# weekly job audits the whole tree (advisory). Historical secrets are handled by
+# Extends the upstream default ruleset. Applied by scripts/check-local.sh
+# (GitHub Actions workflows were removed in December 2026). Historical secrets are handled by
 # docs/security/secret-remediation-runbook.md, not by blocking pull requests.
 title = "MSAI gitleaks config"
 

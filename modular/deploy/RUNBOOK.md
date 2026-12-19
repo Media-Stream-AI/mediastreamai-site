@@ -55,18 +55,13 @@ If the image package on GHCR is private, add an image pull secret and reference 
 
 ## 3. Deploy
 
-### Option A: GitHub Actions (recommended)
+### GitHub Actions: removed
 
-1. Register a self-hosted runner on the GB10 node with labels `self-hosted, linux, msai-gb10`. It needs `kubectl`
-   (or `KUBECTL="k3s kubectl"`), `curl`, `ss` and `jq`.
-2. Create the GitHub environment `modular-production` with required reviewers.
-3. Repository variables: `MODULAR_DEPLOY_ENABLED=true`, `MODULAR_ORIGIN_PORT=<port from step 1>`.
-4. Optional automatic routing: `MODULAR_ROUTE_TUNNEL=true`, variable `CF_ACCOUNT_ID`, secret `CF_TUNNEL_API_TOKEN`
-   (scope: Account › Cloudflare Tunnel › Edit only).
-5. Merge to `main`. The workflow builds, scans (Trivy, fails on CRITICAL), attests and pushes the image, then deploys
-   it by digest, checks health, readiness and commit SHA, and rolls back if any check fails.
+The repository's GitHub Actions workflows were removed in December 2026. Production is the Docker deployment on GB10
+(section 9): `sudo bash ~/mediastreamai-site/modular/deploy/scripts/docker-redeploy.sh`, which runs the type-check,
+tests and asset verification inside the image build. Run `bash scripts/check-local.sh` before merging.
 
-### Option B: operator shell on the GB10 node
+### k8s: operator shell on the GB10 node
 
 ```bash
 IMAGE=ghcr.io/media-stream-ai/msai-modular@sha256:<digest> ORIGIN_PORT=<port> \
