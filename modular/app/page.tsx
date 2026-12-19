@@ -3,14 +3,17 @@ import { HERO_METRICS } from '@/lib/site/config';
 import { calculate, facilityDemandMw, round } from '@/lib/calc/engineering';
 import { PRODUCTS } from '@/lib/spec/registry';
 import { CtaBand, Figure } from '@/components/site/blocks';
-import { imageBackdrop } from '@/lib/images';
-import HeroLoader from '@/components/three/HeroLoader';
+import { imageBackdrop, toneStyle } from '@/lib/images';
+import FlyThrough from '@/components/three/FlyThrough';
+import SystemPreview from '@/components/site/SystemPreview';
 
 const base = { basis: 'generation', architecture: 'hybrid', pue: 1.2, loadFactor: 0.85, sofcEfficiency: 0.58, generationRedundancy: 'N', deliveryDays: 0 } as const;
 const s4 = calculate({ ...base, targetMw: 4, system: '4mw' });
 const s2 = calculate({ ...base, targetMw: 2, system: '2mw' });
 const lo4 = facilityDemandMw(s4.installedItMw, 1.15);
 const hi4 = facilityDemandMw(s4.installedItMw, 1.2);
+
+const HERO_IMG = '/images/msai-modular-gpu-compute-pod';
 
 const TICKER = [
   `8 × 500 kW SOFC = ${s4.sofcGenerationMw} MW nameplate`,
@@ -58,21 +61,26 @@ const STORY = [
 export default function Home() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <HeroLoader />
-        <div className="hero-content wrap">
-          <div className="hero-brand">MSAI MODULAR</div>
-          <h1 id="hero-title" className="kinetic" data-split aria-label="Power. Compute. Deploy.">
-            <span className="w" aria-hidden="true"><span>Power.</span></span>
-            <span className="w outline" aria-hidden="true"><span>Compute.</span></span>
-            <span className="w accent" aria-hidden="true"><span>Deploy.</span></span>
-          </h1>
-          <p className="lede" data-reveal>The next generation of modular AI data centre infrastructure.</p>
-          <div className="actions" data-reveal>
-            <Link href="/explorer" className="btn">Explore in 3D</Link>
-            <Link href="/configurator" className="btn ghost">Configure a deployment</Link>
-            <Link href="/contact" className="btn ghost">Request a proposal</Link>
+      <section className="hero studio-hero" aria-labelledby="hero-title" style={toneStyle(HERO_IMG)}>
+        <div className="wrap hero-grid">
+          <div className="hero-content">
+            <div className="hero-brand">MSAI MODULAR</div>
+            <h1 id="hero-title" className="kinetic" data-split aria-label="Power. Compute. Deploy.">
+              <span className="w" aria-hidden="true"><span>Power.</span></span>
+              <span className="w outline" aria-hidden="true"><span>Compute.</span></span>
+              <span className="w accent" aria-hidden="true"><span>Deploy.</span></span>
+            </h1>
+            <p className="lede" data-reveal>The next generation of modular AI data centre infrastructure.</p>
+            <div className="actions" data-reveal>
+              <Link href="/explorer" className="btn">Explore in 3D</Link>
+              <Link href="/configurator" className="btn ghost">Configure a deployment</Link>
+            </div>
           </div>
+          <div className="hero-visual" data-reveal>
+            <img src={`${HERO_IMG}-1536.webp`} srcSet={`${HERO_IMG}-960.webp 960w, ${HERO_IMG}-1536.webp 1536w`} sizes="(max-width: 900px) 100vw, 60vw" alt="MSAI Modular two-tier liquid-cooled GPU Compute POD (visualisation)" width={1536} height={1024} fetchPriority="high" decoding="async" />
+          </div>
+        </div>
+        <div className="wrap">
           <div className="metrics" role="list" aria-label="Key figures" data-reveal-stagger>
             {HERO_METRICS.map((m) => (
               <div className="metric" role="listitem" key={m.label}>
@@ -123,6 +131,7 @@ export default function Home() {
               ))}
             </div>
             <div className="story-media">
+              <FlyThrough />
               {STORY.map((st, i) => (
                 <div className="story-img studio" data-i={i} key={st.k} style={{ background: imageBackdrop(st.img) }}>
                   <img src={`${st.img}-960.webp`} alt={st.alt} loading="lazy" decoding="async" width={960} height={640} />
@@ -139,18 +148,17 @@ export default function Home() {
             <div className="eyebrow">The 4 MW reference system</div>
             <h2>Generation, power and compute — engineered as one.</h2>
             <p className="lede">Each MSAI Modular system pairs on-site solid oxide fuel cell generation with a factory-built IT Power POD and two-tier liquid-cooled GPU Compute PODs.</p>
-            <ul className="list" style={{ margin: '24px 0' }}>
-              <li><b>2 × 2 MW SOFC Arrays</b> — 8 × 500 kW = {s4.sofcGenerationMw} MW AC nameplate generation</li>
-              <li><b>4.8 MW IT Power POD</b> with five battery containers — UPS-protected distribution</li>
-              <li><b>2 × GPU Compute PODs</b> — 16 × 230 kW + 4 × 20 kW = {s4.installedItMw} MW installed IT</li>
-              <li>Facility demand at PUE 1.15–1.20: {lo4}–{hi4} MW, so {round((lo4 - s4.sofcGenerationMw) * 1000, 0)}–{round((hi4 - s4.sofcGenerationMw) * 1000, 0)} kW is supplied from the grid or additional generation</li>
-            </ul>
             <div className="actions">
               <Link href="/modular-systems" className="btn ghost">System architecture</Link>
               <Link href="/explorer?model=system-4mw" className="btn ghost">Open in 3D</Link>
             </div>
           </div>
-          <Figure parallax src="/images/msai-modular-4mw-system" alt="MSAI Modular 4 MW system: two SOFC arrays, an IT Power POD with battery containers and two GPU Compute PODs" caption="MSAI Modular 4 MW reference system (visualisation)" />
+          <dl className="spec-stack" data-reveal-stagger>
+            <div className="spotlight" data-spotlight><dt>Generation</dt><dd>2 × 2 MW SOFC Arrays</dd><p>8 × 500 kW = {s4.sofcGenerationMw} MW AC nameplate generation</p></div>
+            <div className="spotlight" data-spotlight><dt>Power</dt><dd>4.8 MW IT Power POD</dd><p>Five battery containers, UPS-protected distribution</p></div>
+            <div className="spotlight" data-spotlight><dt>Compute</dt><dd>2 × GPU Compute PODs</dd><p>16 × 230 kW + 4 × 20 kW = {s4.installedItMw} MW installed IT</p></div>
+            <div className="spotlight" data-spotlight><dt>Supplementary supply</dt><dd>{round((lo4 - s4.sofcGenerationMw) * 1000, 0)}–{round((hi4 - s4.sofcGenerationMw) * 1000, 0)} kW</dd><p>Facility demand at PUE 1.15–1.20 is {lo4}–{hi4} MW; the balance comes from the grid or additional generation</p></div>
+          </dl>
         </div>
       </section>
 
@@ -158,6 +166,10 @@ export default function Home() {
         <div className="wrap" data-reveal>
           <div className="eyebrow">Configurations</div>
           <h2>2 MW and 4 MW systems.</h2>
+          <SystemPreview systems={[
+            { id: '2mw', generation: s2.sofcGenerationMw, installedIt: s2.installedItMw, facility: `${facilityDemandMw(s2.installedItMw, 1.15)}–${facilityDemandMw(s2.installedItMw, 1.2)}`, coolers: s2.dryCoolers },
+            { id: '4mw', generation: s4.sofcGenerationMw, installedIt: s4.installedItMw, facility: `${lo4}–${hi4}`, coolers: s4.dryCoolers },
+          ]} />
           <div className="table-wrap" style={{ marginTop: 28 }}>
             <table>
               <thead><tr><th>Item</th><th>2 MW system</th><th>4 MW system</th></tr></thead>
@@ -175,7 +187,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section navy">
+      <section className="section tone" style={toneStyle('/images/msai-modular-gpu-pods-warehouse')}>
         <div className="wrap split">
           <div data-reveal>
             <div className="eyebrow">Delivery</div>

@@ -28,6 +28,14 @@ const CHAPTERS = [
   { eyebrow: '03 · Six platforms', until: 1.01 },
 ] as const;
 
+const STATIC_QUERY = '(prefers-reduced-motion: reduce), (max-width: 900px), (pointer: coarse)';
+function prefersStaticHero(): boolean {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  return window.matchMedia(STATIC_QUERY).matches || !!nav.connection?.saveData ||
+    (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) ||
+    (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency < 4);
+}
+
 function hasWebGL(): boolean {
   try {
     const c = document.createElement('canvas');
@@ -114,8 +122,8 @@ export default function CubeHero() {
 
   /* ---- reduced-motion preference ---- */
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => setReduced(mq.matches);
+    const mq = window.matchMedia(STATIC_QUERY);
+    const apply = () => setReduced(prefersStaticHero());
     apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
@@ -158,7 +166,7 @@ export default function CubeHero() {
     const stage = stageRef.current;
     const tooltip = tooltipRef.current;
     if (!section || !stage || !tooltip) return;
-    if (!hasWebGL()) {
+    if (prefersStaticHero() || !hasWebGL()) {
       setMode('fallback');
       return;
     }
@@ -268,7 +276,7 @@ export default function CubeHero() {
                   >
                     <picture className="cube-tile__face">
                       <source srcSet={`${p.image}-1024.avif`} type="image/avif" />
-                      <img src={`${p.image}-1024.webp`} alt={p.alt} width={1024} height={656} decoding="async" />
+                      <img src={`${p.image}-1024.webp`} alt={p.alt} width={1024} height={656} decoding="async" loading="lazy" />
                     </picture>
                     <span className="cube-tile__name">{p.name}</span>
                     <span className="cube-tile__action">{p.action} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden /></span>
