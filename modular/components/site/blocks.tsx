@@ -110,13 +110,13 @@ export function BasisLegend() {
   );
 }
 
-export function Figure({ src, alt, caption, sizes = '(max-width: 900px) 100vw, 50vw', priority }: { src: string; alt: string; caption?: string; sizes?: string; priority?: boolean }) {
+export function Figure({ src, alt, caption, sizes = '(max-width: 900px) 100vw, 50vw', priority, parallax }: { src: string; alt: string; caption?: string; sizes?: string; priority?: boolean; parallax?: boolean }) {
   // src is the base path without width suffix; derivatives exist at -960 and full width.
   const full = FULL[src] ?? 1536;
   return (
     <figure className={imageTone(src) ? 'figure studio' : 'figure'} style={{ margin: 0, ['--studio-bg' as string]: imageTone(src) }}>
       <div className="media" style={{ background: imageBackdrop(src) }}>
-        <img src={`${src}-${full}.webp`} srcSet={`${src}-960.webp 960w, ${src}-${full}.webp ${full}w`} sizes={sizes} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" width={full} height={Math.round(full * (RATIO[src] ?? 2 / 3))} />
+        <img {...(parallax ? { 'data-parallax': '0.06', className: 'parallax' } : {})} src={`${src}-${full}.webp`} srcSet={`${src}-960.webp 960w, ${src}-${full}.webp ${full}w`} sizes={sizes} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" width={full} height={Math.round(full * (RATIO[src] ?? 2 / 3))} />
       </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

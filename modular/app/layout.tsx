@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
+import MotionFx from '@/components/site/MotionFx';
+import { FX_BOOT } from '@/lib/site/fx';
 import { SITE } from '@/lib/site/config';
 import './globals.css';
 
@@ -48,12 +50,16 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${anton.variable} ${inter.variable} ${spaceMono.variable}`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${anton.variable} ${inter.variable} ${spaceMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FX_BOOT }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <MotionFx />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>

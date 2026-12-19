@@ -19,6 +19,7 @@
     "sbom": "npx --yes @cyclonedx/cyclonedx-npm@4 --omit dev --output-file sbom.cdx.json"
   },
   "dependencies": {
+    "motion": "^15.0.3",
     "next": "16.4.6",
     "pdf-lib": "1.17.1",
     "pg": "^8.23.1",
