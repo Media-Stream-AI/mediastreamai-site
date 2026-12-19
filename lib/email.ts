@@ -1,6 +1,14 @@
 import sgMail from '@sendgrid/mail';
 
-sgMail.setApiKey(process.env.SENDGRID_API_KEY!);
+// Configure mail only when a server-side send is requested.
+function configuredMailer() {
+  const apiKey = process.env.SENDGRID_API_KEY;
+  if (!apiKey || !apiKey.startsWith('SG.')) {
+    throw new Error('Email delivery is not configured');
+  }
+  sgMail.setApiKey(apiKey);
+  return sgMail;
+}
 
 interface WelcomeEmailData {
   name: string;
@@ -82,7 +90,7 @@ export async function sendWelcomeEmail(data: WelcomeEmailData) {
     `,
   };
 
-  await sgMail.send(msg);
+  await configuredMailer().send(msg);
 }
 
 // IntuiTV sales / demo enquiries go directly to the MediaStreamAI sales inbox.
@@ -105,7 +113,7 @@ export async function sendSalesContactNotification(formData: any) {
     `,
   };
 
-  await sgMail.send(msg);
+  await configuredMailer().send(msg);
 }
 
 // Enterprise enquiries land in the same MSAI inbox as every other contact on
@@ -130,7 +138,7 @@ export async function sendEnterpriseContactNotification(formData: any) {
     `,
   };
 
-  await sgMail.send(msg);
+  await configuredMailer().send(msg);
 }
 
 interface JobApplicationData {
@@ -185,14 +193,14 @@ export async function sendJobApplication(data: JobApplicationData) {
     }];
   }
 
-  await sgMail.send(msg as unknown as Parameters<typeof sgMail.send>[0]);
+  await configuredMailer().send(msg as unknown as Parameters<typeof sgMail.send>[0]);
 }
 
 /** Candidate-facing acknowledgement, so an application never disappears into
  *  silence. Best-effort: the application is already captured by the time this
  *  is attempted. */
 export async function sendApplicationAcknowledgement(data: JobApplicationData) {
-  await sgMail.send({
+  await configuredMailer().send({
     to: data.email,
     from: process.env.FROM_EMAIL || 'noreply@mediastreamai.com',
     replyTo: process.env.CAREERS_EMAIL || 'contact@mediastreamai.com',
