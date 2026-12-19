@@ -265,3 +265,12 @@
   html { scroll-behavior: auto; }
   .animate-float, .animate-spin-slow, .animate-gradient-pan, .animate-sheen, .animate-pulse-slow { animation: none !important; }
 }
+
+/* Keep the product experience usable on compact and touch screens. */
+@media (max-width: 640px) {
+  :root { --space-section: clamp(3rem, 10vw, 5rem); }
+  .btn-glow, .btn-primary, .btn-ghost, .btn-outline, .btn-secondary, .btn-ember { min-height: 44px; max-width: 100%; text-align: center; white-space: normal; }
+  .container-custom { min-width: 0; }
+  .card-hover { min-width: 0; }
+}
+@media (hover: none) { .marquee-track { animation: none; } .card-hover:hover { transform: none; } }
