@@ -58,6 +58,10 @@ export class Stage {
   private envRT: THREE.WebGLRenderTarget;
   private boundsRadius = 10;
   private boundsCentre = new THREE.Vector3();
+  /** Cached container size: reading clientWidth per projected marker per frame forces layout. */
+  private viewW = 1;
+  private viewH = 1;
+  private readonly projVec = new THREE.Vector3();
 
   constructor(container: HTMLElement, opts: StageOptions = {}) {
     this.container = container;
@@ -243,6 +247,8 @@ export class Stage {
   resize() {
     const w = Math.max(1, this.container.clientWidth);
     const h = Math.max(1, this.container.clientHeight);
+    this.viewW = w;
+    this.viewH = h;
     this.renderer.setSize(w, h, false);
     this.persp.aspect = w / h;
     this.persp.updateProjectionMatrix();
@@ -366,9 +372,9 @@ export class Stage {
 
   /** Project a world point to container pixels; null when behind the camera. */
   project(world: THREE.Vector3): { x: number; y: number; behind: boolean } {
-    const v = world.clone().project(this.camera);
-    const w = this.container.clientWidth;
-    const h = this.container.clientHeight;
+    const v = this.projVec.copy(world).project(this.camera);
+    const w = this.viewW;
+    const h = this.viewH;
     return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, behind: v.z > 1 || v.z < -1 };
   }
 
@@ -393,21 +399,32 @@ export class Stage {
     return hits[0];
   }
 
-  /** Render at an elevated resolution and return a PNG blob. */
+  /**
+   * Render at an elevated resolution and return a PNG blob. The drawing buffer is capped
+   * (longest edge ≤ 4096 px, ≤ 8 MP, within the GPU's renderbuffer limit): an uncapped
+   * 4× full-screen capture allocates hundreds of MB and can kill the tab, notably on iOS.
+   */
   async screenshot(scale = 2): Promise<Blob> {
-    const w = this.container.clientWidth;
-    const h = this.container.clientHeight;
+    const w = Math.max(1, this.container.clientWidth);
+    const h = Math.max(1, this.container.clientHeight);
     const prev = this.renderer.getPixelRatio();
-    this.renderer.setPixelRatio(Math.min(4, (window.devicePixelRatio || 1) * scale));
-    this.renderer.setSize(w, h, false);
-    this.renderer.render(this.scene, this.camera);
-    const blob = await new Promise<Blob>((resolve, reject) =>
-      this.renderer.domElement.toBlob((b) => (b ? resolve(b) : reject(new Error('Screenshot failed'))), 'image/png'),
-    );
-    this.renderer.setPixelRatio(prev);
-    this.renderer.setSize(w, h, false);
-    this.invalidate();
-    return blob;
+    const gl = this.renderer.getContext();
+    const maxRb = Math.min(4096, (gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number) || 4096);
+    let ratio = Math.min(3, (window.devicePixelRatio || 1) * scale);
+    ratio = Math.min(ratio, maxRb / Math.max(w, h), Math.sqrt(8_000_000 / (w * h)));
+    ratio = Math.max(prev, ratio);
+    try {
+      this.renderer.setPixelRatio(ratio);
+      this.renderer.setSize(w, h, false);
+      this.renderer.render(this.scene, this.camera);
+      return await new Promise<Blob>((resolve, reject) =>
+        this.renderer.domElement.toBlob((b) => (b ? resolve(b) : reject(new Error('Screenshot failed'))), 'image/png'),
+      );
+    } finally {
+      this.renderer.setPixelRatio(prev);
+      this.renderer.setSize(w, h, false);
+      this.invalidate();
+    }
   }
 
   get domElement() {
