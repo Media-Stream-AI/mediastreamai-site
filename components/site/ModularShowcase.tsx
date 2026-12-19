@@ -56,6 +56,10 @@ function ModularCanvas() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px), (pointer: coarse)').matches ||
+      nav.connection?.saveData || (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) ||
+      (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency < 4)) return;
     let disposed = false;
     let stage: Stage | null = null;
     let build: SystemBuild | null = null;
@@ -158,7 +162,7 @@ export default function ModularShowcase() {
       <div className="container-custom">
         <Reveal>
           <div
-            className="relative overflow-hidden rounded-3xl border p-8 md:p-14"
+            className="relative overflow-hidden rounded-3xl border p-4 sm:p-8 md:p-14"
             style={{ borderColor: "rgba(0,184,232,0.22)", background: "linear-gradient(135deg, rgba(0,184,232,0.08), rgba(7,20,38,0.75) 45%, rgba(8,12,18,0.8))" }}
           >
             <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full blur-3xl" style={{ background: "rgba(0,184,232,0.10)" }} />
