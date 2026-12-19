@@ -5,6 +5,7 @@ import { PRODUCTS } from '@/lib/spec/registry';
 import { CtaBand, Figure } from '@/components/site/blocks';
 import { imageBackdrop, imageTone } from '@/lib/images';
 import HeroLoader from '@/components/three/HeroLoader';
+import SystemPreview from '@/components/site/SystemPreview';
 
 const base = { basis: 'generation', architecture: 'hybrid', pue: 1.2, loadFactor: 0.85, sofcEfficiency: 0.58, generationRedundancy: 'N', deliveryDays: 0 } as const;
 const s4 = calculate({ ...base, targetMw: 4, system: '4mw' });
@@ -76,6 +77,7 @@ export default function Home() {
                   <span className="kicker">{k}</span>
                   <h3>{p.name.replace('MSAI Modular ', '')}</h3>
                   <p className="small" style={{ marginBottom: 0 }}>{p.summary}</p>
+                  <span className="product-discover">View specifications <span aria-hidden="true">↗</span></span>
                 </div>
               </Link>
             ))}
@@ -87,6 +89,10 @@ export default function Home() {
         <div className="wrap">
           <div className="eyebrow">Configurations</div>
           <h2>2 MW and 4 MW systems.</h2>
+          <SystemPreview systems={[
+            { id: '2mw', generation: s2.sofcGenerationMw, installedIt: s2.installedItMw, facility: `${facilityDemandMw(s2.installedItMw, 1.15)}–${facilityDemandMw(s2.installedItMw, 1.2)}`, coolers: s2.dryCoolers },
+            { id: '4mw', generation: s4.sofcGenerationMw, installedIt: s4.installedItMw, facility: `${lo4}–${hi4}`, coolers: s4.dryCoolers },
+          ]} />
           <div className="table-wrap" style={{ marginTop: 28 }}>
             <table>
               <thead><tr><th>Item</th><th>2 MW system</th><th>4 MW system</th></tr></thead>
