@@ -162,7 +162,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section tone" style={toneStyle('/images/msai-modular-4mw-system')}>
         <div className="wrap" data-reveal>
           <div className="eyebrow">Configurations</div>
           <h2>2 MW and 4 MW systems.</h2>
