@@ -62,19 +62,20 @@ const nextConfig = {
     ];
   },
 
-  eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
 
   // Marketing pages prerender with framer-motion + SVG motifs; give the static
   // worker more headroom on slower CI boxes than the 60s default.
   staticPageGenerationTimeout: 180,
 
+  // Keep native server dependencies external using the Next 16 option.
+  serverExternalPackages: ["pg", "mongodb", "stripe"],
   experimental: {
-    serverComponentsExternalPackages: [
-      "pg",
-      "mongodb",
-      "stripe",
-    ],
+    // Limit prerender concurrency on the shared GB10 hosting VM. This is a
+    // mitigation for the current SIGABRT during static generation, not a
+    // waiver of the build gate.
+    cpus: 2,
+    staticGenerationMaxConcurrency: 2,
   },
 
   async headers() {
