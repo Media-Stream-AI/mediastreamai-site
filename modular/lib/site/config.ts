@@ -3,7 +3,7 @@ export const SITE = {
   legalName: 'Media Stream AI Limited',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://modular.mediastreamai.com',
   description:
-    'MSAI Modular: factory-built modular AI data centre infrastructure combining solid oxide fuel cell generation, IT Power PODs and liquid-cooled GPU Compute PODs in 2 MW and 4 MW systems.',
+    'MSAI Modular: factory-built modular AI data centre infrastructure combining solid oxide fuel cell generation, IT Power PODs and liquid-cooled GPU Compute PODs in 2 MW and 4 MW IT load candidate systems (P05).',
   contactEmail: 'contact@mediastreamai.com',
   privacyEmail: 'privacy@mediastreamai.com',
   sentinelUrl: 'https://sentinel.motherai.uk',
@@ -15,9 +15,9 @@ export const NAV = [
   {
     label: 'Products',
     children: [
-      { href: '/products/sofc', label: 'SOFC Array', desc: '2 MW solid oxide fuel cell generation' },
-      { href: '/products/power-pod', label: 'Power POD', desc: '2 MW and 4.8 MW IT Power PODs' },
-      { href: '/products/gpu-pod', label: 'GPU POD', desc: 'Two-tier liquid-cooled compute' },
+      { href: '/products/sofc', label: 'SOFC Array', desc: 'P05 solid oxide fuel cell generation' },
+      { href: '/products/power-pod', label: 'Power POD', desc: 'P05 A/B power trains and batteries' },
+      { href: '/products/gpu-pod', label: 'GPU POD', desc: 'P05 two-tier liquid-cooled compute' },
     ],
   },
   { href: '/explorer', label: '3D Explorer' },
@@ -28,11 +28,3 @@ export const NAV = [
   { href: '/sentinel', label: 'SENTINEL' },
   { href: '/resources', label: 'Resources' },
 ] as const;
-
-export const HERO_METRICS = [
-  { value: '2 MW / 4 MW', label: 'Reference system configurations' },
-  { value: '230 kW', label: 'Up to 230 kW per GPU rack' },
-  { value: '≥ 58%', label: 'SOFC electrical efficiency (LHV, nameplate)' },
-  { value: '1.15–1.20', label: 'Target PUE (design target)' },
-  { value: '120 days', label: 'Initial delivery from order date' },
-];

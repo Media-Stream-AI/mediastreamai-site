@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Copies the MSAI Modular 3D, specification and calculation modules from
-// modular/ (the single source of truth) into lib/modular/ and the GLBs and fallback
-// image into public/modular/, so the www home page can render the same system the
-// modular site does without a second, drifting implementation.
+// Synchronise the corporate site's retained shared code. Public P05 Modular assets
+// have their own versioned paths and are not copied over the corporate viewer's
+// earlier model assets; those belong to the corporate site until it is upgraded.
 //
 //   node scripts/sync-modular-lib.mjs          write the copies
 //   node scripts/sync-modular-lib.mjs --check  exit 1 if any copy has drifted
@@ -21,11 +20,6 @@ const FILES = [
   ['modular/lib/three/stage.ts', 'lib/modular/three/stage.ts'],
   ['modular/lib/spec/registry.ts', 'lib/modular/spec/registry.ts'],
   ['modular/lib/calc/engineering.ts', 'lib/modular/calc/engineering.ts'],
-  ['modular/public/models/sofc.glb', 'public/modular/models/sofc.glb'],
-  ['modular/public/models/pod.glb', 'public/modular/models/pod.glb'],
-  ['modular/public/models/gpu.glb', 'public/modular/models/gpu.glb'],
-  ['modular/public/images/msai-modular-4mw-system-960.webp', 'public/modular/msai-modular-4mw-system-960.webp'],
-  ['modular/public/images/msai-modular-4mw-system-1600.webp', 'public/modular/msai-modular-4mw-system-1600.webp'],
 ];
 
 const check = process.argv.includes('--check');

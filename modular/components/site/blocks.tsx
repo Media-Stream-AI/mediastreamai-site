@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { BASIS_LABEL, STATUS_LABEL, SOURCES, type SpecValue, type Component } from '@/lib/spec/registry';
 import { imageBackdrop, imageTone } from '@/lib/images';
 
 export function PageHead({ eyebrow, title, lede, crumbs, children }: { eyebrow: string; title: React.ReactNode; lede?: React.ReactNode; crumbs?: { href: string; label: string }[]; children?: React.ReactNode }) {
@@ -23,64 +22,6 @@ export function PageHead({ eyebrow, title, lede, crumbs, children }: { eyebrow: 
   );
 }
 
-export function SpecTable({ specs, caption }: { specs: SpecValue[]; caption?: string }) {
-  return (
-    <div className="table-wrap">
-      <table>
-        {caption && <caption className="sr-only">{caption}</caption>}
-        <thead>
-          <tr><th>Parameter</th><th>Value</th><th>Basis</th><th>Source</th></tr>
-        </thead>
-        <tbody>
-          {specs.map((s) => (
-            <tr key={s.id}>
-              <td>{s.label}</td>
-              <td>
-                {s.display}
-                {s.note && <span className="note">{s.note}</span>}
-              </td>
-              <td>
-                <span className={`badge ${s.basis}`}>{BASIS_LABEL[s.basis]}</span>
-                {s.status === 'supplier-to-confirm' && <span className={`badge supplier-to-confirm`} style={{ marginTop: 4 }}>{STATUS_LABEL[s.status]}</span>}
-              </td>
-              <td className="small muted" title={SOURCES[s.source].title}>{s.source}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-const REP: Record<Component['representation'], string> = {
-  'model-geometry': '3D model',
-  'interior-rebuild': 'Interior rebuild',
-  conceptual: 'Conceptual',
-  'not-shown': '—',
-};
-
-export function ComponentTable({ components }: { components: Component[] }) {
-  return (
-    <div className="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Component</th><th>Qty</th><th>Description</th><th>In 3D</th></tr>
-        </thead>
-        <tbody>
-          {components.map((c) => (
-            <tr key={c.id + c.name}>
-              <td>{c.name}</td>
-              <td className="num">{c.qty}</td>
-              <td className="small">{c.description}{c.status === 'supplier-to-confirm' && <span className="note">Supplier to confirm</span>}</td>
-              <td><span className="badge">{REP[c.representation]}</span></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export function CtaBand({ title = 'Plan your deployment', text = 'Share your site, power and capacity requirements. We respond with an engineering-led proposal.' }: { title?: string; text?: string }) {
   return (
     <section className="cta-band">
@@ -98,18 +39,6 @@ export function CtaBand({ title = 'Plan your deployment', text = 'Share your sit
   );
 }
 
-export function BasisLegend() {
-  return (
-    <p className="small muted" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-      <span className="badge nameplate">Nameplate</span> supplier rated value
-      <span className="badge design">Design</span> supplier design value
-      <span className="badge target">Target</span> design objective, not guaranteed
-      <span className="badge calculated">Calculated</span> derived by the calculation library
-      <span className="badge commercial">Commercial</span> programme terms
-    </p>
-  );
-}
-
 export function Figure({ src, alt, caption, sizes = '(max-width: 900px) 100vw, 50vw', priority, parallax }: { src: string; alt: string; caption?: string; sizes?: string; priority?: boolean; parallax?: boolean }) {
   // src is the base path without width suffix; derivatives exist at -960 and full width.
   const full = FULL[src] ?? 1536;
@@ -123,12 +52,13 @@ export function Figure({ src, alt, caption, sizes = '(max-width: 900px) 100vw, 5
   );
 }
 
-const FULL: Record<string, number> = {
-  '/images/msai-modular-4mw-system': 1600,
-  '/images/msai-modular-gpu-pods-warehouse': 1570,
-};
+const FULL: Record<string, number> = {};
 
 const RATIO: Record<string, number> = {
-  '/images/msai-modular-4mw-system': 0.5,
-  '/images/msai-modular-gpu-pods-warehouse': 612 / 960,
+  '/images/msai-modular-p05-gpu-pod': 0.58125,
+  '/images/msai-modular-p05-gpu-pods-4mw': 0.58125,
+  '/images/msai-modular-p05-2mw-it-system': 0.5625,
+  '/images/msai-modular-p05-4mw-it-system': 0.5625,
+  '/images/msai-modular-p05-sofc-array': 0.5625,
+  '/images/msai-modular-p05-power-pods': 0.5625,
 };

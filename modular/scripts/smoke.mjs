@@ -35,12 +35,16 @@ async function api() {
     home.headers.get(k) ? ok(`header ${k}`) : fail(`missing header ${k}`);
   }
   if ((home.headers.get('set-cookie') ?? '') !== '') fail('home page sets a cookie');
-  for (const id of ['sofc', 'power-pod-2', 'power-pod-48', 'gpu-pod', 'system-2mw', 'system-4mw']) {
+  for (const id of ['sofc', 'power-pod', 'gpu-pod', 'system-2mw', 'system-4mw']) {
     const d = await fetch(`${BASE}/api/datasheets/${id}`);
     const b = new Uint8Array(await d.arrayBuffer());
     d.status === 200 && String.fromCharCode(...b.slice(0, 5)) === '%PDF-' ? ok(`datasheet ${id} (${b.length} B)`) : fail(`datasheet ${id} ${d.status}`);
   }
-  const cfg = { targetMw: 16, basis: 'generation', system: '4mw', architecture: 'hybrid', pue: 1.2, loadFactor: 0.85, sofcEfficiency: 0.58, generationRedundancy: 'N', deliveryDays: 14 };
+  for (const path of ['/api/datasheets/power-pod-48','/api/datasheets/power-pod-2','/models/gpu.glb','/models/pod.glb','/models/sofc.glb','/images/msai-modular-gpu-compute-pod-1536.webp','/images/msai-modular-4mw-system-1600.webp']) {
+    const retired = await fetch(BASE + path);
+    retired.status === 404 ? ok('retired ' + path) : fail('obsolete endpoint or asset still accessible ' + path);
+  }
+  const cfg = { blocks: 8 };
   const p = await fetch(`${BASE}/api/configurator/pdf`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cfg) });
   p.status === 200 && p.headers.get('content-type') === 'application/pdf' ? ok('configurator pdf') : fail(`configurator pdf ${p.status}`);
   const bad = await fetch(`${BASE}/api/enquiries`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"name":"x"}' });
@@ -62,16 +66,18 @@ async function pages() {
     page.on('pageerror', (e) => errors.push(e.message));
     const res = await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle', timeout: 60_000 });
     if (!res || res.status() !== 200) fail(`${route} status ${res?.status()}`);
-    if (['/explorer', '/products/gpu-pod'].includes(route) || (route === '/' && process.env.SMOKE_MOTION === '1')) {
-      await page.waitForFunction(() => !!document.querySelector('canvas'), null, { timeout: 30_000 }).catch(() => fail(`${route} no canvas`));
-      await page.waitForTimeout(route === '/' ? 3500 : 2500);
+    if (route === '/explorer') {
+      await page.getByRole('button', { name: 'Load 3D explorer' }).click();
+      await page.waitForFunction(() => !!document.querySelector('canvas'), null, { timeout: 30_000 }).catch(() => fail('P05 explorer no canvas'));
     }
     if (route === '/configurator') {
-      await page.locator('[data-configurator] canvas').first().scrollIntoViewIfNeeded().catch(() => {});
-      await page.waitForTimeout(3000);
+      await page.getByRole('button', { name: '4 MW IT', exact: true }).click();
+      if (!(await page.getByRole('heading', { name: '4 MW IT', exact: true }).isVisible())) fail('P05 configurator wrong capacity');
     }
     const h1 = await page.locator('h1').first().textContent();
     if (!h1) fail(`${route} missing h1`);
+    const body = await page.locator('body').innerText();
+    if (/1\.88 MW|3\.76 MW|230 kW per GPU rack|4\.8 MW IT Power POD/i.test(body)) fail(`${route} contains superseded specifications`);
     errors.length ? fail(`${route} console errors: ${errors.slice(0, 3).join(' | ')}`) : ok(`${route} "${h1?.trim().slice(0, 50)}"`);
     if (SHOTS) await page.screenshot({ timeout: 90_000, path: `${SHOTS}/${route === '/' ? 'home' : route.slice(1).replace(/\//g, '-')}.png` });
     await page.close();

@@ -1,22 +1,6 @@
 import type { Metadata } from 'next';
-import { PageHead } from '@/components/site/blocks';
-import Configurator from '@/components/Configurator';
-
-export const metadata: Metadata = {
-  title: 'Campus configurator',
-  description: 'Configure an MSAI Modular deployment: systems, SOFC units, GPU PODs, facility demand, supplementary supply, fuel, heat rejection and delivery programme — with a PDF summary.',
-  alternates: { canonical: '/configurator' },
-};
-
-export default function Page() {
-  return (
-    <>
-      <PageHead eyebrow="Configurator" title="Size a deployment." lede="Set a target capacity and operating assumptions. Every figure is calculated transparently from the specification registry; workings and assumptions are shown below the results." />
-      <section className="section tight">
-        <div className="wrap">
-          <Configurator />
-        </div>
-      </section>
-    </>
-  );
-}
+import { PageHead, CtaBand } from '@/components/site/blocks';
+import { DesignNote } from '@/components/site/P05Design';
+import P05Configurator from '@/components/P05Configurator';
+export const metadata: Metadata = { title: 'P05 IT capacity configurator', description: 'Configure repeatable MSAI Modular P05 IT-load blocks and export a candidate capacity summary.', alternates: { canonical: '/configurator' } };
+export default function Page(){return <><PageHead eyebrow="P05 Configurator" title="Size your IT deployment." lede="Select the number of 2 MW IT blocks. Calculations use the current P05 candidate design basis."/><section className="section tight"><div className="wrap"><P05Configurator/><DesignNote/></div></section><CtaBand/></>;}

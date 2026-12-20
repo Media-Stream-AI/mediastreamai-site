@@ -9,8 +9,7 @@ import { JsonlStore } from '@/lib/server/store';
 import { submitEnquiry, enquiryLimiter } from '@/lib/server/enquiries';
 import { nextForwardState, drainOutbox, MAX_ATTEMPTS, toSalesLead } from '@/lib/server/sales';
 import { winAnsi } from '@/lib/server/pdf';
-import { datasheetPdf, configurationPdf, DATASHEET_IDS } from '@/lib/server/documents';
-import { DEFAULT_CONFIG } from '@/lib/calc/engineering';
+import { p05DatasheetPdf, p05CapacityPdf, P05_DATASHEET_IDS } from '@/lib/server/p05-documents';
 
 const NOW = Date.parse('2026-12-18T12:00:00Z');
 const valid = () => ({
@@ -164,11 +163,11 @@ describe('pdf', () => {
     expect(winAnsi('≥ 58% → 2 MW · CO₂ ±5 °C')).toBe('>= 58% -> 2 MW · CO2 ±5 °C');
   });
   it('renders every datasheet and a configuration summary', async () => {
-    for (const id of DATASHEET_IDS) {
-      const b = await datasheetPdf(id);
+    for (const id of P05_DATASHEET_IDS) {
+      const b = await p05DatasheetPdf(id);
       expect(Buffer.from(b.slice(0, 5)).toString()).toBe('%PDF-');
     }
-    const c = await configurationPdf({ ...DEFAULT_CONFIG, targetMw: 100 });
-    expect(c.length).toBeGreaterThan(3000);
+    const c = await p05CapacityPdf(50);
+    expect(Buffer.from(c.slice(0, 5)).toString()).toBe('%PDF-');
   });
 });

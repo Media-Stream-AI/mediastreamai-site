@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SITE } from '@/lib/site/config';
-import { REGISTRY_VERSION } from '@/lib/spec/registry';
+import { P05 } from '@/lib/spec/p05';
 
 export default function Footer() {
   return (
@@ -47,7 +47,7 @@ export default function Footer() {
         </div>
         <div className="footer-base">
           <span>© {new Date().getFullYear()} {SITE.legalName}. MSAI® and MSAI Modular are brands of {SITE.legalName}.</span>
-          <span className="mono">Spec registry {REGISTRY_VERSION} · No tracking cookies</span>
+          <span className="mono">Design basis {P05.revision} · No tracking cookies</span>
         </div>
       </div>
     </footer>
