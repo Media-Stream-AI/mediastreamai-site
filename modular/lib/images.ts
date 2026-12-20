@@ -7,12 +7,12 @@
  * Regenerate after replacing an image: sample the outer 4% of each edge.
  */
 const BACKDROPS: Record<string, readonly [top: string, mid: string, bottom: string]> = {
-  '/images/msai-modular-2mw-sofc-array': ['#babbbf', '#bdbfc3', '#b0aeaf'],
-  '/images/msai-modular-2mw-system': ['#e2e4ea', '#d4d4d7', '#c7c7cb'],
-  '/images/msai-modular-4-8mw-it-power-pod': ['#b6b5b7', '#c2c0c1', '#9d9ca0'],
-  '/images/msai-modular-4mw-system': ['#dadfe8', '#b8bbc2', '#d1d3dc'],
-  '/images/msai-modular-gpu-compute-pod': ['#a09b9b', '#bab8b7', '#9d9b9c'],
-  '/images/msai-modular-gpu-pods-warehouse': ['#979799', '#8e9095', '#929292'],
+  '/images/msai-modular-p05-gpu-pod': ["#868b93","#969ba0","#a0a4a8"],
+  '/images/msai-modular-p05-gpu-pods-4mw': ["#abafb3","#aeb1b4","#b0b3b7"],
+  '/images/msai-modular-p05-2mw-it-system': ["#8f9397","#909397","#95989a"],
+  '/images/msai-modular-p05-4mw-it-system': ["#909498","#8e9295","#929598"],
+  '/images/msai-modular-p05-sofc-array': ["#8f9397","#8f9396","#95989a"],
+  '/images/msai-modular-p05-power-pods': ["#8d9195","#8c9093","#939598"],
 };
 
 /** Accepts a base path (`/images/x`) or a derivative URL (`/images/x-960.webp`). */

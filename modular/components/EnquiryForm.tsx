@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { INTERESTS, TIMELINES } from '@/lib/server/validation-shared';
 
 const INTEREST_LABEL: Record<(typeof INTERESTS)[number], string> = {
-  '2mw-system': '2 MW system',
-  '4mw-system': '4 MW system',
+  '2mw-system': '2 MW IT system',
+  '4mw-system': '4 MW IT system',
   'multi-system-campus': 'Multi-system campus',
   'sofc-array': 'SOFC Array',
   'power-pod': 'Power POD',
@@ -42,7 +42,7 @@ export default function EnquiryForm() {
     started.current = Date.now();
     key.current = newKey();
     try {
-      const raw = sessionStorage.getItem('msai-modular-config');
+      const raw = sessionStorage.getItem('msai-modular-p05-config');
       // Browser-only state (session storage) applied after hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (raw && new URLSearchParams(window.location.search).get('from') === 'configurator') setConfig(JSON.parse(raw) as Config);

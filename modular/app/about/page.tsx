@@ -18,8 +18,8 @@ export default function Page() {
           <p>MSAI Modular is the infrastructure brand of {SITE.legalName}, a UK company working across sovereign AI, compute infrastructure, media and robotics. MSAI Modular packages power generation, protected distribution and liquid-cooled compute into factory-built systems that can be deployed quickly and scaled predictably.</p>
           <h2>Why modular</h2>
           <ul>
-            <li><b>Speed</b> — factory build and test in parallel with site works, with initial delivery 120 days from order date.</li>
-            <li><b>Predictability</b> — a fixed ratio of generation, power and compute, so every system behaves the same way.</li>
+            <li><b>Speed</b> — factory build and test in parallel with site works, with the planned manufacturing and delivery programme agreed against formal release.</li>
+            <li><b>Predictability</b> — a repeatable P05 design around IT-load capacity, subject to site-specific validation.</li>
             <li><b>Power independence</b> — on-site SOFC generation reduces dependence on constrained grid connections.</li>
             <li><b>Sovereignty</b> — infrastructure that customers own and operate, supporting UK and European deployment.</li>
           </ul>

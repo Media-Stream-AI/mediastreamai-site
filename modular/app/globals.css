@@ -115,7 +115,7 @@ p { margin: 0 0 1em; color: #d4dbe5; }
 .hero .lede { text-shadow: 0 1px 18px rgba(0, 0, 0, 0.8); }
 .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(0deg, var(--carbon) 8%, transparent); z-index: 1; pointer-events: none; }
 
-.metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line-strong); background: rgba(7, 20, 38, 0.94); margin-top: 36px; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-strong); background: rgba(7, 20, 38, 0.94); margin-top: 36px; }
 .metric { padding: 18px 20px; border-right: 1px solid var(--line); }
 .metric:last-child { border-right: 0; }
 .metric b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--white); letter-spacing: 0.02em; line-height: 1.1; }

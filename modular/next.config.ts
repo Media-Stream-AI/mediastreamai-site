@@ -50,7 +50,7 @@ const config: NextConfig = {
       // this host via a zone configuration rule, disable_rum; `no-transform` is deliberately not used
       // because it also disables gzip/brotli.)
       {
-        source: '/((?!_next/|api/|models/|images/|brand/|favicon|icon|apple-icon|og\\.png).*)',
+        source: '/((?!_next/|api/|models/|images/|brand/|favicon|icon|apple-icon|og-p05\\.jpg).*)',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
       },
       { source: '/models/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
