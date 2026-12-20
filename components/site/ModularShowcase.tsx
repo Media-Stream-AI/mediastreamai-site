@@ -1,55 +1,22 @@
 "use client";
-// Home-page MSAI Modular section: the 4 MW reference system rendered live in
-// three.js (same models and layout as modular.mediastreamai.com, via the
-// byte-identical copy in lib/modular), with the headline figures computed from
-// the shared specification registry and calculation library.
-//
-// The canvas is decorative and non-interactive (it never captures scroll or
-// touch); it mounts only when near the viewport, pauses off-screen, and falls
-// back to a static render when WebGL is unavailable or the models fail.
+// Corporate homepage: current P05 design basis and shared candidate geometry.
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Box, Cpu, Flame, Gauge, SlidersHorizontal, Zap } from "lucide-react";
 import Reveal from "../Reveal";
-import { SYSTEMS, CONSTANTS } from "../../lib/modular/spec/registry";
-import { facilityDemandMw, installedItMw, sofcGenerationMw, supplementaryMw, round } from "../../lib/modular/calc/engineering";
+import { P05, P05_SYSTEMS, P05_NOTE } from "../../lib/modular/spec/p05";
 import type { Stage } from "../../lib/modular/three/stage";
-import type { SystemBuild } from "../../lib/modular/three/system";
+import type { Group, BoxGeometry, MeshStandardMaterial } from "three";
 
 const MODULAR = "https://modular.mediastreamai.com";
 const CYAN = "#00B8E8";
+const COLORS: Record<string, number> = {
+  frame: 0x223548, panel: 0x5e6d79, deck: 0x2d4355, rack: 0x172e46,
+  management: 0x006d94, CDU: 0x9eaeb9, air: 0xa8b5bf, SOFC: 0xd9e0e4,
+  UPS: 0x273c53, switchgear: 0x344e62, battery: 0x64788b,
+  cooler: 0xbccad1, plant: 0x80939f, source: 0x768c99,
+};
 
-// Gate C reference figures, computed rather than typed.
-const it4 = installedItMw(16, 4); // 3.76 MW
-const gen4 = sofcGenerationMw(8); // 4 MW
-const facLo = facilityDemandMw(it4, 1.15);
-const facHi = facilityDemandMw(it4, 1.2);
-const supLo = Math.round(supplementaryMw(facLo, gen4) * 1000);
-const supHi = Math.round(supplementaryMw(facHi, gen4) * 1000);
-
-const FIGURES = [
-  { k: "2 MW / 4 MW", v: "Reference system configurations" },
-  { k: `${CONSTANTS.gpuRackKw} kW`, v: "Maximum per GPU rack" },
-  { k: "≥ 58%", v: "SOFC electrical efficiency (LHV, nameplate)" },
-  { k: "1.15–1.20", v: "Target PUE (design target)" },
-];
-
-const POINTS = [
-  { icon: Flame, label: `${SYSTEMS["4mw"].sofcArrays} × 2 MW SOFC arrays: ${gen4} MW AC on-site generation` },
-  { icon: Zap, label: "4.8 MW IT Power POD: UPS, lithium battery storage and switchgear" },
-  { icon: Cpu, label: `${SYSTEMS["4mw"].gpuPods} × GPU PODs: ${round(it4, 2)} MW IT, direct liquid cooling` },
-  { icon: Gauge, label: `${round(facLo, 3)}–${round(facHi, 3)} MW facility demand at target PUE: ${supLo}–${supHi} kW supplementary supply` },
-];
-
-const LEGEND = [
-  { c: "#E8B23A", l: "Fuel" },
-  { c: CYAN, l: "Generation" },
-  { c: "#F59E0B", l: "Protected power" },
-  { c: "#3B82F6", l: "Cooling supply" },
-  { c: "#EF4444", l: "Cooling return" },
-  { c: "#22C55E", l: "Data" },
-];
-
-function ModularCanvas() {
+function ModularCanvas({ blocks }: { blocks: 1 | 2 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -62,36 +29,46 @@ function ModularCanvas() {
       (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency < 4)) return;
     let disposed = false;
     let stage: Stage | null = null;
-    let build: SystemBuild | null = null;
+    let group: Group | null = null;
+    let geometry: BoxGeometry | null = null;
+    const materials = new Map<string, MeshStandardMaterial>();
     let removeFrame: (() => void) | null = null;
 
     const start = async () => {
       try {
-        const [stageMod, modelsMod, systemMod, THREE] = await Promise.all([
+        const [stageMod, geometryMod, THREE] = await Promise.all([
           import("../../lib/modular/three/stage"),
-          import("../../lib/modular/three/models"),
-          import("../../lib/modular/three/system"),
+          import("../../lib/modular/spec/p05-visual-geometry"),
           import("three"),
         ]);
         if (disposed || !stageMod.hasWebGL()) return;
-        modelsMod.setModelBaseUrl("/modular/models");
-        stage = new stageMod.Stage(el, { background: null, grid: true, autoRotate: false, enablePan: false, clampPolar: true, maxPixelRatio: 1.5, interactive: false });
-        build = await systemMod.buildSystem("4mw", { flows: true, interiors: false });
-        if (disposed) {
-          build.dispose();
-          stage.dispose();
-          return;
+        stage = new stageMod.Stage(el, { background: "#071426", grid: true, autoRotate: false, enablePan: false, clampPolar: true, maxPixelRatio: 1.5, interactive: false });
+        geometry = new THREE.BoxGeometry(1, 1, 1);
+        group = new THREE.Group();
+        for (const [block, , kind, x, y, z, l, w, h] of geometryMod.VISUAL_PARTS) {
+          if (block > blocks) continue;
+          let material = materials.get(kind);
+          if (!material) {
+            material = new THREE.MeshStandardMaterial({ color: COLORS[kind] ?? 0x667f8f, roughness: 0.62, metalness: 0.2 });
+            materials.set(kind, material);
+          }
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.position.set(x + l / 2, z + h / 2, -y - w / 2);
+          mesh.scale.set(l, h, w);
+          group.add(mesh);
         }
-        stage.content.add(build.group);
-        stage.frame(build.group, "iso", false);
-        const c = build.bounds.getCenter(new THREE.Vector3());
-        const span = build.bounds.getSize(new THREE.Vector3()).x;
+        stage.content.add(group);
+        stage.frame(group, "iso", false);
+        const bounds = new THREE.Box3().setFromObject(group);
+        const c = bounds.getCenter(new THREE.Vector3());
+        const size = bounds.getSize(new THREE.Vector3());
+        const span = Math.max(size.x, size.z, 1);
         // Scroll-driven camera: as the section crosses the viewport the camera sweeps around the
         // system and dollies in. No autorotate or flow animation, so a frame is drawn only when
         // the page scrolls and an idle page costs nothing.
         const s = stage;
         const pos = new THREE.Vector3();
-        const tgt = new THREE.Vector3(c.x + span * 0.02, 1.5, c.z);
+        const tgt = c.clone();
         let lastP = -1;
         const apply = () => {
           const r = el.getBoundingClientRect();
@@ -101,8 +78,8 @@ function ModularCanvas() {
           if (q === lastP) return;
           lastP = q;
           const a = -0.55 + q * 1.1; // radians around the vertical axis
-          const d = span * (1.0 - q * 0.28);
-          pos.set(c.x + Math.sin(a) * d, span * (0.38 - q * 0.14), c.z + Math.cos(a) * d);
+          const d = span * (1.45 - q * 0.25);
+          pos.set(c.x + Math.sin(a) * d, c.y + span * (0.7 - q * 0.15), c.z + Math.cos(a) * d);
           s.flyTo(pos, tgt, false);
         };
         let raf = 0;
@@ -138,11 +115,12 @@ function ModularCanvas() {
       disposed = true;
       io?.disconnect();
       removeFrame?.();
-      if (build && stage) stage.content.remove(build.group);
-      build?.dispose();
+      if (group && stage) stage.content.remove(group);
+      geometry?.dispose();
+      materials.forEach(material => material.dispose());
       stage?.dispose();
     };
-  }, []);
+  }, [blocks]);
 
   return (
     <div
@@ -156,32 +134,37 @@ function ModularCanvas() {
       {!ready && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src="/modular/msai-modular-4mw-system-1600.webp"
-          srcSet="/modular/msai-modular-4mw-system-960.webp 960w, /modular/msai-modular-4mw-system-1600.webp 1600w"
+          src={`/modular/msai-modular-p05-${blocks * 2}mw-it-system-1536.webp`}
+          srcSet={`/modular/msai-modular-p05-${blocks * 2}mw-it-system-960.webp 960w, /modular/msai-modular-p05-${blocks * 2}mw-it-system-1536.webp 1536w`}
           sizes="(min-width: 1024px) 50vw, 100vw"
-          alt="MSAI Modular 4 MW system: two SOFC arrays, a 4.8 MW IT Power POD and two GPU PODs."
+          alt={`MSAI Modular P05 ${blocks * 2} MW IT system candidate visualisation with independent power and fuel-cell structures.`}
           className="absolute inset-0 h-full w-full object-contain"
           loading="lazy"
           decoding="async"
         />
       )}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden flex-wrap sm:flex gap-x-4 gap-y-1 bg-gradient-to-t from-[#071426] via-[#071426]/80 to-transparent px-4 pb-3 pt-8 text-[11px] uppercase tracking-widest text-white/70">
-        {ready ? (
-          LEGEND.map((x) => (
-            <span key={x.l} className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-4 rounded-full" style={{ background: x.c }} />
-              {x.l}
-            </span>
-          ))
-        ) : (
-          <span>MSAI Modular · 4 MW reference system</span>
-        )}
+        <span>MSAI Modular · P05 · {blocks * 2} MW IT · {ready ? "Candidate 3D geometry" : "Design visualisation"}</span>
       </div>
     </div>
   );
 }
 
 export default function ModularShowcase() {
+  const [blocks, setBlocks] = useState<1 | 2>(2);
+  const system = P05_SYSTEMS[blocks - 1];
+  const figures = [
+    { k: `${system.itMw} MW`, v: "IT design capacity" },
+    { k: `${P05.gpuRackKw} kW`, v: "GPU rack design load" },
+    { k: `${system.sofcMw} MW`, v: "SOFC installed nameplate" },
+    { k: P05.pueTarget.toFixed(2), v: "Target PUE" },
+  ];
+  const points = [
+    { icon: Flame, label: `${system.sofcUnits} × ${P05.sofcUnitKw} kW SOFC packages: ${system.sofcMw} MW installed generation` },
+    { icon: Zap, label: `${system.powerTrains} independent A/B power trains and ${system.batteryEnclosures} grade-level battery enclosures` },
+    { icon: Cpu, label: `${system.gpuPods} × GPU compute PODs: ${system.gpuRacks} compute racks, ${system.managementRacks} management racks, direct liquid cooling` },
+    { icon: Gauge, label: `${system.targetFacilityMw.toFixed(2)} MW target facility demand; ${system.ceilingFacilityMw.toFixed(2)} MW design ceiling; ${system.screenedMarginMw.toFixed(2)} MW screened source margin at ceiling` },
+  ];
   return (
     <section className="relative py-10 md:py-16" aria-labelledby="modular-heading">
       <div className="container-custom">
@@ -205,11 +188,19 @@ export default function ModularShowcase() {
                 </h2>
                 <p className="mt-5 max-w-xl text-lg text-muted">
                   MSAI Modular is our modular AI data centre infrastructure: on-site fuel-cell generation, protected power and
-                  liquid-cooled GPU PODs delivered together as 2 MW or 4 MW systems.{" "}
+                  liquid-cooled GPU PODs coordinated as 2 MW or 4 MW IT-load systems under our P05 design basis.{" "}
                   <span className="text-mist">Initial delivery 120 days from order date. Additional 8 MW every 30 days + Delivery.</span>
                 </p>
-                <ul className="mt-7 space-y-3">
-                  {POINTS.map((p) => (
+                <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Select IT design capacity">
+                  {([1, 2] as const).map((n) => (
+                    <button key={n} type="button" aria-pressed={blocks === n} onClick={() => setBlocks(n)}
+                      className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${blocks === n ? "border-cyan-bright bg-cyan-bright/15 text-cyan-bright" : "border-white/20 text-mist hover:border-cyan-bright"}`}>
+                      {n * 2} MW IT
+                    </button>
+                  ))}
+                </div>
+                <ul className="mt-5 space-y-3" aria-live="polite">
+                  {points.map((p) => (
                     <li key={p.label} className="flex items-center gap-3 text-mist">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hair bg-white/5" style={{ color: CYAN }}>
                         <p.icon className="h-4 w-4" />
@@ -237,9 +228,9 @@ export default function ModularShowcase() {
                 </div>
               </div>
               <div className="space-y-4">
-                <ModularCanvas />
+                <ModularCanvas key={blocks} blocks={blocks} />
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {FIGURES.map((s) => (
+                  {figures.map((s) => (
                     <div key={s.v} className="card-night p-3 text-center">
                       <div className="font-display text-base" style={{ color: CYAN }}>{s.k}</div>
                       <div className="mt-1 text-[9px] uppercase tracking-widest text-muted">{s.v}</div>
@@ -247,8 +238,7 @@ export default function ModularShowcase() {
                   ))}
                 </div>
                 <p className="text-xs text-muted">
-                  Nameplate, design and target values from the MSAI Modular specification registry. Achieved PUE depends on
-                  climate, load and site design. <a href={`${MODULAR}/engineering`} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-mist">Engineering basis <ArrowRight className="inline h-3 w-3" /></a>
+                  {P05_NOTE} Screened source margin assumes two unavailable SOFC units and 10% derating per 2 MW IT block. PUE is a design target. <a href={`${MODULAR}/engineering`} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-mist">Engineering basis <ArrowRight className="inline h-3 w-3" /></a>
                 </p>
               </div>
             </div>

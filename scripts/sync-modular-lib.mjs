@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Synchronise the corporate site's retained shared code. Public P05 Modular assets
-// have their own versioned paths and are not copied over the corporate viewer's
-// earlier model assets; those belong to the corporate site until it is upgraded.
+// Synchronise the corporate site's P05 specification, visual geometry and stage.
+// Also copy current P05 system visualisations used by the homepage.
 //
 //   node scripts/sync-modular-lib.mjs          write the copies
 //   node scripts/sync-modular-lib.mjs --check  exit 1 if any copy has drifted
@@ -13,13 +12,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILES = [
-  ['modular/lib/three/models.ts', 'lib/modular/three/models.ts'],
-  ['modular/lib/three/interiors.ts', 'lib/modular/three/interiors.ts'],
-  ['modular/lib/three/product.ts', 'lib/modular/three/product.ts'],
-  ['modular/lib/three/system.ts', 'lib/modular/three/system.ts'],
   ['modular/lib/three/stage.ts', 'lib/modular/three/stage.ts'],
-  ['modular/lib/spec/registry.ts', 'lib/modular/spec/registry.ts'],
-  ['modular/lib/calc/engineering.ts', 'lib/modular/calc/engineering.ts'],
+  ['modular/lib/spec/p05.ts', 'lib/modular/spec/p05.ts'],
+  ['modular/lib/spec/p05-visual-geometry.ts', 'lib/modular/spec/p05-visual-geometry.ts'],
+  ...[2, 4].flatMap(mw => [960, 1536].map(width => {
+    const name = `msai-modular-p05-${mw}mw-it-system-${width}.webp`;
+    return [`modular/public/images/${name}`, `public/modular/${name}`];
+  })),
 ];
 
 const check = process.argv.includes('--check');
