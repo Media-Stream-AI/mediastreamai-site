@@ -11,7 +11,7 @@
 //    browser is idle, and the scene pauses whenever the hero is off-screen.
 //  - prefers-reduced-motion: no scroll choreography; a static, still
 //    clickable composition in a single viewport.
-//  - Touch / low-power devices and lost contexts: lightweight CSS 3D cubes with the same links.
+//  - All WebGL-capable devices use the same original scene; unavailable contexts use accessible artwork links.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
@@ -30,10 +30,7 @@ const CHAPTERS = [
 
 const STATIC_QUERY = '(prefers-reduced-motion: reduce)';
 function prefersStaticHero(): boolean {
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  return window.matchMedia(STATIC_QUERY).matches || !!nav.connection?.saveData ||
-    (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) ||
-    (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency < 4);
+  return window.matchMedia(STATIC_QUERY).matches;
 }
 
 function hasWebGL(): boolean {
@@ -141,7 +138,7 @@ export default function CubeHero() {
       raf = 0;
       const rect = section.getBoundingClientRect();
       const total = Math.max(1, section.offsetHeight - window.innerHeight);
-      const p = reduced ? 0 : Math.min(1, Math.max(0, -rect.top / total));
+      const p = reduced || mode === 'fallback' ? 0 : Math.min(1, Math.max(0, -rect.top / total));
       progressRef.current = p;
       if (barRef.current) barRef.current.style.transform = `scaleY(${p})`;
       const next = CHAPTERS.findIndex((c) => p < c.until);
@@ -156,7 +153,7 @@ export default function CubeHero() {
       window.removeEventListener('resize', onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [reduced]);
+  }, [reduced, mode]);
 
   const onHover = useCallback((index: number | null, pinned: boolean) => {
     setHover(index === null ? null : { index, pinned });
@@ -169,7 +166,7 @@ export default function CubeHero() {
     const stage = stageRef.current;
     const tooltip = tooltipRef.current;
     if (!section || !stage || !tooltip) return;
-    if (prefersStaticHero() || !hasWebGL()) {
+    if (!hasWebGL()) {
       setMode('fallback');
       return;
     }
@@ -253,7 +250,7 @@ export default function CubeHero() {
   return (
     <section
       ref={sectionRef}
-      className={`cube-hero ${reduced || mode === 'fallback' ? 'cube-hero--static' : ''}`}
+      className={`cube-hero ${mode === 'fallback' ? 'cube-hero--static' : ''}`}
       aria-labelledby="hero-title"
       data-mode={mode}
       data-chapter={chapter}
@@ -277,16 +274,10 @@ export default function CubeHero() {
                     className="cube-tile group"
                     style={{ '--accent': p.accent } as React.CSSProperties}
                   >
-                    <div className="cube-tile__solid">
-                      <div className="cube-tile__body">
-                        <picture className="cube-tile__face">
-                          <source srcSet={`${p.image}-1024.avif`} type="image/avif" />
-                          <img src={`${p.image}-1024.webp`} alt={p.alt} width={1024} height={656} decoding="async" loading="eager" />
-                        </picture>
-                        <span className="cube-tile__side cube-tile__side--top" aria-hidden />
-                        <span className="cube-tile__side cube-tile__side--right" aria-hidden />
-                      </div>
-                    </div>
+                    <picture className="cube-tile__face">
+                      <source srcSet={`${p.image}-1024.avif`} type="image/avif" />
+                      <img src={`${p.image}-1024.webp`} alt={p.alt} width={1024} height={656} decoding="async" loading="eager" />
+                    </picture>
                     <span className="cube-tile__name">{p.name}</span>
                     <span className="cube-tile__action">{p.action} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden /></span>
                   </a>
