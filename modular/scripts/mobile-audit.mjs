@@ -46,7 +46,29 @@ try {
           if (base === group && path === '/' && width <= 768) {
             await page.locator('.cube-hero[data-mode="fallback"]').waitFor({state:'visible'});
             const cards = page.locator('.cube-hero__fallback a');
-            if (await cards.count() !== 6) throw Error('expected six mobile platform cards');
+            if (await cards.count() !== 6) throw Error('expected six mobile platform cubes');
+            for (const card of await cards.all()) {
+              await card.scrollIntoViewIfNeeded();
+              await card.locator('img').evaluate(img => img.decode());
+              const cube = await card.evaluate(el => {
+                const body = el.querySelector('.cube-tile__body');
+                const front = el.querySelector('.cube-tile__face');
+                const top = el.querySelector('.cube-tile__side--top');
+                const right = el.querySelector('.cube-tile__side--right');
+                const img = el.querySelector('img');
+                return {
+                  href: el.getAttribute('href'),
+                  preserve3d: body && getComputedStyle(body).transformStyle === 'preserve-3d',
+                  faces: [front, top, right].every(face => face && getComputedStyle(face).display !== 'none' && getComputedStyle(face).transform !== 'none'),
+                  image: img && img.complete && img.naturalWidth > 0,
+                  height: el.getBoundingClientRect().height,
+                };
+              });
+              if (!cube.href || !cube.preserve3d || !cube.faces || !cube.image || cube.height < 44) throw Error('mobile cube not usable ' + JSON.stringify(cube));
+            }
+            const naturalFlow = await page.locator('.cube-hero__sticky').evaluate(el => getComputedStyle(el).position !== 'sticky');
+            if (!naturalFlow) throw Error('mobile cube gallery traps scrolling');
+            await page.evaluate(() => window.scrollTo(0, 0));
           }
           if (errors.length) throw Error(errors.join('; '));
           if (output && path === '/') await page.screenshot({path:output + '/' + (base === group ? 'group':'modular') + '-' + width + '.png',fullPage:false});
