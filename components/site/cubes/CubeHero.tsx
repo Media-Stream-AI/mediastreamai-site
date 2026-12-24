@@ -28,7 +28,7 @@ const CHAPTERS = [
   { eyebrow: '03 · Six platforms', until: 1.01 },
 ] as const;
 
-const STATIC_QUERY = '(prefers-reduced-motion: reduce), (max-width: 900px), (pointer: coarse)';
+const STATIC_QUERY = '(prefers-reduced-motion: reduce)';
 function prefersStaticHero(): boolean {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   return window.matchMedia(STATIC_QUERY).matches || !!nav.connection?.saveData ||
@@ -248,12 +248,12 @@ export default function CubeHero() {
   const stateOf = (i: number): ChapterState => (i === chapter ? 'active' : i < chapter ? 'after' : 'before');
   const hovered = hover ? PLATFORMS[hover.index] : null;
   // Reduced motion shows the static composition, so only chapter 1 copy applies.
-  const s = (i: number): ChapterState => (reduced ? (i === 0 ? 'active' : 'before') : stateOf(i));
+  const s = (i: number): ChapterState => (reduced || mode === 'fallback' ? (i === 0 ? 'active' : 'before') : stateOf(i));
 
   return (
     <section
       ref={sectionRef}
-      className={`cube-hero ${reduced ? 'cube-hero--static' : ''}`}
+      className={`cube-hero ${reduced || mode === 'fallback' ? 'cube-hero--static' : ''}`}
       aria-labelledby="hero-title"
       data-mode={mode}
       data-chapter={chapter}
@@ -389,13 +389,13 @@ export default function CubeHero() {
         </nav>
 
         {/* Progress + chapter indicator */}
-        {!reduced && (
+        {!reduced && mode !== 'fallback' && (
           <div className="cube-hero__progress" aria-hidden>
             <span className="cube-hero__count"><b>{String(chapter + 1).padStart(2, '0')}</b> / 03</span>
             <div className="cube-hero__track"><div ref={barRef} /></div>
           </div>
         )}
-        {!reduced && (
+        {!reduced && mode !== 'fallback' && (
           <div className="cube-hero__cue" data-hidden={chapter > 0 ? 'true' : 'false'} aria-hidden>
             <ArrowDown className="h-3.5 w-3.5" /> Scroll · each cube opens a platform
           </div>
