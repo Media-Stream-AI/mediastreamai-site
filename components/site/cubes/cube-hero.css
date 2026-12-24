@@ -228,9 +228,6 @@
 .cube-tooltip__cta { margin-top: 0.35rem; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan-bright); }
 
 /* ---------------- CSS cubes ---------------- */
-/* Desktop's non-WebGL fallback retains its existing composition. */
-.cube-tile__solid, .cube-tile__body { display: contents; }
-.cube-tile__side { display: none; }
 .cube-hero__fallback {
   position: absolute;
   z-index: 2;
@@ -362,64 +359,9 @@
 .cube-hero--static .cube-hero__fallback { position: relative; inset: auto; transform: none; order: 1; width: min(100%, 80rem); margin-inline: auto; }
 .cube-hero--static .cube-hero__fallback ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .cube-hero--static .cube-tile { min-height: 100%; padding: .75rem; background: linear-gradient(145deg, rgba(22,36,73,.85), rgba(5,7,18,.86)); }
-/* Mobile uses three actual square planes in a perspective scene, not a flat
-   cover image or a GPU-heavy canvas. The entire card remains a native link. */
-.cube-hero--static .cube-tile__solid {
-  --cube-size: clamp(3.25rem, 19vw, 7rem);
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: calc(var(--cube-size) * 1.55);
-  perspective: 440px;
-  pointer-events: none;
-}
-.cube-hero--static .cube-tile__body {
-  display: block;
-  position: relative;
-  width: var(--cube-size);
-  height: var(--cube-size);
-  transform-style: preserve-3d;
-  transform: rotateX(-22deg) rotateY(-34deg);
-}
-.cube-hero--static .cube-tile__face,
-.cube-hero--static .cube-tile__side {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  aspect-ratio: 1;
-  margin: 0;
-  border-radius: 0;
-  border: 1px solid var(--accent);
-  backface-visibility: hidden;
-}
-.cube-hero--static .cube-tile__face {
-  transform: translateZ(calc(var(--cube-size) / 2));
-  animation: none !important;
-  overflow: hidden;
-  background: var(--night);
-}
-.cube-hero--static .cube-tile__face::before,
-.cube-hero--static .cube-tile__face::after { display: none; }
-.cube-hero--static .cube-tile img { border: none; object-fit: cover; }
-.cube-hero--static .cube-tile__side--top {
-  transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
-  background: linear-gradient(135deg, rgba(255,255,255,.55), transparent 65%), var(--accent);
-}
-.cube-hero--static .cube-tile__side--right {
-  transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
-  background: linear-gradient(135deg, rgba(5,8,22,.25), rgba(5,8,22,.85)), var(--accent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cube-hero--static .cube-tile__body { animation: mobile-cube-float 4s ease-in-out infinite alternate; }
-  .cube-hero--static li:nth-child(even) .cube-tile__body { animation-delay: -2s; }
-}
-@keyframes mobile-cube-float {
-  from { transform: translateY(3px) rotateX(-22deg) rotateY(-34deg); }
-  to { transform: translateY(-3px) rotateX(-18deg) rotateY(-28deg); }
-}
+.cube-hero--static .cube-tile__face { width: 100%; max-width: 16rem; aspect-ratio: 1024/656; transform: none; animation: none !important; margin: 0 auto .5rem; overflow: hidden; }
+.cube-hero--static .cube-tile__face::before, .cube-hero--static .cube-tile__face::after { display: none; }
+.cube-hero--static .cube-tile img { object-fit: contain; border: none; }
 .cube-hero--static .cube-tile__name { font-size: clamp(.9rem, 3.5vw, 1.2rem); overflow-wrap: anywhere; }
 .cube-hero--static .cube-tile__action { display: inline-flex; font-size: .7rem; letter-spacing: .03em; }
 .cube-hero--static .cube-hero__links { position: relative; inset: auto; transform: none; order: 2; width: min(100%, 80rem); margin-inline: auto; padding: 0; }
