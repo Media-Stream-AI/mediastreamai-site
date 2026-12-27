@@ -9,13 +9,13 @@
 import { ArrowUpRight, Cpu, Gauge, KeyRound, Layers, LineChart, Brain, ShieldCheck, Database } from 'lucide-react';
 import Reveal from '../Reveal';
 
-export const MSAI_CLOUD_URL = 'https://gpu.mediastreamai.com';
+export const MSAI_CLOUD_URL = 'https://cloud.mediastreamai.com';
 
 const CAPABILITIES = [
   { icon: Cpu, title: 'GPU clusters', body: 'NVIDIA B300 and H200 clusters across MSAI Scotland (Dundee) and MSAI Manchester, under one sovereign control plane.' },
   { icon: Layers, title: 'One scheduler', body: 'A single scheduler across sites, with dstack, KAI, HAMi, GPUStack, Grove, Tensor Fusion and SkyPilot as plug-and-play providers.' },
   { icon: Gauge, title: 'Multi-tenant and metered', body: 'Per-tenant quotas, usage metering from second zero and invoice generation built into the platform.' },
-  { icon: KeyRound, title: 'Identity and residency', body: 'RBAC, data residency controls and sign-in with email, Google or Microsoft.' },
+  { icon: KeyRound, title: 'Identity and residency', body: 'RBAC, data residency controls, MSAI staff single sign-on and native account registration.' },
   { icon: Brain, title: 'MOTHER-ready', body: 'Deploy MOTHER and Intui model services against your own tenancy, on the same hardware they were trained on.' },
   { icon: LineChart, title: 'Experiments to deployment', body: 'Experiment tracking, datasets and a model registry on a sovereign ClearML server, linked to each deploy.' },
   { icon: Database, title: 'Vector RAG memory', body: 'Sovereign, multi-tenant retrieval (Qdrant + BGE-M3) for the MOTHER and Intui families.' },
@@ -56,11 +56,11 @@ export default function CloudSection() {
                   rel="noopener noreferrer"
                   className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#5FB82A] px-6 py-3.5 text-base font-semibold text-[#07090a] transition-[transform,filter] duration-fast hover:-translate-y-0.5 hover:brightness-110"
                 >
-                  Open the control plane
+                  Open MSAI Cloud
                   <ArrowUpRight className="h-5 w-5" aria-hidden />
-                  <span className="sr-only">(gpu.mediastreamai.com, opens in a new tab)</span>
+                  <span className="sr-only">(cloud.mediastreamai.com, opens in a new tab)</span>
                 </a>
-                <p className="mt-3 font-mono text-xs text-muted/80">gpu.mediastreamai.com</p>
+                <p className="mt-3 text-sm text-muted/80"><a className="underline underline-offset-4" href="https://cloud.mediastreamai.com/login">Sign in or register</a> · <a className="underline underline-offset-4" href="https://sales.mediastreamai.com/register">Staff registration</a></p>
               </div>
 
               {/* visuals */}
@@ -75,20 +75,6 @@ export default function CloudSection() {
                       alt="The MSAI Cloud home screen: the sovereign control plane for MSAI Compute, with a rack illustration and the Compute, Models and Control service cards."
                       width={1024}
                       height={540}
-                      loading="lazy"
-                      decoding="async"
-                      className="block h-auto w-full"
-                    />
-                  </picture>
-                </div>
-                <div className="absolute -bottom-8 -right-2 hidden w-[34%] overflow-hidden rounded-2xl border border-white/10 bg-[#07090a] shadow-2xl sm:block lg:-right-6">
-                  <picture>
-                    <source type="image/avif" srcSet="/msai-cubes/msai-cloud-mobile-signin-640.avif" />
-                    <img
-                      src="/msai-cubes/msai-cloud-mobile-signin-640.webp"
-                      alt="MSAI Cloud mobile sign-in screen with email, Google and Microsoft options, above the MSAI wordmark and 'Sovereign GPU-as-a-service'."
-                      width={640}
-                      height={784}
                       loading="lazy"
                       decoding="async"
                       className="block h-auto w-full"
