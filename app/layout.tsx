@@ -4,7 +4,6 @@ import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import NeuralField from "../components/NeuralField";
-import TrialSignupModal from "../components/TrialSignupModal";
 
 // Display face: Anton - single heavy condensed weight for the chunky billboard look.
 // Exposed on both --font-anton and --font-orbitron so existing `font-orbitron`
@@ -312,13 +311,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        {/* IntuiTV is one pillar of the group site, so its consumer trial popup is
-            scoped to the IntuiTV surfaces rather than firing over colocation,
-            compliance or the model pages. */}
-        <TrialSignupModal
-          source="mediastreamai-site"
-          paths={['/intuitv', '/creators', '/studios', '/pricing', '/success']}
-        />
       </body>
     </html>
   );
