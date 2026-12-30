@@ -187,7 +187,7 @@ export default function StudiosPage() {
             <div className="card-night border border-hair rounded-2xl p-6">
               <div className="text-3xl mb-3">🇬🇧</div>
               <h3 className="font-semibold text-mist mb-2">Owned GPU Compute</h3>
-              <p className="text-sm text-muted">NVIDIA B300 &amp; H200 GPUs in Scotland (Dundee) and Manchester (2026).</p>
+              <p className="text-sm text-muted">NVIDIA B300 &amp; H200 GPUs in Scotland and Manchester (2026).</p>
             </div>
             <div className="card-night border border-hair rounded-2xl p-6">
               <div className="text-3xl mb-3">⚡</div>

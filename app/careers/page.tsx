@@ -8,13 +8,13 @@ import { jobPostingLd } from '../../lib/job-schema';
 // running the filters in content.tsx.
 
 export const metadata: Metadata = {
-  title: 'Careers - MSAI Dundee Data Centre & MSAI Manchester Robotics Jobs',
+  title: 'Careers - MSAI Scotland Data Centre & MSAI Manchester Robotics Jobs',
   description:
-    `${TOTAL_ROLES} open roles at Media Stream AI: ${TOTAL_POSITIONS} positions at the MSAI Scotland sovereign AI data centre campus in Dundee - ` +
+    `${TOTAL_ROLES} open roles at Media Stream AI: ${TOTAL_POSITIONS} positions at the MSAI Scotland sovereign AI data centre campus in Scotland - ` +
     'data centre managers, critical facilities and HV engineers, technicians, NOC, GPU and security roles - plus MOTHER EXO humanoid robotics, ' +
     'AI and manufacturing roles at MSAI Manchester. Apply with your CV and we will arrange an interview.',
   keywords: [
-    'MSAI careers', 'Media Stream AI jobs', 'data centre jobs Dundee', 'data centre jobs Scotland',
+    'MSAI careers', 'Media Stream AI jobs', 'AI data centre jobs', 'data centre jobs Scotland',
     'critical facilities engineer jobs', 'HV authorised person jobs', 'data centre technician jobs',
     'GPU engineer jobs UK', 'NOC engineer jobs Scotland', 'robotics jobs Manchester',
     'humanoid robotics jobs UK', 'robotics engineer jobs Manchester', 'AI jobs UK', 'sovereign AI jobs',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.mediastreamai.com/careers',
     title: 'MSAI Careers - build the sovereign stack',
-    description: `${TOTAL_ROLES} open roles across MSAI Dundee and MSAI Manchester. Apply with your CV.`,
+    description: `${TOTAL_ROLES} open roles across MSAI Scotland and MSAI Manchester. Apply with your CV.`,
   },
 };
 

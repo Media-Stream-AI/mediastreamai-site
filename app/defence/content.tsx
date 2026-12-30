@@ -30,7 +30,7 @@ const data: PillarData = {
   secondary: { label: 'The MOTHER models', href: '/model-family' },
   stats: [
     { k: '100%', v: 'UK sovereign & owned' },
-    { k: 'Air-gap', v: 'Dundee facility' },
+    { k: 'Air-gap', v: 'Scotland facility' },
     { k: 'T=0', v: 'Deterministic core' },
     { k: 'Strike 0', v: 'No target management' },
   ],
@@ -102,7 +102,7 @@ const data: PillarData = {
       ],
     },
     {
-      title: 'Air-gapped. Dundee, Scotland.',
+      title: 'Air-gapped. Scotland.',
       body:
         'All inference runs on UK sovereign hardware inside a physically isolated facility. No internet connectivity; no prompt data leaves the perimeter. Weights remain under UK/EU sovereign control, on compute MSAI owns and operates - not rented capacity in someone else’s cloud.',
       points: [
@@ -129,7 +129,7 @@ const data: PillarData = {
     },
   ],
   specs: [
-    { k: 'deployment', v: 'air-gapped · Dundee' },
+    { k: 'deployment', v: 'air-gapped · Scotland' },
     { k: 'reasoning', v: 'MOTHER CORE · T=0' },
     { k: 'specialists', v: '7B · 6 domains' },
     { k: 'embodied', v: 'MOTHER EXO world model' },
@@ -163,7 +163,7 @@ export default function PillarContent() {
       source="gate:/defence"
       points={[
         'Sovereign cognitive defence platform',
-        'Air-gapped, Dundee, UK',
+        'Air-gapped, Scotland, UK',
         'MOTHER OverWatch & MOTHER CC',
         'Observe-and-advise · Strike 0',
       ]}

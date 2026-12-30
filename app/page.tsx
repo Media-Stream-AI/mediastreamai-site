@@ -371,7 +371,7 @@ export default function HomePage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { icon: Lock, k: "Air-gapped", v: "Dundee facility" },
+                  { icon: Lock, k: "Air-gapped", v: "Scotland facility" },
                   { icon: Brain, k: "T=0", v: "Deterministic core" },
                   { icon: Eye, k: "Observe", v: "and advise only" },
                   { icon: Shield, k: "Strike 0", v: "No target management" },
