@@ -1,6 +1,6 @@
 // MSAI recruitment - two sites, one careers surface.
 //
-// DUNDEE roles are transcribed from the MSAI Scotland Recruitment Requirement
+// MSAI SCOTLAND roles are transcribed from the MSAI Scotland Recruitment Requirement
 // (v1, 22 July 2026): titles, headcount, salary bands and specifications are
 // the document's, not this file's.
 //
@@ -40,13 +40,13 @@ export interface Site {
 export const SITES: Record<SiteId, Site> = {
   dundee: {
     id: 'dundee',
-    label: 'MSAI Dundee',
+    label: 'MSAI Scotland',
     name: 'MSAI Scotland - Sovereign AI Data Centre Campus',
     blurb:
       'The sovereign AI data centre campus on Riverside Business Park: DC1-A, DC1-B and DC3, island-mode power, ' +
       'Horizon free cooling and the GPU fleet the MOTHER models train on.',
     street: 'Riverside Business Park, Wright Avenue',
-    locality: 'Dundee',
+    locality: 'Scotland',
     region: 'Scotland',
     country: 'GB',
     interview: {
@@ -80,11 +80,11 @@ export const SITES: Record<SiteId, Site> = {
   },
 };
 
-/** Kept for existing imports; Dundee is the campus the recruitment document covers. */
+/** Kept for existing imports; MSAI Scotland is the campus the recruitment document covers. */
 export const CAMPUS = SITES.dundee;
 export const INTERVIEW_VENUE = SITES.dundee.interview;
 
-/** Dundee roles were published 22 July 2026; used as the JobPosting datePosted. */
+/** MSAI Scotland roles were published 22 July 2026; used as the JobPosting datePosted. */
 export const POSTED_DATE = '2026-07-22';
 
 export type Employment = 'permanent' | 'contract';

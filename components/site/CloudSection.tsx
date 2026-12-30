@@ -12,7 +12,7 @@ import Reveal from '../Reveal';
 export const MSAI_CLOUD_URL = 'https://cloud.mediastreamai.com';
 
 const CAPABILITIES = [
-  { icon: Cpu, title: 'GPU clusters', body: 'NVIDIA B300 and H200 clusters across MSAI Scotland (Dundee) and MSAI Manchester, under one sovereign control plane.' },
+  { icon: Cpu, title: 'GPU clusters', body: 'NVIDIA B300 and H200 clusters across MSAI Scotland and MSAI Manchester, under one sovereign control plane.' },
   { icon: Layers, title: 'One scheduler', body: 'A single scheduler across sites, with dstack, KAI, HAMi, GPUStack, Grove, Tensor Fusion and SkyPilot as plug-and-play providers.' },
   { icon: Gauge, title: 'Multi-tenant and metered', body: 'Per-tenant quotas, usage metering from second zero and invoice generation built into the platform.' },
   { icon: KeyRound, title: 'Identity and residency', body: 'RBAC, data residency controls, MSAI staff single sign-on and native account registration.' },

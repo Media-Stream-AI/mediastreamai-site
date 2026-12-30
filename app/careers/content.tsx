@@ -41,7 +41,7 @@ const FAMILIES: Family[] = [
 
 const STATS = [
   { k: String(TOTAL_ROLES), v: 'Open roles' },
-  { k: String(TOTAL_POSITIONS), v: 'Dundee positions' },
+  { k: String(TOTAL_POSITIONS), v: 'Scotland positions' },
   { k: '2', v: 'UK sites' },
   { k: 'Q1 2027', v: 'Manchester online' },
 ];
@@ -87,7 +87,7 @@ export default function CareersContent() {
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <span className="chip">MSAI Careers</span>
               <span className="chip !border-ember/30 !text-ember" style={{ background: 'rgba(245,158,11,0.08)' }}>
-                <MapPin className="h-3.5 w-3.5" /> Dundee
+                <MapPin className="h-3.5 w-3.5" /> Scotland
               </span>
               <span className="chip !border-magenta/30 !text-magenta" style={{ background: 'rgba(236,72,153,0.08)' }}>
                 <MapPin className="h-3.5 w-3.5" /> Manchester
@@ -98,7 +98,7 @@ export default function CareersContent() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
               Britain is building its own AI infrastructure, and these are the people who run it. A sovereign
-              AI data centre campus in Dundee, and the UK humanoid factory in Manchester that comes online in
+              AI data centre campus in Scotland, and the UK humanoid factory in Manchester that comes online in
               Q1 2027. Send your CV and we will arrange an interview.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -109,7 +109,7 @@ export default function CareersContent() {
             </div>
             <ShareBar
               className="mt-8"
-              title="MSAI is hiring - sovereign AI data centre (Dundee) and humanoid robotics (Manchester)"
+              title="MSAI is hiring - sovereign AI data centre (Scotland) and humanoid robotics (Manchester)"
               summary={`${TOTAL_ROLES} open roles across two UK sites. Apply with your CV.`}
               label="Share these jobs"
             />
@@ -359,7 +359,7 @@ export default function CareersContent() {
             </p>
             <ShareBar
               className="mt-7"
-              title="MSAI is hiring across Dundee and Manchester"
+              title="MSAI is hiring across Scotland and Manchester"
               summary="Sovereign AI data centre and humanoid robotics roles. Apply with your CV."
             />
           </Reveal>

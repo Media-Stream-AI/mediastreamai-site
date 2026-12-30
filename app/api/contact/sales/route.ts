@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
   const name = String(body.name || '').trim();
   const email = String(body.email || '').trim();
   const interest = String(body.interest || 'General enquiry').trim();
-  // Factory open days a document download opted into, e.g. ["Dundee"].
+  // Factory open days a document download opted into, e.g. ["Scotland"].
   const openDays = Array.isArray(body.openDays)
     ? body.openDays.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 4)
     : [];

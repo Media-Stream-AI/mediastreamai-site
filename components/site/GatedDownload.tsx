@@ -124,10 +124,10 @@ export default function GatedDownload({
                   <div className="rounded-xl border border-hair bg-white/[0.03] p-3.5">
                     <p className="text-xs leading-relaxed text-mist">
                       By downloading our white paper you’re invited to join us at one of our factory
-                      open days in Dundee or Manchester.
+                      open days in Scotland or Manchester.
                     </p>
                     <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2">
-                      {['Dundee', 'Manchester'].map((site) => (
+                      {['Scotland', 'Manchester'].map((site) => (
                         <label key={site} className="flex items-center gap-2 text-xs text-muted">
                           <input
                             type="checkbox"
@@ -135,7 +135,7 @@ export default function GatedDownload({
                             checked={openDays.includes(site)}
                             onChange={() => toggleOpenDay(site)}
                           />
-                          {site === 'Dundee' ? 'Scotland · Dundee' : 'Manchester'}
+                          {site === 'Scotland' ? 'MSAI Scotland' : 'Manchester'}
                         </label>
                       ))}
                     </div>

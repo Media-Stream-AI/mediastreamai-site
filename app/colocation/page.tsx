@@ -11,7 +11,7 @@ import { CAPACITY_PHASES, CAPACITY_SUMMARY, PHASE_ONE, PHASE_TWO, PHASE_THREE } 
 export const metadata: Metadata = {
   title: 'MSAI Scotland - Sovereign GPU Colocation · 25 MWth Live, 75 MWth from Dec 2026',
   description:
-    'MSAI Scotland (Dundee): sovereign UK colocation with Phase One (25 MWth) live now, Phase Two (75 MWth) from December 2026 and Phase Three (25 MW) from Q1 2028. NVIDIA HGX B300 / H200 / GB10 Blackwell and AMD Instinct MI355X available from 28 December 2026, on direct liquid cooling and island-mode gas-CHP power.',
+    'MSAI Scotland: sovereign UK colocation with Phase One (25 MWth) live now, Phase Two (75 MWth) from December 2026 and Phase Three (25 MW) from Q1 2028. NVIDIA HGX B300 / H200 / GB10 Blackwell and AMD Instinct MI355X available from 28 December 2026, on direct liquid cooling and island-mode gas-CHP power.',
   alternates: { canonical: '/colocation' },
   openGraph: { type: 'website', url: '/colocation' },
 };
@@ -73,7 +73,7 @@ const OPTIONS = [
 ];
 
 const SHEET: [string, string][] = [
-  ['location', 'Dundee, Scotland (A85 / Riverside)'],
+  ['location', 'Scotland'],
   ['capacity', CAPACITY_SUMMARY],
   ['colocation', 'Phase One live now'],
   ['GPU available', 'from 28 Dec 2026'],
@@ -104,7 +104,7 @@ export default function Page() {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-5">
               <span className="chip !text-ember !border-ember/30" style={{ background: 'rgba(245,158,11,0.08)' }}>
-                <MapPin className="w-3.5 h-3.5" /> MSAI Scotland · Dundee
+                <MapPin className="w-3.5 h-3.5" /> MSAI Scotland
               </span>
               <span className="chip">GPU available from 28 Dec 2026</span>
             </div>
