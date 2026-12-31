@@ -18,9 +18,33 @@ REGISTRY=registry.msai-host-registry.svc.cluster.local:5000
 ORIGIN="${WWW_ORIGIN:-http://127.0.0.1:18186}"   # GB10 forward to the service (msai-host-app-forward)
 STATE="$HOME/.local/state/msai-www"
 mkdir -p "$STATE"
+LOCK="$STATE/deploy.lock"
+PIDFILE="$STATE/deploy.pid"
 
 k() { ssh -o BatchMode=yes "$VM" "sudo -n k3s kubectl -n $NS $*"; }
 die() { echo "!! $*" >&2; exit 1; }
+
+# --cancel: stop an in-progress deploy (e.g. a backlog of per-commit triggers).
+if [[ "${1:-}" == "--cancel" ]]; then
+  if [[ -f "$PIDFILE" ]] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+    P=$(cat "$PIDFILE"); G=$(ps -o pgid= -p "$P" 2>/dev/null | tr -d ' ')
+    echo "== cancelling in-progress deploy (pid $P)"
+    [[ -n "$G" ]] && kill -TERM "-$G" 2>/dev/null || kill -TERM "$P" 2>/dev/null || true
+    exit 0
+  fi
+  echo "no deploy in progress"; exit 0
+fi
+
+# Single-flight: only one deploy runs at a time, and it always builds the CURRENT
+# main HEAD below (the latest commit), so a backlog of per-commit triggers
+# collapses to one deploy of the latest rather than one build per commit.
+exec 9>"$LOCK"
+if ! flock -n 9; then
+  echo "== a deploy is already running; it builds the latest main, so this trigger is redundant. Skipping."
+  exit 0
+fi
+echo $$ > "$PIDFILE"
+trap 'rm -f "$PIDFILE"' EXIT
 
 verify() { # expected marker: wait for /health and (for a new build) the Modular section on /
   local want_modular=$1
@@ -67,10 +91,21 @@ sudo docker save "$IMG" | ssh -o BatchMode=yes "$VM" 'sudo -n k3s ctr -n k8s.io 
 echo "$CUR" > "$STATE/previous-image"
 echo "== roll out"
 if ! { k set image "deploy/$APP" "$CTR=$IMG" && k rollout status "deploy/$APP" --timeout=300s && verify 1; }; then
-  echo "!! verification failed; restoring $CUR" >&2
+  echo "!! verification failed; capturing diagnostics before rollback" >&2
+  # Why did the new pods not go ready? (progress-deadline / CrashLoop / OOM / probe / pull)
+  k describe "deploy/$APP" 2>&1 | sed -n '/Conditions:/,/Events:/p' | tail -20 || true
+  k get pods 2>&1 | grep "$APP" || true
+  BADPOD=$(k get pods --sort-by=.metadata.creationTimestamp -o "jsonpath='{.items[-1:].metadata.name}'" | tr -d "'")
+  if [[ -n "$BADPOD" ]]; then
+    echo "-- describe pod $BADPOD (events + last state):" >&2
+    k describe "pod/$BADPOD" 2>&1 | sed -n '/Containers:/,$p' | grep -iE "state:|reason:|exit code|restart|oomkilled|readiness|liveness|back-off|failed|memory|limits:|requests:" | head -30 || true
+    echo "-- current logs:" >&2;  k logs "$BADPOD" --tail=60 2>&1 || true
+    echo "-- previous logs (if it restarted):" >&2; k logs "$BADPOD" --previous --tail=60 2>&1 || true
+  fi
+  echo "!! restoring $CUR" >&2
   k set image "deploy/$APP" "$CTR=$CUR" || true
   k rollout status "deploy/$APP" --timeout=300s || true
-  die "deploy of ${SHA:0:12} failed; previous image restored"
+  die "deploy of ${SHA:0:12} failed; previous image restored (see diagnostics above)"
 fi
 echo "$IMG" > "$STATE/current-image"
 echo "== live: $APP ${SHA:0:12} (Modular section and /health verified)"
