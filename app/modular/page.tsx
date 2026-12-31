@@ -131,7 +131,7 @@ export default function ModularPage() {
         <div className="container-custom">
           <div className="bg-foundation relative overflow-hidden rounded-3xl border border-hair p-8 md:p-12">
             <div className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
-              <Image src="/brand/msai-scotland-logo.png" alt="MSAI Scotland" width={220} height={80} className="h-14 w-auto" />
+              <Image src="/brand/msai-scotland-white.png" alt="MSAI Scotland" width={240} height={80} className="h-12 w-auto" />
               <div>
                 <h2 className="font-display text-2xl leading-tight text-mist md:text-3xl">A sovereign campus in Scotland.</h2>
                 <p className="mt-3 max-w-2xl text-ice-muted">

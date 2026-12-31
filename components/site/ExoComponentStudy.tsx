@@ -54,7 +54,7 @@ export default function ExoComponentStudy() {
       </section>
 
       {/* Component study */}
-      <section className="section-padding">
+      <section className="pb-16 pt-4 md:pb-24 md:pt-6">
         <div className="container-custom">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
@@ -122,9 +122,8 @@ export default function ExoComponentStudy() {
                 <ShieldOff className="h-4 w-4 text-[color:var(--exo-gold)]" />
                 Observe and advise. Human in the loop. Strike 0 across flight, driving and humanoid.
               </div>
-              <div className="mt-7 flex items-center gap-3">
-                <Image src="/brand/msai-robotics-logo.png" alt="MSAI Robotics" width={120} height={28} className="h-6 w-auto opacity-90" />
-                <span className="text-xs text-ice-muted">Designed, simulated and flown on the MSAI Robotics platform</span>
+              <div className="mt-7 text-xs text-ice-muted">
+                Designed, simulated and flown on the MSAI Robotics platform
               </div>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <a href="/brand/exo/mother-exo-1-whitepaper.pdf" target="_blank" rel="noopener noreferrer" className="btn-glow px-6 py-3 text-sm">

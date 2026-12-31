@@ -18,15 +18,7 @@ import Reveal from "../components/Reveal";
 import {
   DIVISIONS, ACCENT, SOLUTIONS, ECOSYSTEM, INDUSTRIES, DIVISION_BY_ID,
 } from "../lib/divisions";
-import { CAPACITY_PHASES } from "../lib/capacity";
-import { FAMILY_PARAMETERS, FAMILY_COUNT } from "../lib/mother-models";
 
-/* Figures restate what the product pages / this repo already publish. */
-const PROOF = [
-  { k: FAMILY_COUNT, v: "sovereign MOTHER models" },
-  { k: FAMILY_PARAMETERS, v: "parameters, owned weights" },
-  ...CAPACITY_PHASES.slice(0, 2).map((p) => ({ k: p.capacity, v: `${p.phase} · ${p.when}` })),
-];
 
 export default function HomePage() {
   return (
@@ -37,8 +29,9 @@ export default function HomePage() {
           <video
             className="h-full w-full object-cover opacity-40"
             autoPlay muted loop playsInline preload="none"
+            poster="/video/p11-flythrough.poster.webp"
           >
-            <source src="/video/datacentre-aerial.mp4" type="video/mp4" />
+            <source src="/video/p11-flythrough.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-night/70 via-night/85 to-night" />
           <div className="grid-bg absolute inset-0 opacity-40" aria-hidden />
@@ -63,16 +56,6 @@ export default function HomePage() {
               </Link>
               <Link href="#find" className="btn-ghost px-7 py-3.5 text-base">Find your solution</Link>
             </div>
-          </div>
-
-          {/* Proof row — restrained, not the hero's headline act. */}
-          <div className="mt-16 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hair bg-hair md:grid-cols-4">
-            {PROOF.map((s) => (
-              <div key={s.v} className="bg-night-800/80 px-4 py-5">
-                <div className="font-display text-2xl text-mist md:text-3xl">{s.k}</div>
-                <div className="mt-1 text-[11px] leading-tight text-muted">{s.v}</div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

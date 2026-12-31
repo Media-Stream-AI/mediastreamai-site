@@ -64,27 +64,16 @@ export default function GlobalNav() {
       <div className="container-custom">
         <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4">
           {/* Wordmark */}
-          <Link href="/" className="flex items-center gap-2.5 flex-shrink-0" aria-label="MSAI Global — home" onMouseEnter={() => openMenu('')}>
-            <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-electric via-iris to-cyan">
-              {/* Chevron motif echoing the MSAI mark. */}
-              <span className="flex gap-[2px]" aria-hidden>
-                <i className="block h-3.5 w-[3px] -skew-x-[18deg] bg-night/90" />
-                <i className="block h-3.5 w-[3px] -skew-x-[18deg] bg-night/60" />
-                <i className="block h-3.5 w-[3px] -skew-x-[18deg] bg-night/30" />
-              </span>
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-xl tracking-tight text-mist">MSAI<span className="text-electric"> GLOBAL</span></span>
-              <span className="block text-[9.5px] tracking-[0.22em] text-muted">BUILDING THE FUTURE OF INTELLIGENCE</span>
-            </span>
+          <Link href="/" className="flex items-center flex-shrink-0" aria-label="Media Stream AI — home" onMouseEnter={() => openMenu('')}>
+            <Image src="/brand/media-stream-ai-white.png" alt="Media Stream AI" width={160} height={100} priority className="h-9 w-auto lg:h-10" />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1 text-[13px] xl:text-sm" aria-label="Primary">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[13px] xl:text-sm" aria-label="Primary">
             {DIVISIONS.map((d) => (
               <button
                 key={d.id}
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors ${active === d.id ? 'text-mist bg-white/5' : 'text-muted hover:text-mist'}`}
+                className={`flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg transition-colors ${active === d.id ? 'text-mist bg-white/5' : 'text-muted hover:text-mist'}`}
                 onMouseEnter={() => openMenu(d.id)}
                 onFocus={() => openMenu(d.id)}
                 aria-expanded={active === d.id}
@@ -93,7 +82,7 @@ export default function GlobalNav() {
               </button>
             ))}
             <button
-              className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors ${active === 'company' ? 'text-mist bg-white/5' : 'text-muted hover:text-mist'}`}
+              className={`flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg transition-colors ${active === 'company' ? 'text-mist bg-white/5' : 'text-muted hover:text-mist'}`}
               onMouseEnter={() => openMenu('company')}
               onFocus={() => openMenu('company')}
               aria-expanded={active === 'company'}

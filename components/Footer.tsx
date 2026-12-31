@@ -1,5 +1,6 @@
 // components/Footer.tsx
 import Link from 'next/link';
+import Image from 'next/image';
 import SocialBar from '../components/site/SocialBar';
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
@@ -62,11 +63,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-6 gap-10 mb-12">
           {/* Brand */}
           <div className="col-span-2">
-            <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan via-iris to-magenta">
-                <span className="h-3.5 w-3.5 rounded-full bg-night" />
-              </span>
-              <span className="font-display text-2xl tracking-tight text-mist">MSAI</span>
+            <Link href="/" className="mb-4 inline-flex items-center" aria-label="Media Stream AI — home">
+              <Image src="/brand/media-stream-ai-white.png" alt="Media Stream AI" width={160} height={100} className="h-11 w-auto" />
             </Link>
             <p className="text-sm text-muted mb-5 max-w-xs leading-relaxed">
               Sovereign UK AI - one company group across the MOTHER model family, IntuiTV, MOTHER EXO
