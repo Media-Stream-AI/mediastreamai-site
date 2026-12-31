@@ -4,39 +4,39 @@ import SocialBar from '../components/site/SocialBar';
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   {
-    title: 'Models',
+    title: 'Divisions',
     links: [
-      ['MOTHER Model Family', '/model-family'],
-      ['MOTHER CORE 7B', '/model-family'],
-      ['Quantum-AI', '/quantum'],
-      ['Technology', '/technology'],
+      ['MSAI Modular', '/colocation'],
+      ['Cloud & Compute', '/technology'],
+      ['MOTHER AI', '/model-family'],
+      ['IntuiSTUDIO', '/intuitv'],
+      ['MSAI Robotics', '/exo'],
     ],
   },
   {
-    title: 'IntuiTV',
+    title: 'Products',
     links: [
-      ['Watch on IntuiTV', 'https://www.intuitv.app'],
-      ['For Creators', '/creators'],
-      ['For Studios', '/studios'],
-      ['Pricing', '/pricing'],
-    ],
-  },
-  {
-    title: 'EXO & Defence',
-    links: [
-      ['MOTHER EXO', '/exo'],
-      ['Robotics', '/exo'],
+      ['GPU-as-a-Service', 'https://gpu.mediastreamai.com'],
+      ['Business Cloud', 'https://cloud.mediastreamai.com'],
+      ['MOTHER model family', '/model-family'],
+      ['IntuiTV', 'https://www.intuitv.app'],
       ['MOTHER Defence', '/defence'],
-      ['MSAI Scotland · Colocation', '/colocation'],
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      ['Offers & pricing', '/pricing'],
+      ['Technology', '/technology'],
+      ['News & research', '/blog'],
+      ['Compliance & transparency', '/compliance'],
     ],
   },
   {
     title: 'Company',
     links: [
       ['Careers', '/careers'],
-      ['Blog', '/blog'],
-      ['Contact', '/contact'],
-      ['Compliance & Transparency', '/compliance'],
+      ['Contact sales', '/contact'],
       ['Privacy', '/privacy'],
       ['Terms', '/terms'],
     ],

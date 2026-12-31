@@ -1,436 +1,329 @@
-"use client";
-
-// The MSAI home page. Its one job is to make a visitor understand that Media
-// Stream AI builds every block of British sovereign AI.
+// app/page.tsx — MSAI Global corporate homepage.
 //
-// Order: the six-cube hero (platform entry points) → the seven-layer stack →
-// how the platforms sit on the layers → the platforms themselves → proof
-// points (compute, models, applications, physical AI, defence) → enquiry.
-// The cubes are doors into products; the seven layers are the stack beneath
-// them. Keep the two distinct.
+// Server-rendered for crawlability. The job of this page is to make a visitor
+// understand, in one scroll, that MSAI Global builds every layer of sovereign
+// AI — infrastructure, compute, models, applications and physical intelligence
+// — as one connected ecosystem, and to route them to the right division fast.
+//
+// Order: cinematic hero → solution navigator → five divisions → the one
+// connected ecosystem → sovereignty & sustainability → MOTHER EXO flagship →
+// industries → news & research → conversion.
 
 import Link from "next/link";
+import Image from "next/image";
 import {
-  ArrowRight, ArrowUpRight, Boxes, Shield, Sparkles, Factory,
-  Lock, Globe, Brain, Radio, Bot, AppWindow, Eye,
+  ArrowRight, ArrowUpRight, ShieldCheck, Leaf, Lock, MapPin, Cpu, Server,
 } from "lucide-react";
 import Reveal from "../components/Reveal";
-import StackDiagram from "../components/site/StackDiagram";
-import StackFit from "../components/site/StackFit";
-import PlatformGrid from "../components/site/PlatformGrid";
-import CloudSection from "../components/site/CloudSection";
-import CubeHero from "../components/site/cubes/CubeHero";
-import ModularShowcase from "../components/site/ModularShowcase";
-import { VideoFrame } from "../components/site/VideoFX";
-import { MOTHER_MODELS, FAMILY_PARAMETERS, FAMILY_COUNT, MOTHER_AI_SITE } from "../lib/mother-models";
+import {
+  DIVISIONS, ACCENT, SOLUTIONS, ECOSYSTEM, INDUSTRIES, DIVISION_BY_ID,
+} from "../lib/divisions";
 import { CAPACITY_PHASES } from "../lib/capacity";
+import { FAMILY_PARAMETERS, FAMILY_COUNT } from "../lib/mother-models";
 
-/* ------------------------------------------------------------------ */
-/* Headline figures                                                    */
-/* ------------------------------------------------------------------ */
-
-const STATS = [
-  { k: FAMILY_PARAMETERS, v: "MOTHER AI parameters" },
-  ...CAPACITY_PHASES.map((p) => ({ k: p.capacity, v: `${p.phase} · ${p.when}` })),
+/* Figures restate what the product pages / this repo already publish. */
+const PROOF = [
+  { k: FAMILY_COUNT, v: "sovereign MOTHER models" },
+  { k: FAMILY_PARAMETERS, v: "parameters, owned weights" },
+  ...CAPACITY_PHASES.slice(0, 2).map((p) => ({ k: p.capacity, v: `${p.phase} · ${p.when}` })),
 ];
-
-const MARQUEE = [
-  "Sovereign compute", "MOTHER CORE", "MOTHER LLM", "MOTHER T2V", "MOTHER DeepVision",
-  "MOTHER EXO", "IntuiTV Studio", "AUTM.ai", "IntuiStudio", "IntuiTV", "Playout",
-  "MOTHER Defence", "Horizon free cooling", "Manchester humanoid factory",
-];
-
-/* ------------------------------------------------------------------ */
-/* Layer 05 - the application layer                                    */
-/* ------------------------------------------------------------------ */
-
-const APPLICATIONS = [
-  {
-    name: "AUTM.ai",
-    kicker: "Operational intelligence · powered by MOTHER",
-    body:
-      "The independent operational intelligence layer that connects the systems, people and information across a whole business - shared organisational memory, synthesis and coordinated workflows, reasoning on MOTHER.",
-    href: "https://autm.ai",
-    icon: AppWindow,
-    accent: "text-cyan",
-  },
-  {
-    name: "IntuiStudio",
-    kicker: "Creator studio · browser-native",
-    body:
-      "Premiere / After-Effects-grade editing in the browser with the MOTHER IntuiTV model inside: text-to-video, scene detect, AI captions, highlight cutting and a shot-list director. Renders on our own GB10 nodes.",
-    href: "https://studio.intuitv.app",
-    icon: Sparkles,
-    accent: "text-violet",
-  },
-  {
-    name: "IntuiTV",
-    kicker: "AI television · viewers and playout",
-    body:
-      "The consumer platform where the audience creates the show and the star, plus a 24/7 Playout engine driving real channels with automated continuity, graphics and compliance.",
-    href: "https://www.intuitv.app",
-    icon: Radio,
-    accent: "text-magenta",
-  },
-];
-
-const SECTORS = [
-  "Media & Broadcasting", "Film & TV Production", "Creative Industries",
-  "Government & Defence", "Critical National Infrastructure", "Research & Education",
-];
-
-/* ================================================================== */
 
 export default function HomePage() {
   return (
     <div className="overflow-x-clip">
-      {/* ================= HERO · six platform cubes ================= */}
-      <CubeHero />
-
-      {/* ================= MARQUEE ================= */}
-      <div className="relative overflow-hidden border-y border-hair py-4">
-        <div className="marquee-track">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 pr-8" aria-hidden={dup === 1}>
-              {MARQUEE.map((m) => (
-                <span key={m + dup} className="flex items-center gap-8 whitespace-nowrap text-sm uppercase tracking-[0.18em] text-muted">
-                  {m} <span className="text-cyan/50">◆</span>
-                </span>
-              ))}
-            </div>
-          ))}
+      {/* ===================== HERO ===================== */}
+      <section className="relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <video
+            className="h-full w-full object-cover opacity-40"
+            autoPlay muted loop playsInline preload="none"
+          >
+            <source src="/video/datacentre-aerial.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-night/70 via-night/85 to-night" />
+          <div className="grid-bg absolute inset-0 opacity-40" aria-hidden />
         </div>
-      </div>
 
-      {/* ================= THE FULL STACK ================= */}
-      <section id="stack" className="section-padding scroll-mt-24">
+        <div className="container-custom pt-36 pb-20 md:pt-44 md:pb-28">
+          <div className="max-w-4xl">
+            <p className="flex items-center gap-2 text-sm text-ice-muted">
+              <span className="h-2 w-2 rounded-full bg-electric" /> MSAI Global · built in Britain, designed for global deployment
+            </p>
+            <h1 className="mt-6 font-display text-[clamp(2.6rem,7vw,5.8rem)] leading-[0.92] text-mist">
+              Building the Future<br />of Intelligence.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ice-muted md:text-xl">
+              Sovereign infrastructure, accelerated computing, advanced AI models, intelligent
+              applications and autonomous robotics. One connected ecosystem, from the power that runs
+              the racks to the humanoid the model ends up driving.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="#ecosystem" className="btn-glow px-7 py-3.5 text-base">
+                Explore our technologies <ArrowRight className="h-5 w-5" />
+              </Link>
+              <Link href="#find" className="btn-ghost px-7 py-3.5 text-base">Find your solution</Link>
+            </div>
+          </div>
+
+          {/* Proof row — restrained, not the hero's headline act. */}
+          <div className="mt-16 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hair bg-hair md:grid-cols-4">
+            {PROOF.map((s) => (
+              <div key={s.v} className="bg-night-800/80 px-4 py-5">
+                <div className="font-display text-2xl text-mist md:text-3xl">{s.k}</div>
+                <div className="mt-1 text-[11px] leading-tight text-muted">{s.v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ SOLUTION NAVIGATOR (light) ============ */}
+      <section id="find" className="bg-[#F5F6F8] text-[#0B0E16]">
+        <div className="container-custom py-16 md:py-24">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl leading-tight md:text-4xl">What are you looking for?</h2>
+            <p className="mt-3 text-[#51607A]">
+              Tell us where you want to start. Every route leads straight to the product, platform or
+              specialist that fits.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-[#E2E6EC] bg-[#E2E6EC] sm:grid-cols-2 lg:grid-cols-4">
+            {SOLUTIONS.map((s) => {
+              const a = ACCENT[DIVISION_BY_ID[s.division].accent];
+              return (
+                <Link
+                  key={s.label}
+                  href={s.href}
+                  target={s.external ? "_blank" : undefined}
+                  rel={s.external ? "noopener noreferrer" : undefined}
+                  className="group flex min-h-[120px] flex-col justify-between gap-4 bg-white p-5 transition-colors hover:bg-[#FBFCFD]"
+                >
+                  <span className={`h-2 w-2 rounded-full ${a.dot}`} />
+                  <span className="flex items-end justify-between gap-2">
+                    <span className="text-[15px] font-medium leading-snug text-[#0B0E16]">{s.label}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9AA7B8] transition-colors group-hover:text-[#0B0E16]" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ FIVE DIVISIONS ============ */}
+      <section id="ecosystem" className="section-padding scroll-mt-20">
         <div className="container-custom">
           <Reveal className="mb-12 max-w-3xl">
-            <span className="eyebrow mb-5">The sovereign stack · seven layers</span>
-            <h2 className="font-display text-4xl leading-tight md:text-6xl">
-              Every block, <span className="text-gradient">one British owner.</span>
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              Buy power and you still rent the models. Buy models and you still rent the compute. MSAI builds
-              and operates all seven layers - from the ground the racks stand on to the models that train on
-              them and the humanoid the model ends up driving.
-            </p>
-          </Reveal>
-          <Reveal>
-            <StackDiagram />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ================= HOW IT FITS ================= */}
-      <section id="how-it-fits" className="section-padding pt-0 scroll-mt-24">
-        <div className="container-custom">
-          <Reveal className="mb-10 max-w-3xl">
-            <span className="eyebrow mb-5">How the stack fits together</span>
             <h2 className="font-display text-4xl leading-tight md:text-5xl">
-              Six platforms. <span className="text-gradient">Seven layers beneath them.</span>
+              One company. Five divisions. One stack.
             </h2>
             <p className="mt-4 text-lg text-muted">
-              The cubes above are entry points, not layers. Each platform is a product you can open; every one
-              of them runs on the same owned stack. This is where each one sits.
+              Use a single part of the ecosystem, or combine divisions into a complete sovereign AI
+              deployment. Every division runs on the same owned foundation.
             </p>
           </Reveal>
-          <Reveal>
-            <StackFit />
-          </Reveal>
+
+          <div className="space-y-5">
+            {DIVISIONS.map((d, i) => {
+              const a = ACCENT[d.accent];
+              const reverse = i % 2 === 1;
+              return (
+                <Reveal key={d.id}>
+                  <article className="group grid overflow-hidden rounded-3xl border border-hair bg-night-800/50 lg:grid-cols-2">
+                    {/* Media */}
+                    <div className={`relative min-h-[240px] lg:min-h-[340px] ${reverse ? "lg:order-2" : ""} ${d.imageTone === "light" ? "bg-white" : "bg-night"}`}>
+                      <Image
+                        src={d.image}
+                        alt={d.imageAlt}
+                        fill
+                        sizes="(max-width:1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    {/* Copy */}
+                    <div className="flex flex-col justify-center gap-5 p-8 md:p-12">
+                      <div className="flex items-center gap-2.5">
+                        <span className={`h-2.5 w-2.5 rounded-full ${a.dot}`} />
+                        <span className={`text-sm font-medium ${a.text}`}>{d.name}</span>
+                      </div>
+                      <h3 className="font-display text-3xl leading-[1.05] text-mist md:text-4xl">{d.tagline}</h3>
+                      <p className="max-w-xl text-[15px] leading-relaxed text-muted">{d.blurb}</p>
+                      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ice-muted">
+                        {d.products.slice(0, 4).map((p) => (
+                          <li key={p.label} className="flex items-center gap-1.5">
+                            <span className={`h-1 w-1 rounded-full ${a.dot}`} /> {p.label}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <Link href={d.cta.href} className={`inline-flex items-center gap-1.5 font-medium ${a.text}`}>
+                          {d.cta.label} <ArrowRight className="h-4 w-4" />
+                        </Link>
+                        {d.platforms[0] && (
+                          <a href={d.platforms[0].href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-muted hover:text-mist">
+                            {d.platforms[0].label} <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* ================= PLATFORMS ================= */}
-      <section id="platforms" className="section-padding pt-0 scroll-mt-24">
-        <div className="container-custom">
-          <Reveal className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-3xl">
-              <span className="eyebrow mb-5">The platforms</span>
-              <h2 className="font-display text-4xl leading-tight md:text-5xl">
-                What runs on the stack - <span className="text-gradient">and who it is for.</span>
-              </h2>
+      {/* ============ ONE CONNECTED ECOSYSTEM (the signature flow) ============ */}
+      <section className="relative border-y border-hair bg-foundation">
+        <div className="grid-bg absolute inset-0 opacity-40" aria-hidden />
+        <div className="container-custom relative section-padding">
+          <Reveal className="mb-12 max-w-3xl">
+            <h2 className="font-display text-4xl leading-tight md:text-5xl">One connected ecosystem.</h2>
+            <p className="mt-4 text-lg text-ice-muted">
+              Each layer feeds the next. Power becomes compute; compute trains the models; the models
+              run the applications and, in the end, drive the machine.
+            </p>
+          </Reveal>
+
+          <ol className="relative grid gap-y-8 md:grid-cols-4 md:gap-x-6">
+            {/* connecting line */}
+            <span className="pointer-events-none absolute left-0 top-[14px] hidden h-px w-full bg-gradient-to-r from-electric/50 via-iris/40 to-[color:var(--exo-gold)]/50 md:block" aria-hidden />
+            {ECOSYSTEM.map((e, i) => {
+              const a = e.division ? ACCENT[DIVISION_BY_ID[e.division].accent] : ACCENT.electric;
+              return (
+                <li key={e.step} className="relative">
+                  <div className="flex items-center gap-3 md:block">
+                    <span className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full border border-hair bg-night-800`}>
+                      <span className={`h-2.5 w-2.5 rounded-full ${a.dot}`} />
+                    </span>
+                    <div className="md:mt-4">
+                      <p className="font-display text-lg leading-tight text-mist">{e.step}</p>
+                      <p className="mt-1 text-sm text-ice-muted">{e.detail}</p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-10 text-sm text-ice-muted">
+            Take one layer, or take the whole stack.{" "}
+            <Link href="/contact" className="text-cyan link-grow">Talk to our team <ArrowUpRight className="inline h-3.5 w-3.5" /></Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ============ SOVEREIGNTY & SUSTAINABILITY (light) ============ */}
+      <section className="bg-[#F5F6F8] text-[#0B0E16]">
+        <div className="container-custom py-16 md:py-24">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+            <div className="max-w-xl">
+              <h2 className="font-display text-3xl leading-tight md:text-4xl">Sovereign by design. Sustainable by engineering.</h2>
+              <p className="mt-4 text-[#51607A]">
+                British and European data sovereignty, customer ownership and control, private AI
+                deployments and regional data residency, on infrastructure engineered for energy
+                efficiency. We distinguish verified operating capability from development targets.
+              </p>
+              <Link href="/compliance" className="mt-7 inline-flex items-center gap-1.5 font-medium text-electric">
+                How we handle sovereignty & compliance <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <p className="max-w-sm text-sm text-muted">
-              Status labels show what is live today and what is offered by walkthrough, engagement or still in
-              development.
-            </p>
-          </Reveal>
-          <PlatformGrid />
-        </div>
-      </section>
-
-      {/* ================= MSAI CLOUD & COMPUTE ================= */}
-      <CloudSection />
-
-      {/* ================= PROOF POINTS ================= */}
-      <section className="pt-4 pb-10 md:pb-16">
-        <div className="container-custom">
-          <Reveal className="mb-8 max-w-3xl">
-            <span className="eyebrow mb-5">Proof points</span>
-            <h2 className="font-display text-4xl leading-tight md:text-5xl">
-              The stack, <span className="text-gradient">in numbers.</span>
-            </h2>
-          </Reveal>
-          <Reveal>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hair bg-hair md:grid-cols-4">
-              {STATS.map((s) => (
-                <div key={s.v} className="bg-night-800/90 px-4 py-6 text-center">
-                  <div className="font-display text-2xl text-gradient md:text-4xl">{s.k}</div>
-                  <div className="mt-1 text-xs uppercase tracking-widest text-muted">{s.v}</div>
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-[#E2E6EC] bg-[#E2E6EC] sm:grid-cols-2">
+              {[
+                { icon: Lock, k: "UK & EU sovereign", v: "Owned compute, no CLOUD Act exposure" },
+                { icon: ShieldCheck, k: "Customer control", v: "Private, air-gappable deployments" },
+                { icon: Leaf, k: "Energy efficient", v: "Direct liquid cooling, heat recovery" },
+                { icon: MapPin, k: "Data residency", v: "Regional, by design" },
+              ].map((c) => (
+                <div key={c.k} className="bg-white p-6">
+                  <c.icon className="h-5 w-5 text-electric" />
+                  <p className="mt-3 font-display text-lg text-[#0B0E16]">{c.k}</p>
+                  <p className="mt-1 text-sm text-[#51607A]">{c.v}</p>
                 </div>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* ================= MSAI MODULAR · layers 01–03 ================= */}
-      <ModularShowcase />
+      {/* ============ MOTHER EXO FLAGSHIP (dark cinematic) ============ */}
+      <section className="relative isolate overflow-hidden bg-night">
+        <div className="absolute inset-0 -z-10">
+          <Image src="/brand/exo/exploded-wireframe.webp" alt="" fill sizes="100vw" className="object-cover opacity-30" aria-hidden />
+          <div className="absolute inset-0 bg-gradient-to-r from-night via-night/80 to-night/40" />
+        </div>
+        <div className="container-custom section-padding">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[color:var(--exo-gold)]" />
+              <span className="text-sm font-medium text-[color:var(--exo-gold)]">MOTHER EXO · for humanity and defence</span>
+            </div>
+            <h2 className="mt-5 font-display text-4xl leading-[0.95] text-mist md:text-6xl">Intelligence beyond the screen.</h2>
+            <p className="mt-5 text-lg text-ice-muted">
+              It sees. It speaks. It walks. It flies. It drives. It learns. It dreams. MOTHER EXO is
+              our vision for physical intelligence: sovereign models, accelerated compute, vision and
+              reasoning in one embodied platform. Artificial superintelligence is our research
+              ambition, not a claim that it has been achieved.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/exo" className="btn-glow px-7 py-3.5 text-base">Discover MOTHER EXO <ArrowRight className="h-5 w-5" /></Link>
+              <a href="https://robotics.mediastreamai.com" target="_blank" rel="noopener noreferrer" className="btn-ghost px-6 py-3 text-base">
+                MSAI Robotics <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* ================= MODELS ================= */}
+      {/* ============ INDUSTRIES (light) ============ */}
+      <section className="bg-[#F5F6F8] text-[#0B0E16]">
+        <div className="container-custom py-16 md:py-24">
+          <div className="mb-10 max-w-2xl">
+            <h2 className="font-display text-3xl leading-tight md:text-4xl">Built for the sectors that can&rsquo;t compromise.</h2>
+            <p className="mt-3 text-[#51607A]">Where data residency, auditability and trust are non-negotiable.</p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            {INDUSTRIES.map((s) => (
+              <span key={s} className="rounded-full border border-[#D7DDE6] bg-white px-4 py-2 text-sm text-[#2A3647]">{s}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ NEWS & RESEARCH teaser ============ */}
       <section className="section-padding">
         <div className="container-custom">
-          <Reveal className="mb-10 max-w-3xl">
-            <span className="chip mb-5">Layer 04 · the models</span>
-            <h2 className="font-display text-4xl leading-tight md:text-5xl">
-              {FAMILY_COUNT} sovereign models. <span className="text-gradient">{FAMILY_PARAMETERS} parameters.</span>
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              Trained from scratch on owned, licence-clean data and served on our own compute - not distilled
-              from anyone else&rsquo;s weights. Open-source and commercially deployed, published under EU AI Act
-              Article 53 with a training-content summary you can actually read.
-            </p>
-          </Reveal>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MOTHER_MODELS.map((m) => (
-              <Reveal key={m.id}>
-                <Link
-                  href={`/model-family#${m.id}`}
-                  className="group card-night card-hover flex h-full flex-col p-5"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-lg leading-tight text-mist">{m.name}</h3>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-cyan opacity-0 transition-opacity group-hover:opacity-100" />
-                  </div>
-                  <p className="mt-1 text-[11px] uppercase tracking-widest text-muted">{m.kicker}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{m.short}</p>
-                  <p className="mt-4 font-mono text-[11px] text-cyan">{m.headline}</p>
-                </Link>
-              </Reveal>
-            ))}
-            <Reveal>
-              <div className="card-night flex h-full flex-col justify-between border-cyan/25 p-5">
-                <div>
-                  <h3 className="font-display text-lg leading-tight text-mist">One sovereign brain</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    Every model shares one frozen reasoning core and one frozen eye. Train a head, gain a
-                    sense - that is how seven models stay one family.
-                  </p>
-                </div>
-                <div className="mt-4 space-y-2">
-                  <Link href="/model-family" className="inline-flex items-center gap-1.5 text-sm text-cyan link-grow">
-                    All model cards <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                  <a
-                    href={MOTHER_AI_SITE}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm text-mist link-grow"
-                  >
-                    motherai.uk <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= APPLICATIONS ================= */}
-      <section className="section-padding pt-0">
-        <div className="container-custom">
-          <Reveal className="mb-10 max-w-3xl">
-            <span className="chip mb-5">Layer 05 · the application layer</span>
-            <h2 className="font-display text-4xl leading-tight md:text-5xl">
-              We don&rsquo;t just build AI. <span className="text-gradient">We ship it.</span>
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              Models are only worth what runs on them. MOTHER powers real products in production - operational
-              intelligence for businesses, a studio for creators, and a television platform for audiences.
-            </p>
-          </Reveal>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            {APPLICATIONS.map((a) => (
-              <Reveal key={a.name}>
-                <a
-                  href={a.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group card-night card-hover flex h-full flex-col p-6"
-                >
-                  <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-hair bg-white/5 ${a.accent}`}>
-                    <a.icon className="h-5 w-5" />
-                  </span>
-                  <h3 className={`mt-4 font-display text-2xl ${a.accent}`}>{a.name}</h3>
-                  <p className="mt-1 text-[11px] uppercase tracking-widest text-muted">{a.kicker}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{a.body}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-mist">
-                    Open <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= PHYSICAL AI ================= */}
-      <section className="section-padding pt-0">
-        <div className="container-custom">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-magenta/20 bg-gradient-to-br from-magenta/[0.07] via-night-800/60 to-night-800/60 p-8 md:p-14">
-              <div className="absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-violet/10 blur-3xl" />
-              <div className="relative grid items-center gap-10 lg:grid-cols-2">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="chip !border-magenta/30 !text-magenta" style={{ background: "rgba(236,72,153,0.08)" }}>
-                      Layer 06 · Physical AI
-                    </span>
-                    <span className="chip">MOTHER EXO</span>
-                  </div>
-                  <h2 className="mt-5 font-display text-4xl leading-[0.95] md:text-5xl">
-                    Where the stack<br /><span className="text-gradient">stands up and walks.</span>
-                  </h2>
-                  <p className="mt-5 max-w-xl text-lg text-muted">
-                    MOTHER EXO is the world model that puts the brain in a body - one inference driving a
-                    humanoid, two drones, a vehicle and a manipulator. Our UK humanoid factory in
-                    <span className="text-mist"> Manchester comes online Q1 2027</span>, targeting
-                    <span className="text-mist"> 1,000 robots a year</span> off a sovereign assembly line.
-                  </p>
-                  <ul className="mt-7 space-y-3">
-                    {[
-                      { icon: Bot, label: "60-DOF humanoid build · 1 kHz L0 motor control" },
-                      { icon: Boxes, label: "One world model, five bodies, one inference" },
-                      { icon: Factory, label: "Manchester assembly line · 1,000 units/yr from 2027" },
-                      { icon: Shield, label: "L4 Guardian signed action filter · Strike = 0" },
-                    ].map((p) => (
-                      <li key={p.label} className="flex items-center gap-3 text-mist">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-hair bg-white/5 text-magenta">
-                          <p.icon className="h-4 w-4" />
-                        </span>
-                        <span className="text-[15px]">{p.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                    <Link href="/exo" className="btn-glow inline-flex px-7 py-3.5 text-base">
-                      Inside MOTHER EXO <ArrowRight className="h-5 w-5" />
-                    </Link>
-                    <a
-                      href="https://robotics.mediastreamai.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-ghost inline-flex px-6 py-3 text-base"
-                    >
-                      MSAI Robotics <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-                <div>
-                  <VideoFrame src="/video/mother-exo-v2.mp4" label="MOTHER EXO · world model in a body" className="glow-ring" />
-                </div>
-              </div>
+          <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <h2 className="font-display text-3xl leading-tight md:text-4xl">News &amp; research.</h2>
+              <p className="mt-3 text-muted">Announcements, model releases, infrastructure milestones and engineering notes.</p>
             </div>
+            <Link href="/blog" className="inline-flex items-center gap-1.5 font-medium text-cyan link-grow">
+              Read the latest <ArrowRight className="h-4 w-4" />
+            </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* ================= DEFENCE ================= */}
-      <section className="section-padding pt-0">
-        <div className="container-custom">
-          <Reveal>
-            <div className="grid items-center gap-10 rounded-3xl border border-hair bg-night-800/50 p-8 md:p-12 lg:grid-cols-[1.15fr_1fr]">
-              <div>
-                <span className="chip !border-ember/30 !text-ember" style={{ background: "rgba(245,158,11,0.08)" }}>
-                  Layer 07 · dual-use
-                </span>
-                <h2 className="mt-5 font-display text-3xl leading-[0.95] md:text-5xl">
-                  Dual-use defence, on<br /><span className="text-gradient-ember">our own air-gapped compute.</span>
-                </h2>
-                <p className="mt-5 max-w-xl text-lg text-muted">
-                  MOTHER Defence is a UK-built, air-gapped cognitive defence platform: multi-source intelligence
-                  fusion, sovereign cyber defence and one embodied world model commanding humanoid, aerial and
-                  ground platforms under human authority. Zero foreign dependency. Zero CLOUD Act exposure.
-                </p>
-                <Link href="/defence" className="mt-8 btn-ember inline-flex px-7 py-3.5 text-base">
-                  MOTHER Defence <ArrowRight className="h-5 w-5" />
-                </Link>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  { icon: Lock, k: "Air-gapped", v: "Scotland facility" },
-                  { icon: Brain, k: "T=0", v: "Deterministic core" },
-                  { icon: Eye, k: "Observe", v: "and advise only" },
-                  { icon: Shield, k: "Strike 0", v: "No target management" },
-                ].map((t) => (
-                  <div key={t.k} className="card-night p-5 text-center">
-                    <t.icon className="mx-auto h-5 w-5 text-ember" />
-                    <div className="mt-3 font-display text-xl text-mist">{t.k}</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-muted">{t.v}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ================= SECTORS ================= */}
-      <section className="section-padding pt-0">
-        <div className="container-custom">
-          <Reveal className="mb-10 max-w-2xl">
-            <span className="chip mb-5">Sectors</span>
-            <h2 className="font-display text-4xl leading-tight md:text-5xl">
-              Built for <span className="text-gradient">regulated industries.</span>
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              Sovereign AI for the sectors where data residency, auditability and trust are non-negotiable.
-            </p>
-          </Reveal>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-            {SECTORS.map((s) => (
-              <Reveal key={s}>
-                <div className="card-night card-hover flex h-full items-center justify-center px-5 py-6 text-center">
-                  <span className="font-medium text-mist">{s}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= CTA ================= */}
+      {/* ============ CONVERSION ============ */}
       <section className="section-padding pt-0">
         <div className="container-custom">
           <Reveal>
             <div className="bg-foundation relative overflow-hidden rounded-3xl border border-hair px-6 py-16 text-center md:py-24">
               <div className="grid-bg absolute inset-0 opacity-50" aria-hidden />
-              <div className="relative">
-                <span className="chip mx-auto mb-6"><Globe className="h-3.5 w-3.5 text-cyan" /> Sovereign by design</span>
-                <p className="font-display text-lg tracking-[0.12em] text-cyan-bright">One stack. Built in Britain.</p>
-                <h2 className="font-display mx-auto mt-4 max-w-3xl text-4xl leading-[0.95] md:text-7xl">
-                  Build on a stack that <span className="text-gradient">stays in Britain.</span>
-                </h2>
-                <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
-                  Take capacity on our compute, deploy the MOTHER models on your estate, or partner with us on
-                  physical AI. Every layer is ours - so every layer is negotiable.
+              <div className="relative mx-auto max-w-3xl">
+                <h2 className="font-display text-4xl leading-[0.95] text-mist md:text-6xl">Let&rsquo;s build what comes next.</h2>
+                <p className="mx-auto mt-5 max-w-xl text-lg text-ice-muted">
+                  Start on our compute, deploy the MOTHER models on your estate, create with IntuiSTUDIO,
+                  or partner with us on physical AI. Every layer is ours, so every layer is negotiable.
                 </p>
-                <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                  <Link href="/contact" className="btn-glow px-7 py-3.5 text-base">Get in touch <ArrowRight className="h-5 w-5" /></Link>
-                  <Link href="/colocation" className="btn-ghost px-7 py-3.5 text-base">Reserve compute</Link>
+                <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <Link href="/contact" className="btn-glow px-7 py-3.5 text-base">Speak to our team <ArrowRight className="h-5 w-5" /></Link>
+                  <Link href="/pricing" className="btn-ghost px-7 py-3.5 text-base">Explore current offers</Link>
+                </div>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+                  <a href="https://cloud.mediastreamai.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-mist"><Cpu className="h-4 w-4" /> Start using MSAI</a>
+                  <Link href="/contact" className="inline-flex items-center gap-1 hover:text-mist"><Server className="h-4 w-4" /> Become a technology partner</Link>
                 </div>
               </div>
             </div>
