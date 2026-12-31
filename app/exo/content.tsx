@@ -6,6 +6,7 @@
 import { Boxes, Cog, Cpu, Bot, Plane, Car, Hand, Factory, Shield } from 'lucide-react';
 import PillarPage, { type PillarData } from '../../components/site/PillarPage';
 import ExoCadViewer from '../../components/site/ExoCadViewer';
+import ExoComponentStudy from '../../components/site/ExoComponentStudy';
 
 const ROBOTICS = 'https://robotics.mediastreamai.com';
 
@@ -119,5 +120,10 @@ const data: PillarData = {
 };
 
 export default function PillarContent() {
-  return <PillarPage data={{ ...data, heroSlot: <ExoCadViewer className="relative" /> }} />;
+  return (
+    <>
+      <PillarPage data={{ ...data, heroSlot: <ExoCadViewer className="relative" /> }} />
+      <ExoComponentStudy />
+    </>
+  );
 }

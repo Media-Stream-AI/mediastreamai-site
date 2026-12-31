@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "../components/Navbar";
+import GlobalNav from "../components/site/GlobalNav";
 import Footer from "../components/Footer";
 import NeuralField from "../components/NeuralField";
 
@@ -38,8 +38,8 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.mediastreamai.com'),
   title: {
-    default: "Media Stream AI - Full-Stack Sovereign AI: Compute, MOTHER Models & Physical AI",
-    template: "%s | Media Stream AI"
+    default: "MSAI Global - Building the Future of Intelligence",
+    template: "%s | MSAI Global"
   },
   description: "Media Stream AI is a European full-stack sovereign AI company: sovereign data centres with 25 MWth live and 75 MWth from December 2026, seven MOTHER models totalling 240B parameters, applications including IntuiTV and IntuiStudio, and MOTHER EXO physical AI with a UK humanoid factory in Manchester.",
   keywords: [
@@ -89,8 +89,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     url: "https://www.mediastreamai.com",
-    siteName: "Media Stream AI",
-    title: "Media Stream AI - Full-Stack Sovereign AI",
+    siteName: "MSAI Global",
+    title: "MSAI Global - Building the Future of Intelligence",
     description: "sovereign data centres with 25 MWth live and 75 MWth from December 2026, seven MOTHER models at 240B parameters, applications, and MOTHER EXO physical AI - built and owned in Britain.",
     // No images listed here on purpose: every route ships its own generated
     // hero card through the `opengraph-image` file convention, and an explicit
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@MediaStreamAI",
     creator: "@MediaStreamAI",
-    title: "Media Stream AI - Full-Stack Sovereign AI",
+    title: "MSAI Global - Building the Future of Intelligence",
     description: "sovereign data centres with 25 MWth live and 75 MWth from December 2026, seven MOTHER models at 240B parameters, applications, and MOTHER EXO physical AI - built and owned in Britain.",
     // As above - the per-route hero card is used, not a single static image.
   },
@@ -306,7 +306,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans bg-night text-mist antialiased">
         <NeuralField />
-        <Navbar />
+        <GlobalNav />
         <main className="relative z-10">
           {children}
         </main>

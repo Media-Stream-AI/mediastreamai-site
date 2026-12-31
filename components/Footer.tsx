@@ -1,42 +1,43 @@
 // components/Footer.tsx
 import Link from 'next/link';
+import Image from 'next/image';
 import SocialBar from '../components/site/SocialBar';
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   {
-    title: 'Models',
+    title: 'Divisions',
     links: [
-      ['MOTHER Model Family', '/model-family'],
-      ['MOTHER CORE 7B', '/model-family'],
-      ['Quantum-AI', '/quantum'],
-      ['Technology', '/technology'],
+      ['MSAI Modular', '/colocation'],
+      ['Cloud & Compute', '/technology'],
+      ['MOTHER AI', '/model-family'],
+      ['IntuiSTUDIO', '/intuitv'],
+      ['MSAI Robotics', '/exo'],
     ],
   },
   {
-    title: 'IntuiTV',
+    title: 'Products',
     links: [
-      ['Watch on IntuiTV', 'https://www.intuitv.app'],
-      ['For Creators', '/creators'],
-      ['For Studios', '/studios'],
-      ['Pricing', '/pricing'],
-    ],
-  },
-  {
-    title: 'EXO & Defence',
-    links: [
-      ['MOTHER EXO', '/exo'],
-      ['Robotics', '/exo'],
+      ['GPU-as-a-Service', 'https://gpu.mediastreamai.com'],
+      ['Business Cloud', 'https://cloud.mediastreamai.com'],
+      ['MOTHER model family', '/model-family'],
+      ['IntuiTV', 'https://www.intuitv.app'],
       ['MOTHER Defence', '/defence'],
-      ['MSAI Scotland · Colocation', '/colocation'],
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      ['Offers & pricing', '/pricing'],
+      ['Technology', '/technology'],
+      ['News & research', '/blog'],
+      ['Compliance & transparency', '/compliance'],
     ],
   },
   {
     title: 'Company',
     links: [
       ['Careers', '/careers'],
-      ['Blog', '/blog'],
-      ['Contact', '/contact'],
-      ['Compliance & Transparency', '/compliance'],
+      ['Contact sales', '/contact'],
       ['Privacy', '/privacy'],
       ['Terms', '/terms'],
     ],
@@ -62,11 +63,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-6 gap-10 mb-12">
           {/* Brand */}
           <div className="col-span-2">
-            <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan via-iris to-magenta">
-                <span className="h-3.5 w-3.5 rounded-full bg-night" />
-              </span>
-              <span className="font-display text-2xl tracking-tight text-mist">MSAI</span>
+            <Link href="/" className="mb-4 inline-flex items-center" aria-label="Media Stream AI — home">
+              <Image src="/brand/media-stream-ai-white.png" alt="Media Stream AI" width={160} height={100} className="h-11 w-auto" />
             </Link>
             <p className="text-sm text-muted mb-5 max-w-xs leading-relaxed">
               Sovereign UK AI - one company group across the MOTHER model family, IntuiTV, MOTHER EXO

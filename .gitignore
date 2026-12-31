@@ -40,3 +40,6 @@ next-env.d.ts
 /data/*.local.csv
 /data/intuitv_customers.csv
 /data/applications.csv
+
+# Next.js auto-generated agent rules
+AGENTS.md
