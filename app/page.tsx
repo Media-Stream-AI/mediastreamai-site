@@ -13,6 +13,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import PodAssemblyLazy from '../components/site/PodAssemblyLazy';
 import SentinelWall from '../components/site/SentinelWall';
+import CloudCarousel from '../components/site/CloudCarousel';
 
 const SITES = {
   modular: 'https://modular.mediastreamai.com',
@@ -97,38 +98,32 @@ export default function HomePage() {
       </section>
 
       {/* ===================== MSAI CLOUD & COMPUTE ===================== */}
-      <section className="relative isolate flex min-h-[85vh] items-center overflow-hidden border-t border-hair">
-        <div className="absolute inset-0 -z-10">
-          <video className="h-full w-full object-cover opacity-50" autoPlay muted loop playsInline preload="none" poster="/video/datacentre-aerial.poster.webp">
-            <source src="/video/datacentre-aerial.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#030806]/85 via-[#030806]/75 to-[#030806]" />
-        </div>
-        <div className="container-custom py-20">
-          <Reveal className="max-w-3xl">
+      <section className="relative isolate overflow-hidden border-t border-hair bg-[#060a06]">
+        <div className="grid-bg absolute inset-0 opacity-20" aria-hidden />
+        <div className="container-custom relative py-16 md:py-24">
+          <Reveal className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 text-xs font-medium text-lime-300">
-              Sovereign British · UK residency · Rolling out 2026
+              MSAI Cloud &amp; Compute · UK residency · Rolling out 2026
             </span>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[0.95] text-white">
-              The Sovereign<br /><span className="text-lime-400">British AI Cloud.</span>
+              The Sovereign <span className="text-lime-400">British AI Cloud.</span>
             </h2>
-            <p className="mt-5 max-w-2xl text-lg text-white/70">
-              A British sovereign alternative to Google Business and Microsoft 365: business email,
-              storage, GPU compute, MOTHER AI, Business Growth and AUTM agentic automation, connected
-              through one UK-operated cloud.
+            <p className="mt-5 text-lg text-white/65">
+              Hosting, databases, GPU training, fine-tuning, inference and the full business cloud.
+              One connected sovereign platform, operated in Britain.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {['Business email', 'Sovereign storage', 'GPU compute', 'MOTHER AI', 'MOTHER Code', 'Business Growth', 'AUTM.ai'].map((c) => (
-                <span key={c} className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/85 backdrop-blur">{c}</span>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={SITES.cloud} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-3 text-sm font-semibold text-[#06240a] transition-transform hover:scale-[1.02]">
-                Enter the cloud <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <span className="text-sm text-white/55">H200 · B200 · B300 · Manchester + Dundee</span>
-            </div>
           </Reveal>
+
+          <div className="mt-12">
+            <CloudCarousel />
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <a href={SITES.cloud} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-6 py-3 text-sm font-semibold text-[#06240a] transition-transform hover:scale-[1.02]">
+              Enter the cloud <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <span className="text-sm text-white/45">H200 · B200 · B300 · Manchester + Dundee</span>
+          </div>
         </div>
       </section>
 

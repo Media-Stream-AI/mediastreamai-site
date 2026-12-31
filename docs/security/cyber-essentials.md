@@ -10,8 +10,8 @@ row points at a file or a GitHub setting that can be demonstrated.
 ## The five controls
 
 ### 1. Firewalls / boundary
-Deployment boundary is enforced at the hosting layer (Netlify / Vercel /
-GB10 node) and in MSAI Cloud Portal network policy, not in this repository.
+Deployment boundary is enforced at the hosting layer (MSAI Host ·
+Kubernetes / GB10 node) and in MSAI Cloud Portal network policy, not in this repository.
 Repository-side contribution: no secrets in source (below) so a boundary
 breach does not hand over live credentials.
 
@@ -24,8 +24,8 @@ breach does not hand over live credentials.
 - **HTTP security headers**: a non-breaking baseline (HSTS,
   `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
   `Referrer-Policy`, `Cross-Origin-Opener-Policy`, a conservative
-  `Permissions-Policy`) is set at the deployment layer where this repo
-  serves web content (`netlify.toml` / `vercel.json` / `public/_headers`).
+  `Permissions-Policy`) is set by the Next.js app itself via `headers()`
+  in `next.config.js`.
   A tuned `Content-Security-Policy` is the per-application follow-up: enable
   it in `Report-Only` first, review reports, then promote to enforcing.
 - **No committed secrets**: `.env*` secret files are git-ignored;

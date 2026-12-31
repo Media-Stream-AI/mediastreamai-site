@@ -2,8 +2,8 @@
 
 Group site for Media Stream AI Limited — **www.mediastreamai.com**.
 
-Next.js (App Router) + Tailwind, deployed on Netlify via the
-`@netlify/plugin-nextjs` runtime (SSR + route handlers).
+Next.js (App Router) + Tailwind, built as a standalone Docker image and
+deployed to MSAI Host (Kubernetes / GB10 nodes) via the MSAI Cloud Portal.
 
 ```bash
 npm install
@@ -29,7 +29,7 @@ Dark-cinematic group site built around the four MSAI pillars:
 
 Legacy paths from the previous version of this site (`/models`, `/robotics`,
 `/data-centre`, `/vp-studio`, `/government-defence`, …) are 301'd to their
-closest counterpart in `netlify.toml`.
+closest counterpart via `redirects()` in `next.config.js`.
 
 ## Lead capture
 
@@ -84,7 +84,7 @@ Run `bash scripts/check-local.sh` before merging (see below).
 
 | Piece | Host |
 | --- | --- |
-| This app (group site) | Netlify (`www.mediastreamai.com`) |
+| This app (group site) | MSAI Host · Kubernetes / GB10 (`www.mediastreamai.com`) |
 | Portal API | Render (`api.cloud.mediastreamai.com`) |
 | Portal frontend / dashboard | Vercel (`portal.mediastreamai.com`) |
 | IntuiTV product surfaces | `intuitv.app`, `creator.intuitv.app`, `watch.intuitv.app`, `studio.intuitv.app` |
@@ -95,7 +95,7 @@ for the full topology.
 ## Security
 
 Cyber Essentials baseline: CodeQL, Semgrep + gitleaks scanning, Dependabot and
-HTTP security headers (`netlify.toml`). See
+HTTP security headers (`next.config.js`). See
 [`docs/security/cyber-essentials.md`](docs/security/cyber-essentials.md) and
 [`SECURITY.md`](SECURITY.md).
 

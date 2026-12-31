@@ -34,7 +34,10 @@ export async function GET(req: NextRequest) {
   let csv = HEADER;
   for (const p of candidates) {
     try {
-      csv = await fs.readFile(p, "utf8");
+      // turbopackIgnore: the path is resolved at runtime; without this, Turbopack
+      // traces the whole project (incl. public/ media) into the server bundle,
+      // bloating the image and stalling the Kubernetes rollout.
+      csv = await fs.readFile(/* turbopackIgnore: true */ p, "utf8");
       break;
     } catch {
       // try next

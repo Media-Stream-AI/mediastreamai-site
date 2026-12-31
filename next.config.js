@@ -39,7 +39,7 @@ const securityHeaders = [
 const nextConfig = {
   output: 'standalone',
 
-  // Next.js serves these paths on both Netlify and MSAI Host.
+  // Redirects served by the Next.js app on MSAI Host.
   async redirects() {
     return [
       { source: '/mother', destination: 'https://mother.mediastreamai.com', permanent: true },
