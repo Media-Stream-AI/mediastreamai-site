@@ -3,16 +3,18 @@ import type { MongoClient as MongoClientType, Db } from "mongodb";
 
 /**
  * IMPORTANT:
- * Netlify runs `next build` in an environment where
- * database connections MUST NOT be initialized.
+ * Database connections MUST NOT be initialized during `next build`
+ * (static generation and page-data collection). Guard against the build phase.
  */
+
+const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
 
 let pgPool: Pool | null = null;
 let mongoClient: MongoClientType | null = null;
 
 export function getPostgres(): Pool {
-  if (process.env.NETLIFY === "true") {
-    throw new Error("Postgres is disabled during Netlify build");
+  if (IS_BUILD) {
+    throw new Error("Postgres is disabled during build");
   }
 
   if (!pgPool) {
@@ -27,8 +29,8 @@ export function getPostgres(): Pool {
 }
 
 export async function getMongo(): Promise<MongoClientType> {
-  if (process.env.NETLIFY === "true") {
-    throw new Error("MongoDB is disabled during Netlify build");
+  if (IS_BUILD) {
+    throw new Error("MongoDB is disabled during build");
   }
 
   if (!mongoClient) {

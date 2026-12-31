@@ -27,8 +27,8 @@ Treat every value in the affected file(s) as compromised. For each one:
 
 - Generate a new secret in the owning system (database, SendGrid,
   Anthropic, GitHub token, LinkedIn app, JWT signing key, etc.).
-- Update the value in the secrets store used by deployment (Netlify/Vercel
-  environment variables, GB10 node secret store, GitHub Actions secrets) —
+- Update the value in the secrets store used by deployment (GB10 node /
+  Kubernetes secret store, MSAI Cloud Portal, GitHub Actions secrets) —
   **not** in a committed file.
 - Revoke the old value.
 - Record the rotation date and actor in the evidence store
