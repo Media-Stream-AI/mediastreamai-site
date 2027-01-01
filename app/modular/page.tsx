@@ -50,6 +50,16 @@ export default function ModularPage() {
               P11 GPU POD from our Glasgow design, built up stage by stage. Drag to look around; scrub or jump to
               any stage.
             </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="https://modular.mediastreamai.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-glow px-6 py-3 text-sm"
+              >
+                Launch modular.mediastreamai.com <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </Reveal>
 
           {/* The animated POD */}
