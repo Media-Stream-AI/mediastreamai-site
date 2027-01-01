@@ -1,4 +1,4 @@
 import type { Metadata } from 'next';
-import { P05ProductPage } from '@/components/site/P05Design';
-export const metadata: Metadata = { title: 'P05 SOFC Generation Array', description: 'MSAI Modular P05 candidate solid oxide fuel cell generation for the 2 MW and 4 MW IT systems.', alternates: { canonical: '/products/sofc' } };
-export default function Page() { return <P05ProductPage product="sofc" />; }
+import { P11ProductPage } from '@/components/site/P11Design';
+export const metadata: Metadata = { title: 'P11 SOFC Generation POD', description: 'MSAI Modular P11 solid oxide fuel cell generation: 1 MW enclosures of two 500 kW trains on natural gas.', alternates: { canonical: '/products/sofc' } };
+export default function Page() { return <P11ProductPage product="sofc" />; }

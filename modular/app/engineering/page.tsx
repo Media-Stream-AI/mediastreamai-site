@@ -1,19 +1,25 @@
 import type { Metadata } from 'next';
-import { PageHead, CtaBand } from '@/components/site/blocks';
-import { DesignNote } from '@/components/site/P05Design';
-import { P05, P05_SYSTEMS } from '@/lib/spec/p05';
-export const metadata: Metadata = { title: 'P05 engineering basis', description: 'Current candidate capacity, source reserve and IT-load engineering basis for MSAI Modular P05.', alternates: { canonical: '/engineering' } };
+import { PageHead, CtaBand, Figure } from '@/components/site/blocks';
+import { DesignNote, P11Inputs } from '@/components/site/P11Design';
+import { P11, P11_ASSETS, P11_SYSTEMS } from '@/lib/spec/p11';
+export const metadata: Metadata = { title: 'P11 engineering basis', description: 'MSAI Modular P11 design basis: IT capacity, A/B protected power, liquid cooling, heat rejection and SOFC generation.', alternates: { canonical: '/engineering' } };
 export default function Page(){
-  return <><PageHead eyebrow="Engineering / P05" title="Engineering basis." lede="Transparent design targets, calculated capacity and screening assumptions for the 2 MW and 4 MW IT systems."/>
-  <section className="section"><div className="wrap"><h2>Capacity and generation reserve.</h2><div className="table-wrap"><table><thead><tr><th>Design basis</th>{P05_SYSTEMS.map(s=><th key={s.blocks}>{s.itMw} MW IT</th>)}</tr></thead><tbody>
-    <tr><td>GPU rack target</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.gpuRacks} × {P05.gpuRackKw} kW</td>)}</tr>
-    <tr><td>Management rack target</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.managementRacks} × {P05.managementRackKw} kW</td>)}</tr>
-    <tr><td>Total IT design capacity</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.itMw} MW</td>)}</tr>
-    <tr><td>Facility demand at target PUE {P05.pueTarget}</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.targetFacilityMw.toFixed(2)} MW</td>)}</tr>
-    <tr><td>Facility design ceiling at PUE {P05.pueCeiling.toFixed(2)}</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.ceilingFacilityMw.toFixed(2)} MW</td>)}</tr>
-    <tr><td>SOFC installed nameplate</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.sofcMw} MW</td>)}</tr>
-    <tr><td>Screened source output*</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.screenedSourceMw.toFixed(2)} MW</td>)}</tr>
-    <tr><td>Screened margin above facility ceiling*</td>{P05_SYSTEMS.map(s=><td key={s.blocks}>{s.screenedMarginMw.toFixed(2)} MW</td>)}</tr>
-  </tbody></table></div><p className="small muted">*Arithmetic screen assumes {P05.sofcUnavailableScreen} unavailable SOFC units per block, {P05.sofcDeratingScreen*100}% net derating and independent block operation. Does not establish available net generation, resilience or guaranteed performance. Confirm OEM rating, site conditions, auxiliaries, collection losses and common failure modes.</p><DesignNote/></div></section>
-  <section className="section navy"><div className="wrap grid g2"><div><h2>Electrical coordination.</h2><p>Separate protected A/B power trains, grade-level battery enclosures and coordinated source interfaces. Select and validate actual UPS ratings, protection, isolation, earthing and alternative supply before release.</p></div><div><h2>Thermal and mechanical coordination.</h2><p>Direct liquid cooling with dedicated CDU and precision-air equipment positions. External dry coolers and fluid distribution are sized and confirmed against certified duties and site conditions. All stacking requires independent structural engineering.</p></div></div></section><CtaBand/></>;
+  return <><PageHead eyebrow="Engineering / P11" title="Engineering basis." lede="The P11 design basis for the 2 MW and 4 MW IT systems, taken from the current drawing set and digital twin."/>
+  <section className="section"><div className="wrap"><h2>Capacity.</h2><div className="table-wrap"><table><thead><tr><th>Design basis</th>{P11_SYSTEMS.map(s=><th key={s.blocks}>{s.itMw} MW IT</th>)}</tr></thead><tbody>
+    <tr><td>GPU positions</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.gpuRacks} × {P11.gpuRackKw} kW</td>)}</tr>
+    <tr><td>Network positions</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.networkRacks} × {P11.networkRackKw} kW</td>)}</tr>
+    <tr><td>Total IT allocation</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.itMw} MW</td>)}</tr>
+    <tr><td>Power trains (A/B per cell)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.powerTrains}</td>)}</tr>
+    <tr><td>UPS modules ({P11.upsModuleMw} MW)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.upsModules}</td>)}</tr>
+    <tr><td>Battery (AC, end of life)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.batteryKwh.toLocaleString('en-GB')} kWh</td>)}</tr>
+    <tr><td>CDUs ({P11.cduMw} MW, 1+1 per cell)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.cdus}</td>)}</tr>
+    <tr><td>Facility supply at PUE {P11.pueSizing.toFixed(2)} (sizing basis)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.sizingFacilityMw.toFixed(2)} MW</td>)}</tr>
+    <tr><td>Facility demand at PUE {P11.pueTarget.toFixed(2)} (annual target)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.targetFacilityMw.toFixed(2)} MW</td>)}</tr>
+    <tr><td>SOFC generation (included)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.sofcUnits} × {P11.sofcUnitKw} kW ({s.sofcMw} MW)</td>)}</tr>
+  </tbody></table></div><p className="small muted">Supply and source capacity are sized at PUE {P11.pueSizing.toFixed(2)}. The {P11.pueTarget.toFixed(2)} figure is an annual target and stays unproven until measured at a defined meter boundary.</p></div></section>
+  <section className="section navy"><div className="wrap"><h2>Power, fuel and cooling inputs.</h2><P11Inputs/></div></section>
+  <section className="section"><div className="wrap grid g2">
+    <div><Figure src={P11_ASSETS.diagramPower} alt="MSAI Modular P11 simplified single line: paths A and B from MV ring main through transformer, modular UPS with battery and busway to the GPU POD" caption="Simplified single line, not a construction drawing"/><h2 style={{marginTop:24}}>Electrical coordination.</h2><p>Two independent trains per cell. Each takes a {P11.mvKv} kV class supply through a ring main unit and a {P11.transformerMva} MVA class transformer to {P11.upsModulesPerTrain} × {P11.upsModuleMw} MW UPS modules, a 400 V switchboard and its own battery. Paths A and B remain separate to the rack terminals, with no parallel 400 V tie. Protection, fault levels and cable sizes are set by approved studies for each site.</p></div>
+    <div><Figure src={P11_ASSETS.diagramCooling} alt="MSAI Modular P11 simplified cooling process flow: dry coolers, primary loop, two CDUs and the secondary loop to eight GPU rack branches" caption="Simplified process flow, not a construction drawing"/><h2 style={{marginTop:24}}>Thermal and mechanical coordination.</h2><p>Primary PG25 at {P11.primaryC[0]}/{P11.primaryC[1]} °C feeds two {P11.cduMw} MW CDUs (1+1). The secondary loop runs at {P11.secondaryC[0]}/{P11.secondaryC[1]} °C to each GPU rack branch. Five chilled-water room air units (4+1) take the residual air load. Modules ship at up to {P11.transportWidthMm.toLocaleString('en-GB')} mm wide and all structures need independent structural engineering.</p></div>
+  </div><div className="wrap"><DesignNote/></div></section><CtaBand/></>;
 }

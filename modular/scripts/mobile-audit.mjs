@@ -7,7 +7,7 @@ const modular = (process.env.MODULAR_URL || 'https://modular.mediastreamai.com')
 const widths = [320, 375, 390, 430, 768, 1024, 1440];
 const routes = [
   [group, ['/','/modular','/technology','/contact','/model-family','/exo']],
-  [modular, ['/','/modular-systems','/products/sofc','/products/power-pod','/products/gpu-pod','/configurator','/explorer','/engineering','/sustainability','/deployment','/sentinel','/resources','/contact','/about','/privacy']],
+  [modular, ['/','/modular-systems','/products/sofc','/products/power-pod','/products/gpu-pod','/products/cooling-pod','/configurator','/explorer','/engineering','/sustainability','/deployment','/sentinel','/resources','/contact','/about','/privacy']],
 ];
 const output = process.env.SHOTS_DIR;
 if (output) mkdirSync(output, {recursive:true});

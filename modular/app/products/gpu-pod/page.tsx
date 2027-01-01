@@ -1,4 +1,4 @@
 import type { Metadata } from 'next';
-import { P05ProductPage } from '@/components/site/P05Design';
-export const metadata: Metadata = { title: 'P05 GPU Compute POD', description: 'MSAI Modular P05 2 MW IT two-tier liquid-cooled GPU Compute POD candidate design.', alternates: { canonical: '/products/gpu-pod' } };
-export default function Page() { return <P05ProductPage product="gpu" />; }
+import { P11ProductPage } from '@/components/site/P11Design';
+export const metadata: Metadata = { title: 'P11 GPU POD', description: 'MSAI Modular P11 2 MW liquid-cooled GPU POD: eight 245 kW GPU positions, two network positions and an open upper technical gallery.', alternates: { canonical: '/products/gpu-pod' } };
+export default function Page() { return <P11ProductPage product="gpu" />; }

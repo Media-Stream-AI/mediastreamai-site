@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 
 const BASE = (process.env.BASE_URL ?? 'http://127.0.0.1:3100').replace(/\/$/, '');
 const SHOTS = process.env.SHOTS_DIR;
-const ROUTES = ['/', '/modular-systems', '/products/sofc', '/products/power-pod', '/products/gpu-pod', '/explorer', '/configurator', '/engineering', '/sustainability', '/deployment', '/sentinel', '/resources', '/contact', '/about', '/privacy'];
+const ROUTES = ['/', '/modular-systems', '/products/sofc', '/products/power-pod', '/products/gpu-pod', '/products/cooling-pod', '/explorer', '/configurator', '/engineering', '/sustainability', '/deployment', '/sentinel', '/resources', '/contact', '/about', '/privacy'];
 const failures = [];
 const fail = (m) => {
   failures.push(m);
@@ -68,11 +68,11 @@ async function pages() {
     if (!res || res.status() !== 200) fail(`${route} status ${res?.status()}`);
     if (route === '/explorer') {
       await page.getByRole('button', { name: 'Load 3D explorer' }).click();
-      await page.waitForFunction(() => !!document.querySelector('canvas'), null, { timeout: 30_000 }).catch(() => fail('P05 explorer no canvas'));
+      await page.waitForFunction(() => !!document.querySelector('canvas'), null, { timeout: 30_000 }).catch(() => fail('P11 explorer no canvas'));
     }
     if (route === '/configurator') {
       await page.getByRole('button', { name: '4 MW IT', exact: true }).click();
-      if (!(await page.getByRole('heading', { name: '4 MW IT', exact: true }).isVisible())) fail('P05 configurator wrong capacity');
+      if (!(await page.getByRole('heading', { name: '4 MW IT', exact: true }).isVisible())) fail('P11 configurator wrong capacity');
     }
     const h1 = await page.locator('h1').first().textContent();
     if (!h1) fail(`${route} missing h1`);

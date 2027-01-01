@@ -7,12 +7,20 @@
  * Regenerate after replacing an image: sample the outer 4% of each edge.
  */
 const BACKDROPS: Record<string, readonly [top: string, mid: string, bottom: string]> = {
-  '/images/msai-modular-p05-gpu-pod': ["#868b93","#969ba0","#a0a4a8"],
-  '/images/msai-modular-p05-gpu-pods-4mw': ["#abafb3","#aeb1b4","#b0b3b7"],
-  '/images/msai-modular-p05-2mw-it-system': ["#8f9397","#909397","#95989a"],
-  '/images/msai-modular-p05-4mw-it-system': ["#909498","#8e9295","#929598"],
-  '/images/msai-modular-p05-sofc-array': ["#8f9397","#8f9396","#95989a"],
-  '/images/msai-modular-p05-power-pods': ["#8d9195","#8c9093","#939598"],
+  '/images/msai-modular-p11-2mw-system': ["#eceff2","#edf0f3","#edf0f3"],
+  '/images/msai-modular-p11-4mw-system': ["#ebeef1","#eceff2","#ecf0f3"],
+  '/images/msai-modular-p11-digital-twin': ["#eaeef1","#eceff3","#edf0f3"],
+  '/images/msai-modular-p11-gpu-pod': ["#eceff2","#edf0f3","#edf0f3"],
+  '/images/msai-modular-p11-gpu-pod-front': ["#eef1f4","#edf0f3","#edf0f3"],
+  '/images/msai-modular-p11-cooling-pod': ["#ecf0f3","#edf0f3","#e8ebee"],
+  '/images/msai-modular-p11-gpu-cooling': ["#eceff3","#edf0f3","#edf0f3"],
+  '/images/msai-modular-p11-power-pod': ["#ecf0f3","#edf0f3","#edf0f3"],
+  '/images/msai-modular-p11-power-ab': ["#eceff3","#edf0f3","#edf0f3"],
+  '/images/msai-modular-p11-sofc': ["#edf0f3","#edf0f3","#edf0f3"],
+  '/images/msai-modular-p11-diagram-power': ["#f4f5f9","#f4f5f9","#f4f5f9"],
+  '/images/msai-modular-p11-diagram-cooling': ["#f4f5f9","#f4f5f9","#f4f5f9"],
+  '/images/msai-modular-p11-diagram-sofc': ["#f4f5f9","#f4f5f9","#f4f5f9"],
+  '/images/msai-modular-p11-heat-rejection': ["#eceff2","#edf0f3","#eceff3"],
 };
 
 /** Accepts a base path (`/images/x`) or a derivative URL (`/images/x-960.webp`). */

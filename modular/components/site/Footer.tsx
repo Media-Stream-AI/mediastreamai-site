@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SITE } from '@/lib/site/config';
-import { P05 } from '@/lib/spec/p05';
+import { P11 } from '@/lib/spec/p11';
 
 export default function Footer() {
   return (
@@ -17,9 +17,10 @@ export default function Footer() {
             <h4>Platform</h4>
             <ul>
               <li><Link href="/modular-systems">Modular systems</Link></li>
-              <li><Link href="/products/sofc">SOFC Array</Link></li>
-              <li><Link href="/products/power-pod">Power POD</Link></li>
               <li><Link href="/products/gpu-pod">GPU POD</Link></li>
+              <li><Link href="/products/power-pod">Power POD</Link></li>
+              <li><Link href="/products/cooling-pod">Cooling POD</Link></li>
+              <li><Link href="/products/sofc">SOFC Generation</Link></li>
               <li><Link href="/explorer">3D Explorer</Link></li>
               <li><Link href="/configurator">Configurator</Link></li>
             </ul>
@@ -47,7 +48,7 @@ export default function Footer() {
         </div>
         <div className="footer-base">
           <span>© {new Date().getFullYear()} {SITE.legalName}. MSAI® and MSAI Modular are brands of {SITE.legalName}.</span>
-          <span className="mono">Design basis {P05.revision} · No tracking cookies</span>
+          <span className="mono">Design basis {P11.revision} · No tracking cookies</span>
         </div>
       </div>
     </footer>

@@ -19,7 +19,7 @@ export default function Page() {
           <h2>Why modular</h2>
           <ul>
             <li><b>Speed</b> — factory build and test in parallel with site works, with the planned manufacturing and delivery programme agreed against formal release.</li>
-            <li><b>Predictability</b> — a repeatable P05 design around IT-load capacity, subject to site-specific validation.</li>
+            <li><b>Predictability</b> — a repeatable P11 2 MW cell design around IT-load capacity, subject to site-specific validation.</li>
             <li><b>Power independence</b> — on-site SOFC generation reduces dependence on constrained grid connections.</li>
             <li><b>Sovereignty</b> — infrastructure that customers own and operate, supporting UK and European deployment.</li>
           </ul>
