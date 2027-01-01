@@ -60,13 +60,13 @@ export const LAYERS: Layer[] = [
     icon: Cpu, tier: 'Layer 03', name: 'Sovereign Compute',
     blurb: 'A GPU fleet we own and operate - NVIDIA H200 and B300 Blackwell, AMD Instinct MI355X, GB10 nodes - behind our own control plane. No hyperscaler in the path.',
     chips: ['2,048× H200', '1,600× B300', '2,000× MI355X', 'GB10 Blackwell'],
-    accent: 'text-cyan', bar: 'linear-gradient(180deg,#22D3EE,#0EA5C4)', href: '/colocation',
+    accent: 'text-cyan', bar: 'linear-gradient(180deg,#22D3EE,#0EA5C4)', href: '/modular',
   },
   {
     icon: Server, tier: 'Layer 02', name: 'Data Centres',
     blurb: `Direct-liquid-cooled halls, digital-twinned end to end and run by MOTHER as the facility mainframe. Phase One (${PHASE_ONE.capacity}) is live; Phase Two (${PHASE_TWO.capacity}) follows in December 2026.`,
     chips: [`${PHASE_ONE.capacity} live`, `${PHASE_TWO.capacity} Dec 2026`, 'DLC · PUE 1.10', 'Digital twin'],
-    accent: 'text-cyan', bar: 'linear-gradient(180deg,#0EA5C4,#F59E0B)', href: '/colocation',
+    accent: 'text-cyan', bar: 'linear-gradient(180deg,#0EA5C4,#F59E0B)', href: '/modular',
   },
   {
     icon: Zap, tier: 'Layer 01', name: 'Land, Power & Heat',

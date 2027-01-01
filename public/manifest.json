@@ -53,10 +53,10 @@
       "url": "/model-family"
     },
     {
-      "name": "MSAI Scotland colocation",
-      "short_name": "Colocation",
-      "description": "Sovereign GPU colocation in Scotland",
-      "url": "/colocation"
+      "name": "MSAI Modular",
+      "short_name": "Modular",
+      "description": "Sovereign AI data centres, built as PODs",
+      "url": "/modular"
     }
   ]
 }

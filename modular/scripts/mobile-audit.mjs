@@ -6,7 +6,7 @@ const group = (process.env.GROUP_URL || 'https://www.mediastreamai.com').replace
 const modular = (process.env.MODULAR_URL || 'https://modular.mediastreamai.com').replace(/\/$/,'');
 const widths = [320, 375, 390, 430, 768, 1024, 1440];
 const routes = [
-  [group, ['/','/colocation','/technology','/contact','/model-family','/exo']],
+  [group, ['/','/modular','/technology','/contact','/model-family','/exo']],
   [modular, ['/','/modular-systems','/products/sofc','/products/power-pod','/products/gpu-pod','/configurator','/explorer','/engineering','/sustainability','/deployment','/sentinel','/resources','/contact','/about','/privacy']],
 ];
 const output = process.env.SHOTS_DIR;

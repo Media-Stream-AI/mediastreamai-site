@@ -7,7 +7,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
   {
     title: 'Divisions',
     links: [
-      ['MSAI Modular', '/colocation'],
+      ['MSAI Modular', '/modular'],
       ['Cloud & Compute', '/technology'],
       ['MOTHER AI', '/model-family'],
       ['IntuiSTUDIO', '/intuitv'],

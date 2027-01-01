@@ -3,7 +3,7 @@
 // The Technology page is about the *facility*: how the site is cooled, how it
 // is powered, where the heat goes, and how MOTHER AI runs the whole thing as
 // the building's mainframe. The models have their own page (/model-family) and
-// the commercial offer has its own page (/colocation) - this one explains the
+// the commercial offer has its own page (/modular) - this one explains the
 // engineering underneath both, and closes on the humanoid the stack is built
 // to produce.
 
@@ -170,7 +170,7 @@ export default function TechnologyPage() {
             </motion.p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <Link href="/colocation" className="btn-ember px-7 py-3.5 text-base">
+              <Link href="/modular" className="btn-ember px-7 py-3.5 text-base">
                 Capacity &amp; pricing <ArrowRight className="h-5 w-5" />
               </Link>
               <Link href="/model-family" className="btn-ghost px-7 py-3.5 text-base">

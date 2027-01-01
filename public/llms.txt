@@ -8,7 +8,7 @@ Media Stream AI Limited is based in Manchester, UK. Contact: contact@mediastream
 - [Home](https://www.mediastreamai.com): full-stack sovereign AI — compute, models, applications, physical AI.
 - [Model family](https://www.mediastreamai.com/model-family): the MOTHER models.
 - [Technology](https://www.mediastreamai.com/technology): the sovereign-AI stack.
-- [Compute & colocation](https://www.mediastreamai.com/colocation): owned sovereign compute and liquid-cooled capacity.
+- [MSAI Modular](https://www.mediastreamai.com/modular): sovereign AI data centres built from factory PODs, with GPU PODs, power PODs and direct liquid cooling.
 - [Compliance](https://www.mediastreamai.com/compliance): data sovereignty, security and governance.
 - [MOTHER Defence](https://www.mediastreamai.com/defence): defence AI and decision support.
 - [Contact](https://www.mediastreamai.com/contact): sales and partnership enquiries.

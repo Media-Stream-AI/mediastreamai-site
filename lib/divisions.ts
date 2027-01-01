@@ -95,7 +95,7 @@ export const DIVISIONS: Division[] = [
       { label: 'Modular AI data centres', href: '/modular', note: '2 MW and 4 MW IT modules' },
       { label: 'GPU PODs', href: '/modular', note: 'High-density liquid-cooled compute' },
       { label: 'Power PODs · SOFC energy', href: '/modular', note: 'Island-mode, hydrogen-ready where supported' },
-      { label: 'Colocation', href: '/colocation', note: 'MSAI Scotland sovereign campus' },
+      { label: 'Colocation', href: '/modular', note: 'MSAI Scotland sovereign campus' },
       { label: '3D POD digital twin', href: '/modular', note: 'Watch a POD assemble, stage by stage' },
     ],
     platforms: [{ label: 'modular.mediastreamai.com', href: 'https://modular.mediastreamai.com', external: true, note: 'MSAI Modular' }],
@@ -208,7 +208,7 @@ export const DIVISION_BY_ID: Record<DivisionId, Division> = Object.fromEntries(
 /** The "What are you looking for?" homepage solution navigator. Each entry
  *  routes a visitor straight to the relevant product, platform or enquiry. */
 export const SOLUTIONS: { label: string; href: string; external?: boolean; division: DivisionId }[] = [
-  { label: 'Deploy sovereign AI infrastructure', href: '/colocation', division: 'modular' },
+  { label: 'Deploy sovereign AI infrastructure', href: '/modular', division: 'modular' },
   { label: 'Rent GPUs and CPUs', href: 'https://gpu.mediastreamai.com', external: true, division: 'cloud' },
   { label: 'Move my business to the cloud', href: 'https://cloud.mediastreamai.com', external: true, division: 'cloud' },
   { label: 'Access AI models and APIs', href: '/model-family', division: 'mother' },

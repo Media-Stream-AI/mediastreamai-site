@@ -23,7 +23,7 @@ Dark-cinematic group site built around the four MSAI pillars:
 | `/intuitv` | IntuiTV + IntuiStudio (Creator editor, 24/7 Playout) |
 | `/exo` | MOTHER EXO — frontier world model + robotics (2027) |
 | `/defence` | MOTHER Defence — Guardian signed action filter, on-prem / air-gap |
-| `/colocation` | MSAI Scotland colocation: Phase One 25 MWth live, Phase Two 75 MWth (Dec 2026), Phase Three 25 MW (Q1 2028) |
+| `/modular` | MSAI Modular: sovereign AI data centres built as factory PODs (GPU PODs, power PODs, SOFC, direct liquid cooling); MSAI Scotland campus |
 | `/compliance` | EU AI Act Art. 53 transparency, gated white paper / due-diligence dossier |
 | `/quantum`, `/technology`, `/blog`, `/pricing`, `/contact`, `/privacy`, `/terms` | Supporting pages |
 
