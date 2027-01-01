@@ -26,7 +26,7 @@ export function P11Comparison({ gallery = 'systems' }: { gallery?: 'systems' | '
       <div className="wrap">
         <div className="eyebrow">{P11.revision} design</div>
         <h2>2 MW and 4 MW of IT capacity.</h2>
-        <p className="lede">One repeatable 2 MW cell, or two independent cells. Each cell carries its own GPU POD, Cooling POD and A/B Power POD, with optional SOFC generation.</p>
+        <p className="lede">One repeatable 2 MW cell, or two independent cells. Each cell carries its own GPU POD, Cooling POD and A/B Power POD, with SOFC generation included.</p>
         <div className="grid g2" style={{ marginTop: 28 }}>
           {P11_SYSTEMS.map((s, i) => (
             <article key={s.blocks} className="card">
@@ -37,7 +37,7 @@ export function P11Comparison({ gallery = 'systems' }: { gallery?: 'systems' | '
                 <div><dt>Power trains / UPS modules</dt><dd>{s.powerTrains} / {s.upsModules}</dd><p>{s.batteryKwh.toLocaleString('en-GB')} kWh battery (AC, end of life)</p></div>
                 <div><dt>CDUs / room air units</dt><dd>{s.cdus} / {s.roomAirUnits}</dd><p>{s.dryCoolers} dry coolers ({s.dutyCoolers}+1), indicative</p></div>
                 <div><dt>Facility supply, sizing basis</dt><dd>{s.sizingFacilityMw.toFixed(2)} MW</dd><p>PUE {P11.pueSizing.toFixed(2)}; annual target {P11.pueTarget.toFixed(2)}</p></div>
-                <div><dt>Optional SOFC generation</dt><dd>{s.sofcMw} MW</dd><p>{s.sofcUnits} × {P11.sofcUnitKw} kW, about {s.fuelMw.toFixed(2)} MW fuel input (LHV)</p></div>
+                <div><dt>SOFC generation (included)</dt><dd>{s.sofcMw} MW</dd><p>{s.sofcUnits} × {P11.sofcUnitKw} kW, about {s.fuelMw.toFixed(2)} MW fuel input (LHV)</p></div>
                 {s.price && <div><dt>Complete system</dt><dd>{s.price}</dd><p>Excluding VAT</p></div>}
               </dl>
               <div className="actions"><Link className="btn ghost sm" href={`/explorer?model=system-${s.itMw}mw`}>Explore 3D</Link><a className="btn ghost sm" href={`/api/datasheets/system-${s.itMw}mw`}>P11 datasheet (PDF)</a></div>
@@ -65,7 +65,7 @@ export function P11Inputs() {
     ['IT load', `${a.itMw} MW`, `${b.itMw} MW`],
     ['Facility supply, sizing basis (PUE 1.20)', `${a.sizingFacilityMw.toFixed(1)} MW`, `${b.sizingFacilityMw.toFixed(1)} MW`],
     ['MV supply', `${P11.mvKv} kV class to each of ${a.powerTrains} power trains`, `${P11.mvKv} kV class to each of ${b.powerTrains} power trains`],
-    ['Optional SOFC generation', `${a.sofcMw} MW (${a.sofcUnits} × ${P11.sofcUnitKw} kW)`, `${b.sofcMw} MW (${b.sofcUnits} × ${P11.sofcUnitKw} kW)`],
+    ['SOFC generation (included)', `${a.sofcMw} MW (${a.sofcUnits} × ${P11.sofcUnitKw} kW)`, `${b.sofcMw} MW (${b.sofcUnits} × ${P11.sofcUnitKw} kW)`],
     ['Supply beyond SOFC at sizing basis', `${a.supplementaryMw.toFixed(1)} MW`, `${b.supplementaryMw.toFixed(1)} MW`],
     ['Natural gas fuel input (planning, LHV)', `about ${a.fuelMw.toFixed(2)} MW, up to ${a.gasNm3h} Nm³/h`, `about ${b.fuelMw.toFixed(2)} MW, up to ${b.gasNm3h} Nm³/h`],
     ['Liquid cooling', `${a.cdus} × ${P11.cduMw} MW CDUs; primary PG25 ${P11.primaryC[0]}/${P11.primaryC[1]} °C`, `${b.cdus} × ${P11.cduMw} MW CDUs; doubled thermal capacity`],
@@ -84,14 +84,23 @@ export function P11Pricing({ compact = false }: { compact?: boolean }) {
   const [a, b] = P11_SYSTEMS;
   return <div className={compact ? '' : 'grid g2'} style={{ gap: 24 }}>
     <div className="price-cards">
-      {[a, b].map(s => <div className="price-card" key={s.blocks}><span className="kicker">{s.itMw} MW IT system</span><b>{s.price}</b><span>Complete system, ex VAT</span></div>)}
+      {[a, b].map(s => <div className="price-card" key={s.blocks}>
+        <span className="kicker">{s.itMw} MW IT system</span>
+        <b>{s.price}</b>
+        <span>System price, ex VAT, including {s.sofcMw} MW SOFC generation</span>
+        <dl className="price-meta">
+          <div><dt>Estimated delivery</dt><dd>{s.delivery} <small>in addition</small></dd></div>
+          <div><dt>Lead time</dt><dd>120 days <small>from order</small></dd></div>
+          <div><dt>Equivalent rate</dt><dd>{s.perMw} <small>per MW of IT, comparison only</small></dd></div>
+        </dl>
+      </div>)}
     </div>
     {!compact && <div className="table-wrap"><table>
       <caption className="sr-only">Individual POD pricing</caption>
       <thead><tr><th>POD</th><th>Individual sale price</th></tr></thead>
       <tbody>{P11_PRICING.pods.map(([pod, v]) => <tr key={pod}><td>{pod}</td><td>{v}</td></tr>)}</tbody>
     </table></div>}
-    <p className="small muted" style={{ gridColumn: '1 / -1' }}>{P11_PRICING.note}</p>
+    <p className="small muted" style={{ gridColumn: '1 / -1' }}>{P11_PRICING.note} {P11_PRICING.perMwNote} {P11_PRICING.deliveryNote} {P11_PRICING.leadTime}</p>
   </div>;
 }
 

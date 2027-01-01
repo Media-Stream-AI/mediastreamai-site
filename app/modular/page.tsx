@@ -11,7 +11,7 @@ import PodAssemblyLazy from '../../components/site/PodAssemblyLazy';
 export const metadata: Metadata = {
   title: 'MSAI Modular — sovereign AI data centres, built as PODs',
   description:
-    'MSAI Modular P11: 2 MW and 4 MW AI data centre systems from factory-built GPU, Cooling and A/B Power PODs, with optional SOFC generation. From £3.63m ex VAT. Watch the digital twin assemble, stage by stage.',
+    'MSAI Modular P11: 2 MW and 4 MW AI data centre systems from factory-built GPU, Cooling and A/B Power PODs, with SOFC generation included. From £3.63m ex VAT. Watch the digital twin assemble, stage by stage.',
   alternates: { canonical: '/modular' },
 };
 
@@ -19,7 +19,7 @@ const PRODUCTS = [
   { icon: Boxes, name: 'GPU POD', detail: '2 MW compute enclosure: eight 245 kW GPU positions and two network positions.' },
   { icon: Zap, name: 'Power POD', detail: 'Independent A/B protected power: MV switchgear, transformer, modular UPS and battery per path.' },
   { icon: Snowflake, name: 'Cooling POD', detail: 'Direct liquid cooling with two CDUs per 2 MW cell, room air units and external heat rejection.' },
-  { icon: Factory, name: 'SOFC Generation', detail: 'Optional on-site solid oxide fuel cell power: 4 × 500 kW per 2 MW cell.' },
+  { icon: Factory, name: 'SOFC Generation', detail: 'On-site solid oxide fuel cell power, included: 4 × 500 kW per 2 MW cell.' },
 ];
 
 // P11 design-basis figures, matching modular.mediastreamai.com (modular/lib/spec/p11.ts). Not a construction release.
@@ -35,7 +35,7 @@ const CONFIG: [string, string, string][] = [
   ['GPU POD', '1 × 2 MW compute enclosure, 8 GPU positions and 2 network positions', '2 × 2 MW enclosures, 16 GPU positions and 4 network positions'],
   ['Power POD', 'Independent A/B protected power, UPS, transformers, switchgear, batteries and distribution', 'Two independent 2 MW power systems with A/B protection'],
   ['Cooling POD / Plant', 'Liquid cooling with 2 CDUs, supporting air cooling and external heat rejection', '4 CDUs and doubled thermal capacity'],
-  ['SOFC Generation', 'Optional 4 × 500 kW', 'Optional 8 × 500 kW'],
+  ['SOFC Generation', '4 × 500 kW', '8 × 500 kW'],
   ['Controls & Safety', 'Local monitoring, safety interfaces, detection and protection provisions', 'Replicated across both independent 2 MW cells'],
 ];
 
@@ -162,16 +162,26 @@ export default function ModularPage() {
             </table>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {[['£3.63m', '2 MW IT system'], ['£6.91m', '4 MW IT system']].map(([price, label]) => (
+            {[
+              ['£3.63m', '2 MW IT system', '2 MW SOFC', '£156k', '£1.82m'],
+              ['£6.91m', '4 MW IT system', '4 MW SOFC', '£299k', '£1.73m'],
+            ].map(([price, label, sofc, delivery, perMw]) => (
               <div key={label} className="card-night p-6">
                 <div className="text-xs font-medium uppercase tracking-widest text-electric">{label}</div>
                 <div className="mt-2 font-display text-4xl text-mist">{price}</div>
-                <div className="mt-1 text-sm text-muted">Complete system, excluding VAT</div>
+                <div className="mt-1 text-sm text-muted">System price, excluding VAT, including {sofc} generation</div>
+                <dl className="mt-4 grid gap-2 border-t border-hair pt-4 text-sm">
+                  <div className="flex justify-between gap-4"><dt className="text-muted">Estimated delivery</dt><dd className="text-mist">{delivery}, in addition</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-muted">Lead time</dt><dd className="text-mist">120 days from order</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-muted">Equivalent rate</dt><dd className="text-mist">{perMw} per MW of IT</dd></div>
+                </dl>
               </div>
             ))}
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted">
-            Prices exclude VAT and active IT equipment, and are subject to contract, site survey and final specification. Optional SOFC generation is quoted separately.
+            System prices include SOFC generation and exclude VAT, delivery and active IT equipment. They are subject to contract, site survey and final specification.
+            The per MW rate is an equivalent for comparison only: orders are priced per complete 2 MW or 4 MW system.
+            Estimated delivery is to a UK mainland site and is indicative until packed dimensions, route and Incoterms are confirmed; it excludes duty, VAT, unloading and installation.
             Initial delivery 120 days from order date. Additional 8 MW every 30 days + Delivery.
           </p>
         </div>

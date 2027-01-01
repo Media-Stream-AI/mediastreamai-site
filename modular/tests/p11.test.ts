@@ -18,6 +18,11 @@ describe('P11 public design basis',()=>{
   it('publishes only the approved external prices',()=>{
     expect(P11_SYSTEMS.map(s=>s.price)).toEqual(['£3.63m','£6.91m']);
     expect(p11Capacity(3).price).toBeNull();
+    // Per MW is an equivalent rate, distinct from the system price; delivery is separate.
+    expect(P11_SYSTEMS.map(s=>s.perMw)).toEqual(['£1.82m','£1.73m']);
+    expect(P11_SYSTEMS.map(s=>s.delivery)).toEqual(['£156k','£299k']);
+    expect(p11Capacity(3).perMw).toBeNull();expect(p11Capacity(3).delivery).toBeNull();
+    expect(P11_PRICING.note).toMatch(/include SOFC/);
     expect(P11_PRICING.pods.map(p=>p[1])).toEqual(['Not separately quoted','Not separately quoted','Not separately quoted','Separately quoted']);
     const src=readFileSync('lib/spec/p11.ts','utf8').toLowerCase();
     for(const word of ['factory cost','margin','supplier bom','procurement cost'])expect(src.includes(word)).toBe(false);

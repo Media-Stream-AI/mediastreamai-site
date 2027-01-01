@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PageHead, CtaBand, Figure } from '@/components/site/blocks';
 import { DesignNote, P11Inputs } from '@/components/site/P11Design';
 import { P11, P11_ASSETS, P11_SYSTEMS } from '@/lib/spec/p11';
-export const metadata: Metadata = { title: 'P11 engineering basis', description: 'MSAI Modular P11 design basis: IT capacity, A/B protected power, liquid cooling, heat rejection and optional SOFC generation.', alternates: { canonical: '/engineering' } };
+export const metadata: Metadata = { title: 'P11 engineering basis', description: 'MSAI Modular P11 design basis: IT capacity, A/B protected power, liquid cooling, heat rejection and SOFC generation.', alternates: { canonical: '/engineering' } };
 export default function Page(){
   return <><PageHead eyebrow="Engineering / P11" title="Engineering basis." lede="The P11 design basis for the 2 MW and 4 MW IT systems, taken from the current drawing set and digital twin."/>
   <section className="section"><div className="wrap"><h2>Capacity.</h2><div className="table-wrap"><table><thead><tr><th>Design basis</th>{P11_SYSTEMS.map(s=><th key={s.blocks}>{s.itMw} MW IT</th>)}</tr></thead><tbody>
@@ -15,7 +15,7 @@ export default function Page(){
     <tr><td>CDUs ({P11.cduMw} MW, 1+1 per cell)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.cdus}</td>)}</tr>
     <tr><td>Facility supply at PUE {P11.pueSizing.toFixed(2)} (sizing basis)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.sizingFacilityMw.toFixed(2)} MW</td>)}</tr>
     <tr><td>Facility demand at PUE {P11.pueTarget.toFixed(2)} (annual target)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.targetFacilityMw.toFixed(2)} MW</td>)}</tr>
-    <tr><td>Optional SOFC generation</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.sofcUnits} × {P11.sofcUnitKw} kW ({s.sofcMw} MW)</td>)}</tr>
+    <tr><td>SOFC generation (included)</td>{P11_SYSTEMS.map(s=><td key={s.blocks}>{s.sofcUnits} × {P11.sofcUnitKw} kW ({s.sofcMw} MW)</td>)}</tr>
   </tbody></table></div><p className="small muted">Supply and source capacity are sized at PUE {P11.pueSizing.toFixed(2)}. The {P11.pueTarget.toFixed(2)} figure is an annual target and stays unproven until measured at a defined meter boundary.</p></div></section>
   <section className="section navy"><div className="wrap"><h2>Power, fuel and cooling inputs.</h2><P11Inputs/></div></section>
   <section className="section"><div className="wrap grid g2">

@@ -18,7 +18,7 @@ export const NAV = [
       { href: '/products/gpu-pod', label: 'GPU POD', desc: '2 MW liquid-cooled compute enclosure' },
       { href: '/products/power-pod', label: 'Power POD', desc: 'Independent A/B protected power trains' },
       { href: '/products/cooling-pod', label: 'Cooling POD', desc: 'CDUs, room air and heat rejection' },
-      { href: '/products/sofc', label: 'SOFC Generation', desc: 'Optional 500 kW fuel cell trains' },
+      { href: '/products/sofc', label: 'SOFC Generation', desc: '500 kW fuel cell trains, included' },
     ],
   },
   { href: '/explorer', label: '3D Explorer' },

@@ -22,7 +22,7 @@ export default function Home() {
             <span className="w outline" aria-hidden="true"><span>Compute.</span></span>
             <span className="w accent" aria-hidden="true"><span>Deploy.</span></span>
           </h1>
-          <p className="lede">The next generation of modular AI data centre infrastructure. Factory-built GPU, Cooling and Power PODs in repeatable 2 MW cells, with optional on-site SOFC generation.</p>
+          <p className="lede">The next generation of modular AI data centre infrastructure. Factory-built GPU, Cooling and Power PODs in repeatable 2 MW cells, with on-site SOFC generation.</p>
           <div className="actions"><Link href="/modular-systems" className="btn">Explore the systems</Link><Link href="/explorer" className="btn ghost">Open the digital twin</Link></div>
         </div>
         <div className="hero-visual">

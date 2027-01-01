@@ -17,9 +17,10 @@ export async function p11CapacityPdf(blocks:number) {
     ['Dry coolers (indicative)',r.dryCoolers+' ('+r.dutyCoolers+' duty + 1 standby)'],
     ['Facility supply at PUE '+P11.pueSizing.toFixed(2)+' (sizing)',r.sizingFacilityMw.toFixed(2)+' MW'],
     ['Facility demand at PUE '+P11.pueTarget.toFixed(2)+' (annual target)',r.targetFacilityMw.toFixed(2)+' MW'],
-    ['Optional SOFC generation',r.sofcUnits+' × '+P11.sofcUnitKw+' kW ('+r.sofcMw+' MW)'],
+    ['SOFC generation (included)',r.sofcUnits+' × '+P11.sofcUnitKw+' kW ('+r.sofcMw+' MW)'],
     ['Natural gas input for SOFC (planning, LHV)','about '+r.fuelMw.toFixed(2)+' MW'],
-    ['Complete system price',r.price?r.price+' excluding VAT':'On request'],
+    ['System price',r.price?r.price+' excluding VAT, including '+r.sofcMw+' MW SOFC generation':'On request'],
+    ...(r.price?[['Estimated delivery',r.delivery+', in addition to the system price'] as [string,string],['Lead time','Initial delivery 120 days from order date'] as [string,string],['Equivalent rate',r.perMw+' per MW of IT (comparison only)'] as [string,string]]:[]),
   ]);
   if(blocks<=2) w.table(['POD',r.itMw+' MW configuration'],P11_CONFIG_TABLE.map(([p,a,b])=>[p,blocks===1?a:b]),[.3,.7],9);
   w.note(P11_PRICING.note);
