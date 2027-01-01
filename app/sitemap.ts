@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/colocation`,
+      url: `${baseUrl}/modular`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.9,

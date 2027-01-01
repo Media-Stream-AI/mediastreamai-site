@@ -150,7 +150,6 @@ export default function ModularPage() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href="/contact" className="btn-glow px-6 py-3 text-sm">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
-                  <Link href="/colocation" className="btn-ghost px-6 py-3 text-sm">Colocation & capacity <ArrowUpRight className="h-4 w-4" /></Link>
                 </div>
               </div>
             </div>

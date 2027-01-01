@@ -17,7 +17,7 @@ const PILLARS: { label: string; href: string; icon: typeof Cpu; blurb: string }[
 const EXTRAS: { label: string; href: string; icon: typeof Cpu; blurb: string }[] = [
   { label: 'Quantum-AI', href: '/quantum', icon: Atom, blurb: 'Quantum-enhanced sovereign RAG' },
   { label: 'MSAI Cloud & Compute', href: 'https://gpu.mediastreamai.com', icon: Cpu, blurb: 'Sovereign GPU-as-a-service' },
-  { label: 'MSAI Compute · Colocation', href: '/colocation', icon: Server, blurb: `Phase One ${PHASE_ONE.capacity} live · ${PHASE_TWO.capacity} Dec 2026` },
+  { label: 'MSAI Compute · Colocation', href: '/modular', icon: Server, blurb: `Phase One ${PHASE_ONE.capacity} live · ${PHASE_TWO.capacity} Dec 2026` },
 ];
 
 export default function Navbar() {
@@ -105,7 +105,7 @@ export default function Navbar() {
 
             <Link href="/model-family" className="text-muted hover:text-mist transition-colors link-grow">Models</Link>
             <Link href="/quantum" className="text-muted hover:text-mist transition-colors link-grow">Quantum-AI</Link>
-            <Link href="/colocation" className="text-muted hover:text-mist transition-colors link-grow">Compute</Link>
+            <Link href="/modular" className="text-muted hover:text-mist transition-colors link-grow">Compute</Link>
             <Link href="/technology" className="text-muted hover:text-mist transition-colors link-grow">Technology</Link>
             <Link href="/careers" className="text-muted hover:text-mist transition-colors link-grow">Careers</Link>
             <Link href="/blog" className="text-muted hover:text-mist transition-colors link-grow">Blog</Link>
@@ -148,7 +148,7 @@ export default function Navbar() {
                   <p.icon className="w-5 h-5 text-cyan" /> {p.label}
                 </Link>
               ))}
-              {[['Quantum-AI', '/quantum'], ['Colocation', '/colocation'], ['Technology', '/technology'], ['Careers', '/careers'], ['Blog', '/blog'], ['Pricing', '/pricing']].map(([label, href]) => (
+              {[['Quantum-AI', '/quantum'], ['Colocation', '/modular'], ['Technology', '/technology'], ['Careers', '/careers'], ['Blog', '/blog'], ['Pricing', '/pricing']].map(([label, href]) => (
                 <Link key={href} href={href} onClick={() => setOpen(false)}
                   className="flex items-center min-h-[48px] py-2 text-muted">
                   {label}

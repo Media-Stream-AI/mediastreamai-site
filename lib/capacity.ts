@@ -1,6 +1,6 @@
 // MSAI site capacity by phase: the one source for every surface that quotes
 // data-centre or colocation capacity (home page, stack diagram, nav,
-// /colocation, /technology, metadata and OG cards).
+// /modular, /technology, metadata and OG cards).
 //
 // Figures and units are exactly as confirmed by MSAI (Nov 2026). Phase One and
 // Two are stated in MWth, Phase Three in MW; do not convert or total them here.
