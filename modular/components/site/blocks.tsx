@@ -45,7 +45,7 @@ export function Figure({ src, alt, caption, sizes = '(max-width: 900px) 100vw, 5
   return (
     <figure className={imageTone(src) ? 'figure studio' : 'figure'} style={{ margin: 0, ['--studio-bg' as string]: imageTone(src) }}>
       <div className="media" style={{ background: imageBackdrop(src) }}>
-        <img {...(parallax ? { 'data-parallax': '0.06', className: 'parallax' } : {})} src={`${src}-${full}.webp`} srcSet={`${src}-960.webp 960w, ${src}-${full}.webp ${full}w`} sizes={sizes} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" width={full} height={Math.round(full * (RATIO[src] ?? 2 / 3))} />
+        <img {...(parallax ? { 'data-parallax': '0.06', className: 'parallax' } : {})} src={`${src}-${full}.webp`} srcSet={`${src}-960.webp 960w, ${src}-${full}.webp ${full}w`} sizes={sizes} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" width={full} height={Math.round(full * (RATIO[src] ?? DEFAULT_RATIO))} />
       </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
@@ -55,10 +55,11 @@ export function Figure({ src, alt, caption, sizes = '(max-width: 900px) 100vw, 5
 const FULL: Record<string, number> = {};
 
 const RATIO: Record<string, number> = {
-  '/images/msai-modular-p05-gpu-pod': 0.58125,
-  '/images/msai-modular-p05-gpu-pods-4mw': 0.58125,
-  '/images/msai-modular-p05-2mw-it-system': 0.5625,
-  '/images/msai-modular-p05-4mw-it-system': 0.5625,
-  '/images/msai-modular-p05-sofc-array': 0.5625,
-  '/images/msai-modular-p05-power-pods': 0.5625,
+  '/images/msai-modular-p11-photo-gpu': 2 / 3,
+  '/images/msai-modular-p11-photo-power': 2 / 3,
+  '/images/msai-modular-p11-photo-sofc': 2 / 3,
+  '/images/msai-modular-p11-diagram-power': 0.3567,
+  '/images/msai-modular-p11-diagram-cooling': 0.3371,
+  '/images/msai-modular-p11-diagram-sofc': 0.2978,
 };
+const DEFAULT_RATIO = 0.5625; // P11 twin renders are 16:9

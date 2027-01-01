@@ -42,7 +42,7 @@ export default function EnquiryForm() {
     started.current = Date.now();
     key.current = newKey();
     try {
-      const raw = sessionStorage.getItem('msai-modular-p05-config');
+      const raw = sessionStorage.getItem('msai-modular-p11-config');
       // Browser-only state (session storage) applied after hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (raw && new URLSearchParams(window.location.search).get('from') === 'configurator') setConfig(JSON.parse(raw) as Config);

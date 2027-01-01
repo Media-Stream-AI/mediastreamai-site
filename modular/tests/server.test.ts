@@ -9,7 +9,7 @@ import { JsonlStore } from '@/lib/server/store';
 import { submitEnquiry, enquiryLimiter } from '@/lib/server/enquiries';
 import { nextForwardState, drainOutbox, MAX_ATTEMPTS, toSalesLead } from '@/lib/server/sales';
 import { winAnsi } from '@/lib/server/pdf';
-import { p05DatasheetPdf, p05CapacityPdf, P05_DATASHEET_IDS } from '@/lib/server/p05-documents';
+import { p11DatasheetPdf, p11CapacityPdf, P11_DATASHEET_IDS } from '@/lib/server/p11-documents';
 
 const NOW = Date.parse('2026-12-18T12:00:00Z');
 const valid = () => ({
@@ -163,11 +163,11 @@ describe('pdf', () => {
     expect(winAnsi('≥ 58% → 2 MW · CO₂ ±5 °C')).toBe('>= 58% -> 2 MW · CO2 ±5 °C');
   });
   it('renders every datasheet and a configuration summary', async () => {
-    for (const id of P05_DATASHEET_IDS) {
-      const b = await p05DatasheetPdf(id);
+    for (const id of P11_DATASHEET_IDS) {
+      const b = await p11DatasheetPdf(id);
       expect(Buffer.from(b.slice(0, 5)).toString()).toBe('%PDF-');
     }
-    const c = await p05CapacityPdf(50);
+    const c = await p11CapacityPdf(50);
     expect(Buffer.from(c.slice(0, 5)).toString()).toBe('%PDF-');
   });
 });

@@ -3,7 +3,7 @@ export const SITE = {
   legalName: 'Media Stream AI Limited',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://modular.mediastreamai.com',
   description:
-    'MSAI Modular: factory-built modular AI data centre infrastructure combining solid oxide fuel cell generation, IT Power PODs and liquid-cooled GPU Compute PODs in 2 MW and 4 MW IT load candidate systems (P05).',
+    'MSAI Modular: factory-built modular AI data centre infrastructure combining solid oxide fuel cell generation, IT Power PODs, liquid-cooled GPU PODs, Cooling PODs and A/B Power PODs in 2 MW and 4 MW IT systems (P11), with optional SOFC generation.',
   contactEmail: 'contact@mediastreamai.com',
   privacyEmail: 'privacy@mediastreamai.com',
   sentinelUrl: 'https://sentinel.motherai.uk',
@@ -15,9 +15,10 @@ export const NAV = [
   {
     label: 'Products',
     children: [
-      { href: '/products/sofc', label: 'SOFC Array', desc: 'P05 solid oxide fuel cell generation' },
-      { href: '/products/power-pod', label: 'Power POD', desc: 'P05 A/B power trains and batteries' },
-      { href: '/products/gpu-pod', label: 'GPU POD', desc: 'P05 two-tier liquid-cooled compute' },
+      { href: '/products/gpu-pod', label: 'GPU POD', desc: '2 MW liquid-cooled compute enclosure' },
+      { href: '/products/power-pod', label: 'Power POD', desc: 'Independent A/B protected power trains' },
+      { href: '/products/cooling-pod', label: 'Cooling POD', desc: 'CDUs, room air and heat rejection' },
+      { href: '/products/sofc', label: 'SOFC Generation', desc: 'Optional 500 kW fuel cell trains' },
     ],
   },
   { href: '/explorer', label: '3D Explorer' },

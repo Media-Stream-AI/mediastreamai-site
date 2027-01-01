@@ -11,23 +11,32 @@ import PodAssemblyLazy from '../../components/site/PodAssemblyLazy';
 export const metadata: Metadata = {
   title: 'MSAI Modular — sovereign AI data centres, built as PODs',
   description:
-    'MSAI Modular builds sovereign AI data centres from factory-built PODs: GPU PODs with direct liquid cooling, solid-oxide fuel-cell power, and a digital twin of every site. Watch a GPU POD assemble, stage by stage.',
+    'MSAI Modular P11: 2 MW and 4 MW AI data centre systems from factory-built GPU, Cooling and A/B Power PODs, with optional SOFC generation. From £3.63m ex VAT. Watch the digital twin assemble, stage by stage.',
   alternates: { canonical: '/modular' },
 };
 
 const PRODUCTS = [
-  { icon: Boxes, name: 'Modular AI data centres', detail: '2 MW and 4 MW IT blocks, factory-built and shipped to site.' },
-  { icon: Snowflake, name: 'GPU PODs', detail: 'High-density, direct liquid-cooled racks with coolant distribution units.' },
-  { icon: Zap, name: 'Power PODs · SOFC', detail: 'Solid-oxide fuel-cell energy, island-mode capable, with battery and UPS.' },
-  { icon: Factory, name: 'Digital twins', detail: 'Every POD and site modelled and tag-addressable before it ships.' },
+  { icon: Boxes, name: 'GPU POD', detail: '2 MW compute enclosure: eight 245 kW GPU positions and two network positions.' },
+  { icon: Zap, name: 'Power POD', detail: 'Independent A/B protected power: MV switchgear, transformer, modular UPS and battery per path.' },
+  { icon: Snowflake, name: 'Cooling POD', detail: 'Direct liquid cooling with two CDUs per 2 MW cell, room air units and external heat rejection.' },
+  { icon: Factory, name: 'SOFC Generation', detail: 'Optional on-site solid oxide fuel cell power: 4 × 500 kW per 2 MW cell.' },
 ];
 
-// Design-data figures, drawn from the P11 twin. Not a construction release.
+// P11 design-basis figures, matching modular.mediastreamai.com (modular/lib/spec/p11.ts). Not a construction release.
 const FACTS = [
-  { k: '6 MW', v: 'IT at the Glasgow P05-S02 design' },
-  { k: '2 MW', v: 'per block · three blocks' },
-  { k: '12', v: 'assembly stages per POD' },
-  { k: '1,105', v: 'tagged components in the twin' },
+  { k: '2 / 4 MW', v: 'IT per system, in repeatable 2 MW cells' },
+  { k: '8 × 245 kW', v: 'GPU positions per 2 MW cell' },
+  { k: 'A + B', v: 'independent protected power paths' },
+  { k: '£3.63m', v: 'complete 2 MW system, ex VAT' },
+];
+
+// Table 2: POD equipment and configuration (public).
+const CONFIG: [string, string, string][] = [
+  ['GPU POD', '1 × 2 MW compute enclosure, 8 GPU positions and 2 network positions', '2 × 2 MW enclosures, 16 GPU positions and 4 network positions'],
+  ['Power POD', 'Independent A/B protected power, UPS, transformers, switchgear, batteries and distribution', 'Two independent 2 MW power systems with A/B protection'],
+  ['Cooling POD / Plant', 'Liquid cooling with 2 CDUs, supporting air cooling and external heat rejection', '4 CDUs and doubled thermal capacity'],
+  ['SOFC Generation', 'Optional 4 × 500 kW', 'Optional 8 × 500 kW'],
+  ['Controls & Safety', 'Local monitoring, safety interfaces, detection and protection provisions', 'Replicated across both independent 2 MW cells'],
 ];
 
 export default function ModularPage() {
@@ -46,8 +55,8 @@ export default function ModularPage() {
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted">
               MSAI Modular builds sovereign AI capacity from factory-made PODs: GPU halls, solid-oxide fuel-cell
-              power and direct liquid cooling, shipped to site and assembled in weeks, not years. Below is a real
-              P11 GPU POD from our Glasgow design, built up stage by stage. Drag to look around; scrub or jump to
+              power and direct liquid cooling, shipped to site and assembled in weeks, not years. Below is the P11
+              2 MW cell from our digital twin, built up stage by stage. Drag to look around; scrub or jump to
               any stage.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -133,6 +142,38 @@ export default function ModularPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* P11 configurations and commercials */}
+      <section className="section-padding pt-0">
+        <div className="container-custom">
+          <h2 className="mb-6 font-display text-3xl leading-tight text-mist md:text-4xl">2 MW and 4 MW systems.</h2>
+          <div className="overflow-x-auto rounded-2xl border border-hair">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-night-800/80 text-mist">
+                <tr><th className="px-4 py-3 font-semibold">POD</th><th className="px-4 py-3 font-semibold">2 MW</th><th className="px-4 py-3 font-semibold">4 MW</th></tr>
+              </thead>
+              <tbody className="text-muted">
+                {CONFIG.map(([pod, a, b]) => (
+                  <tr key={pod} className="border-t border-hair"><td className="px-4 py-3 font-medium text-mist">{pod}</td><td className="px-4 py-3">{a}</td><td className="px-4 py-3">{b}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {[['£3.63m', '2 MW IT system'], ['£6.91m', '4 MW IT system']].map(([price, label]) => (
+              <div key={label} className="card-night p-6">
+                <div className="text-xs font-medium uppercase tracking-widest text-electric">{label}</div>
+                <div className="mt-2 font-display text-4xl text-mist">{price}</div>
+                <div className="mt-1 text-sm text-muted">Complete system, excluding VAT</div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-muted">
+            Prices exclude VAT and active IT equipment, and are subject to contract, site survey and final specification. Optional SOFC generation is quoted separately.
+            Initial delivery 120 days from order date. Additional 8 MW every 30 days + Delivery.
+          </p>
         </div>
       </section>
 

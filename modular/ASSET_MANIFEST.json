@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20",
-  "count": 18,
+  "generated": "2027-01-01",
+  "count": 45,
   "files": [
     {
       "path": "assets/source-images/msai-modular-logo.original.webp",
@@ -29,82 +29,243 @@
       "sha256": "14b333aabe0639f58a2b7147f201bfd08d587eb40ce53b740cc19a62263e89be"
     },
     {
-      "path": "public/images/msai-modular-p05-2mw-it-system-1536.webp",
-      "bytes": 36446,
-      "sha256": "98af313b69ac0438515372f65f35007b4241ba2d6860791f0c9d8be3f3c2fefb",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-2mw-system-1536.webp",
+      "bytes": 126520,
+      "sha256": "5e423c5504ac9d69f8fe1488c06638a1927d58f10aeb25a07e23a5d67c792be1",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-2mw-it-system-960.webp",
-      "bytes": 16716,
-      "sha256": "2faef1777b252d264f65dcd79c7093ce88023fef567e84d9de46a7c6848d0229",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-2mw-system-960.webp",
+      "bytes": 51462,
+      "sha256": "ce295caebbc803471278009310fe220eb36b58d947d41e519299e2b939c3aabb",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-4mw-it-system-1536.webp",
-      "bytes": 55062,
-      "sha256": "0e07c19e1e6a8ac28bafd38f370b2a9b2c767eaff076f938538fe2c68199a5e4",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-4mw-system-1536.webp",
+      "bytes": 171162,
+      "sha256": "fd9d85d552d2da210c350cb4f33642c0749b64078e7feec7b45125c3f28469ab",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-4mw-it-system-960.webp",
-      "bytes": 25244,
-      "sha256": "174b7f0e7e9f57ee880089ff3ce2e52dcc6566514e74b3654e03f94f0c1ec1ce",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-4mw-system-960.webp",
+      "bytes": 67628,
+      "sha256": "75bb8233aac969dc8d2e9a0a047944981678b7f94b050aa4cafc7b71446dcc24",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-gpu-pod-1536.webp",
-      "bytes": 167156,
-      "sha256": "495d8ab6968c179e3a65d87379e27ef3716635a1ca9ccc2d1a9099161d10b11a",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-cooling-pod-1536.webp",
+      "bytes": 75992,
+      "sha256": "f2a014122ebd1144fbd38f149863231d392993cb1b0910c54601f581fb017262",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-gpu-pod-960.webp",
-      "bytes": 45072,
-      "sha256": "d9f976cf45b34d8e6456d8211511dbb130749e0cbfae5b3b60f37d74ee391a4d",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-cooling-pod-960.webp",
+      "bytes": 35282,
+      "sha256": "0dfa435a5cd0c397f2f23ae49eb58c878066b0add4937c3bceb3717684167bfe",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-gpu-pods-4mw-1536.webp",
-      "bytes": 34738,
-      "sha256": "1264ad643962d17f657c400a81697a784086523adf938d6de156d13e76dde4ac",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-diagram-cooling-1536.webp",
+      "bytes": 30914,
+      "sha256": "5d33d8b9696c02a25695a34b0ec0756bb1bde1538b95d2946e5886cf88f1f117",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-gpu-pods-4mw-960.webp",
-      "bytes": 9254,
-      "sha256": "2e7201b3c783840a377f44d607660b7a9293d6da2688df82c9a1115fba96de0b",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-diagram-cooling-960.webp",
+      "bytes": 17168,
+      "sha256": "9f13c7381111cd4ed77375b455a5716488a02f4963dcca24b6e621e7c0b4adcf",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-power-pods-1536.webp",
-      "bytes": 55408,
-      "sha256": "a243ba4144da83e0476df03aaea8f755f8c16cd4f17e95435f276b3c9fde5afd",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-diagram-power-1536.webp",
+      "bytes": 52132,
+      "sha256": "28f57326613d4a1f802911b88c86c91e98df5be7daf9f76b9418a542b753105d",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-power-pods-960.webp",
-      "bytes": 17454,
-      "sha256": "1bf7ff3d2fddc4a85ccb20772dc0549cc6e119b6cea4cc01977602842aa5fd7d",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-diagram-power-960.webp",
+      "bytes": 29888,
+      "sha256": "d37e61898d27f26da87267fa430cca08a52d55ac963f14be5191f57ad2de6e75",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-sofc-array-1536.webp",
-      "bytes": 39232,
-      "sha256": "c762e0021af6e64172665a53cd9266f202327a2ccb58ee3b006b371c1e0e5d62",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-diagram-sofc-1536.webp",
+      "bytes": 38298,
+      "sha256": "952dd89255ac9a7e70fc71b4c7c850a438af42527593e866e8160fb8c9834f93",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/images/msai-modular-p05-sofc-array-960.webp",
-      "bytes": 13990,
-      "sha256": "fa6bc7c8b0059d800d974451e5e81abc36884377fdea1626357a9880ef20674a",
-      "note": "Optimised MSAI Modular P05 candidate design artwork."
+      "path": "public/images/msai-modular-p11-diagram-sofc-960.webp",
+      "bytes": 21784,
+      "sha256": "401558e370d8ed3e2b63f2e5fee37d1379ece9ebff4e6b25af47c53c6478d9bb",
+      "note": "MSAI Modular P11 digital twin render."
     },
     {
-      "path": "public/og-p05.jpg",
-      "bytes": 112237,
-      "sha256": "60420f4d139c6f491bbb27ccac696dcfc11ac14545d76b02a47bb50d109b1dcf",
-      "note": "P05 GPU POD social preview."
+      "path": "public/images/msai-modular-p11-digital-twin-1536.webp",
+      "bytes": 127718,
+      "sha256": "166efaacec7fbfbf88354d38269d4d2e9c93779b6c50bd5ae0366366d13a927a",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-digital-twin-960.webp",
+      "bytes": 51098,
+      "sha256": "75a0d7eae97597027fc5647473c53fa84165f00acc52872622b3049ebc26a9aa",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-gpu-cooling-1536.webp",
+      "bytes": 102802,
+      "sha256": "3e3ec392e8c6616954605391f98327acb219e8bb07cb217ea77ab9cfb87da24f",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-gpu-cooling-960.webp",
+      "bytes": 45636,
+      "sha256": "7dc4c8607591a5169f16c8eb2b5bf2b180acbb63ab8127d84e595ebc9ddfe1d1",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-gpu-pod-1536.webp",
+      "bytes": 91708,
+      "sha256": "692d7954b04369d9ece70a20870dc1b91fdae7866f57cf7f6ee63240d1e2c9f1",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-gpu-pod-960.webp",
+      "bytes": 42330,
+      "sha256": "9aa71ce1489d002e11b9f1f5862b755a7e63249c6a1628143a108858ee421d36",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-gpu-pod-front-1536.webp",
+      "bytes": 58268,
+      "sha256": "52d912200f780d1e10d887f09f6bf236202036c5f8153aa8035cf95187b1f8d3",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-gpu-pod-front-960.webp",
+      "bytes": 29266,
+      "sha256": "146ff16034dc5ae21f2c4218aafdd7a69b4a6aa724f16ec9527412fcab2b58ec",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-heat-rejection-1536.webp",
+      "bytes": 62528,
+      "sha256": "f1668911718b96d7910d6cdf2798875e9e04465c5dfa734c6a95ef6a6e58e6b3",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-heat-rejection-960.webp",
+      "bytes": 24552,
+      "sha256": "7f0cb72e4d2c8bad7efc4f647a29ecf8bb26f9aae1179968d47634f91f7a129a",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-gpu-1536.webp",
+      "bytes": 175838,
+      "sha256": "dc0f76f0d7c3fc39b22ea8931b1a3e33df1763a8760cde817f1645d1d684a79f",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-gpu-960.webp",
+      "bytes": 82272,
+      "sha256": "8f202696fc701c7d27ffc8a08386b6f578dda0266ab6a1acde567adeb2be575a",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-hall-1536.webp",
+      "bytes": 222650,
+      "sha256": "3d2403fa069e1868e55c3f9181bfd697aed7d1950dfbbc13eddb3532b8205a86",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-hall-960.webp",
+      "bytes": 111166,
+      "sha256": "6e3a49664440d209aafd678c2c1c034addcbc5ca69c4002768d012ddb8b2e797",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-power-1536.webp",
+      "bytes": 133070,
+      "sha256": "35c29bd1345d6a3bf55011a7c69dd1381d85e3eacb065efd3a9d97fd60081c64",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-power-960.webp",
+      "bytes": 65114,
+      "sha256": "548c7a39ac62e649e818b02f69af67089610912177ae566fb89f03ecf0c01602",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-power-ab-1536.webp",
+      "bytes": 179832,
+      "sha256": "257c6db671666d19b67be47f4c53503f520b10ebacac84c597901b363eb3c69e",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-power-ab-960.webp",
+      "bytes": 85842,
+      "sha256": "e8aedd4ee80cb237ec282ba2ab0878bb427f7e1d1be799cbe928a9831990c2d9",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-sofc-1536.webp",
+      "bytes": 163246,
+      "sha256": "60ee2899c291ab03b0352858f179475142e4f144dbb0f17580cf64cd6be49b26",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-photo-sofc-960.webp",
+      "bytes": 78744,
+      "sha256": "93f64eb51383baee4f7424590e915b505b980dd5bb1bb0c510f25d27e5a50a55",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-power-ab-1536.webp",
+      "bytes": 67310,
+      "sha256": "4f4f77b9aa68e13cc9e1a34d4cc54b96fdbd3f8a7eaffad72c5507ece92d1190",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-power-ab-960.webp",
+      "bytes": 30152,
+      "sha256": "ac9389f1c94d3accb56cc6ee7a874b6217b4c393c98e70c79dd17c3c43c06aef",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-power-pod-1536.webp",
+      "bytes": 85016,
+      "sha256": "ee4c0a8bb4ec31d739f757ed0e9459b824b222a59877cfd20c0c67d30dd655a3",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-power-pod-960.webp",
+      "bytes": 37276,
+      "sha256": "00c297cc7acf8b88fd6730086c707b64094388a6b7d9c2d1eb33d39f03887c1a",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-sofc-1536.webp",
+      "bytes": 46002,
+      "sha256": "c104615da55328e97369ba4b9c6f84f8050e544b6bfecefa17ad3e5b6c0d0b6a",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/images/msai-modular-p11-sofc-960.webp",
+      "bytes": 21832,
+      "sha256": "a28087b845a239c66e2e602b6d62c6184eab098063d434ba6032e84bdfe6fe72",
+      "note": "MSAI Modular P11 digital twin render."
+    },
+    {
+      "path": "public/models/p11-twin.glb",
+      "bytes": 1054008,
+      "sha256": "bd13e5ed7968b24f5aef047fa7eb86b3647f21e3bc3622132046464ba0558fea"
+    },
+    {
+      "path": "public/og-p11.jpg",
+      "bytes": 101653,
+      "sha256": "5b31ac400632fb70f8948554c929878861d59bc932af834642f0a3b7a8b388d9",
+      "note": "P11 2 MW cell social preview."
     }
   ]
 }
